@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rafiq رفيق — AI School Management Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --teal:#5DADE2;--pink:#E085B0;--purple:#B088D9;
+  --green:#4CAF50;--orange:#FF9800;--red:#F44336;
+  --dark:#2C3E50;--light:#F8FAFC;--border:#E8EFF5;
+}
+html,body{height:100%;font-family:'Nunito',sans-serif}
+body{background:linear-gradient(135deg,#FFF0F6 0%,#E8F5F9 50%,#F0E8FF 100%);min-height:100vh}
+
+/* ── HEADER ── */
+.header{background:white;padding:1rem 1.5rem;box-shadow:0 4px 15px rgba(93,173,226,.15);position:sticky;top:0;z-index:200;border-bottom:2px solid var(--border)}
+.header-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-icon{font-size:32px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.logo-wrap h1{font-size:1.6rem;font-weight:900;color:var(--teal)}
+.logo-wrap p{font-size:10px;color:#aaa}
+.nav-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.nav-btn{background:transparent;border:2px solid transparent;padding:7px 14px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;color:#aaa;transition:all .3s;font-family:'Nunito',sans-serif}
+.nav-btn:hover{color:var(--pink)}
+.nav-btn.active{background:linear-gradient(135deg,var(--teal),var(--purple));color:white;border-color:var(--teal)}
+.header-right{display:flex;align-items:center;gap:10px}
+.lang-btn{background:#f0f0f0;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px;font-family:'Nunito',sans-serif;transition:all .2s}
+.lang-btn:hover{background:var(--teal);color:white}
+.user-badge{background:linear-gradient(135deg,var(--teal),var(--purple));color:white;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
+
+/* ── PAGES ── */
+.page{display:none;min-height:calc(100vh - 70px);padding:1.5rem}
+.page.active{display:block}
+.page-inner{max-width:1300px;margin:0 auto}
+
+/* ── LOGIN MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal-box{background:white;border-radius:20px;padding:2.5rem;width:90%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.2);position:relative}
+.modal-box h2{font-size:1.4rem;font-weight:900;color:var(--teal);margin-bottom:1.5rem;text-align:center}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:12px;font-weight:700;color:#666;margin-bottom:5px}
+.form-group input,.form-group select{width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:'Nunito',sans-serif;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus{border-color:var(--teal)}
+.btn{padding:10px 20px;border-radius:10px;border:none;font-weight:700;font-size:13px;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.btn-primary{background:linear-gradient(135deg,var(--teal),var(--purple));color:white}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(93,173,226,.4)}
+.btn-danger{background:var(--red);color:white}
+.btn-success{background:var(--green);color:white}
+.btn-warning{background:var(--orange);color:white}
+.btn-sm{padding:6px 12px;font-size:11px}
+.modal-close{position:absolute;top:12px;right:16px;font-size:22px;cursor:pointer;color:#aaa;background:none;border:none}
+
+/* ── CARDS ── */
+.card{background:white;border-radius:16px;padding:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid var(--border)}
+.card-title{font-size:1rem;font-weight:900;color:var(--dark);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+
+/* ── STAT BOXES ── */
+.stat-box{background:white;border-radius:14px;padding:1.2rem;box-shadow:0 2px 10px rgba(0,0,0,.06);border-left:4px solid var(--teal);display:flex;flex-direction:column;gap:4px}
+.stat-box .stat-val{font-size:2rem;font-weight:900;color:var(--dark)}
+.stat-box .stat-lbl{font-size:11px;color:#888;font-weight:700}
+.stat-box .stat-icon{font-size:28px;align-self:flex-end;margin-top:-20px}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:linear-gradient(135deg,var(--teal),var(--purple));color:white;padding:10px 12px;text-align:left;font-weight:700}
+td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:hover td{background:#f8fbff}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700}
+.badge-green{background:#e8f5e9;color:#2e7d32}
+.badge-red{background:#ffebee;color:#c62828}
+.badge-blue{background:#e3f2fd;color:#1565c0}
+.badge-orange{background:#fff3e0;color:#e65100}
+.badge-purple{background:#f3e5f5;color:#6a1b9a}
+.badge-teal{background:#e0f2f1;color:#00695c}
+
+/* ── CHAT ── */
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 160px);min-height:500px}
+.messages-area{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:12px;background:white;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.msg{display:flex;gap:10px;align-items:flex-end;animation:slideIn .3s}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.msg.user{flex-direction:row-reverse}
+.bubble{max-width:75%;padding:11px 15px;border-radius:16px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.msg.user .bubble{background:linear-gradient(135deg,var(--teal),var(--purple));color:white}
+.msg.bot .bubble{background:#f0f0f0;color:#333}
+.msg-time{font-size:10px;opacity:.5;margin-top:3px}
+.chat-input-row{display:flex;gap:8px;align-items:center;margin-top:.8rem}
+.chat-input-row input{flex:1;padding:11px 16px;border:2px solid var(--border);border-radius:12px;font-family:'Nunito',sans-serif;font-size:14px;outline:none}
+.chat-input-row input:focus{border-color:var(--teal)}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.icon-btn.mic{background:var(--pink);color:white}
+.icon-btn.mic.listening{background:var(--red);animation:pulse 1s ease infinite}
+.icon-btn.photo{background:var(--orange);color:white}
+.icon-btn.send{background:var(--teal);color:white}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+/* ── TEACHER LAYOUT ── */
+.teacher-layout{display:grid;grid-template-columns:280px 1fr;gap:1rem;height:calc(100vh-160px);min-height:500px}
+.hw-panel{background:white;border-radius:14px;padding:1rem;overflow-y:auto;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.day-btns{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:.8rem}
+.day-btn{flex:1;min-width:32px;padding:5px;background:#f0f0f0;border:none;border-radius:7px;font-size:10px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.day-btn.active{background:var(--teal);color:white}
+.hw-item{padding:9px 11px;border-radius:8px;background:#f8f9ff;border-left:3px solid #e8eeff;font-size:12px;cursor:pointer;margin-bottom:6px;transition:all .2s;color:#555}
+.hw-item:hover{border-left-color:var(--teal);transform:translateX(3px)}
+.teacher-main{display:flex;flex-direction:column;gap:.8rem;overflow:hidden}
+.ex-box{background:white;border-radius:12px;padding:1rem;border:1.5px solid rgba(93,173,226,.2);max-height:160px;overflow-y:auto;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+
+/* ── ID CARDS ── */
+.id-card{background:white;border-radius:16px;padding:1.2rem;box-shadow:0 4px 20px rgba(0,0,0,.1);border:2px solid var(--border);position:relative;overflow:hidden}
+.id-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(135deg,var(--teal),var(--purple))}
+.id-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--purple));display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:.8rem}
+.id-name{font-size:1rem;font-weight:900;color:var(--dark)}
+.id-info{font-size:11px;color:#888;margin-top:2px}
+.id-actions{display:flex;gap:6px;margin-top:.8rem;flex-wrap:wrap}
+
+/* ── PAYMENT ── */
+.receipt{background:white;border-radius:12px;padding:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.08);border:1px dashed var(--border);position:relative}
+.receipt::before{content:'وصل دفعة';position:absolute;top:-10px;left:20px;background:var(--teal);color:white;padding:2px 12px;border-radius:20px;font-size:10px;font-weight:700}
+
+/* ── SIEM ── */
+.siem-log{padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:6px;display:flex;align-items:center;gap:10px;border-left:3px solid transparent}
+.siem-log.info{background:#e3f2fd;border-left-color:#1565c0;color:#1565c0}
+.siem-log.warn{background:#fff3e0;border-left-color:#e65100;color:#e65100}
+.siem-log.danger{background:#ffebee;border-left-color:#c62828;color:#c62828}
+.siem-log.success{background:#e8f5e9;border-left-color:#2e7d32;color:#2e7d32}
+
+/* ── CHARTS ── */
+.chart-bar-wrap{display:flex;align-items:flex-end;gap:6px;height:120px;padding:8px 0}
+.chart-bar{flex:1;background:linear-gradient(to top,var(--teal),var(--purple));border-radius:6px 6px 0 0;min-width:20px;position:relative;cursor:pointer;transition:opacity .2s}
+.chart-bar:hover{opacity:.8}
+.chart-bar .bar-tip{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;white-space:nowrap;color:var(--dark)}
+.chart-labels{display:flex;gap:6px;margin-top:4px}
+.chart-labels span{flex:1;text-align:center;font-size:9px;color:#888;min-width:20px}
+
+/* ── SEARCH & FILTERS ── */
+.search-bar{display:flex;gap:8px;align-items:center;margin-bottom:1rem;flex-wrap:wrap}
+.search-bar input,.search-bar select{padding:9px 14px;border:2px solid var(--border);border-radius:10px;font-family:'Nunito',sans-serif;font-size:13px;outline:none}
+.search-bar input:focus,.search-bar select:focus{border-color:var(--teal)}
+.search-bar input{flex:1;min-width:200px}
+
+/* ── GLITTER ── */
+.glitter{position:fixed;pointer-events:none;animation:gfall 2s forwards;z-index:9999}
+@keyframes gfall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--tx),100vh) rotate(360deg)}}
+
+/* ── UTILS ── */
+.hidden{display:none!important}
+.flex{display:flex}.gap-8{gap:8px}.gap-12{gap:12px}.items-center{align-items:center}.justify-between{justify-content:space-between}
+.mt-1{margin-top:.5rem}.mt-2{margin-top:1rem}.mt-3{margin-top:1.5rem}
+.mb-1{margin-bottom:.5rem}.mb-2{margin-bottom:1rem}
+.text-sm{font-size:12px}.text-xs{font-size:11px}.text-muted{color:#888}
+.fw-bold{font-weight:700}.fw-900{font-weight:900}
+.text-teal{color:var(--teal)}.text-red{color:var(--red)}.text-green{color:var(--green)}
+.rtl{direction:rtl;text-align:right}
+.section-title{font-size:1.3rem;font-weight:900;color:var(--dark);margin-bottom:1rem}
+
+/* ── PHOTO PREVIEW ── */
+.photo-preview{max-width:200px;max-height:150px;border-radius:10px;border:2px solid var(--teal);margin-top:6px}
+.photo-attach-btn{background:#fff3e0;border:2px dashed var(--orange);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:12px;font-weight:700;color:var(--orange);transition:all .2s}
+.photo-attach-btn:hover{background:var(--orange);color:white}
+
+@media(max-width:768px){
+  .teacher-layout{grid-template-columns:1fr}
+  .nav-tabs{display:none}
+  .header-inner{gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════ HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <div class="logo-icon">🤖</div>
+      <div>
+        <h1>Rafiq رفيق</h1>
+        <p>AI School Management Platform</p>
+      </div>
+    </div>
+    <nav class="nav-tabs" id="navTabs">
+      <button class="nav-btn active" onclick="showPage('dashboard')" data-label-en="🏠 Dashboard" data-label-ar="🏠 لوحة التحكم">🏠 Dashboard</button>
+      <button class="nav-btn" onclick="showPage('idcards')" data-label-en="🪪 ID Cards" data-label-ar="🪪 بطاقات الهوية">🪪 ID Cards</button>
+      <button class="nav-btn" onclick="showPage('payments')" data-label-en="💳 Payments" data-label-ar="💳 المدفوعات">💳 Payments</button>
+      <button class="nav-btn" onclick="showPage('teacher')" data-label-en="👨‍🏫 Teacher" data-label-ar="👨‍🏫 المعلم الخاص">👨‍🏫 Teacher</button>
+      <button class="nav-btn" onclick="showPage('wellbeing')" data-label-en="💬 Wellbeing" data-label-ar="💬 الدعم النفسي">💬 Wellbeing</button>
+      <button class="nav-btn" onclick="showPage('analytics')" data-label-en="📊 Analytics" data-label-ar="📊 الإحصاءات">📊 Analytics</button>
+      <button class="nav-btn" onclick="showPage('siem')" data-label-en="🛡️ SIEM" data-label-ar="🛡️ الأمان">🛡️ SIEM</button>
+    </nav>
+    <div class="header-right">
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">🌐 عربي</button>
+      <button class="lang-btn" id="apiKeyBtn" onclick="openApiKeyModal()" title="Configure Groq API Key">🔑 API Key</button>
+      <div class="user-badge" onclick="openLogin()" id="userBadge">🔐 Login</div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════ API KEY MODAL -->
+<div class="modal-overlay" id="apiKeyModal">
+  <div class="modal-box" style="max-width:460px">
+    <h2>🔑 Groq API Key Setup</h2>
+    <p style="font-size:13px;color:#666;margin-bottom:1.2rem;line-height:1.7">
+      Rafiq uses <strong>Groq AI</strong> for all tutoring and wellbeing features.<br>
+      Your key is stored <strong>only in your browser</strong> (localStorage) — never sent anywhere else and never visible in the source code.
+    </p>
+    <div style="background:#e3f2fd;border-radius:10px;padding:12px;margin-bottom:1rem;font-size:12px;color:#1565c0">
+      💡 Get a free key at <strong>console.groq.com</strong> → API Keys → Create Key
+    </div>
+    <div class="form-group">
+      <label>Groq API Key</label>
+      <input type="password" id="apiKeyInput" placeholder="gsk_..." style="font-family:monospace;font-size:13px">
+    </div>
+    <div id="apiKeyError" style="color:var(--red);font-size:12px;margin-bottom:.5rem;display:none">❌ Invalid key format. Should start with gsk_</div>
+    <button class="btn btn-primary" style="width:100%" onclick="saveApiKey()">✅ Save & Continue</button>
+    <div style="margin-top:.8rem;text-align:center">
+      <button onclick="skipApiKey()" style="background:none;border:none;color:#aaa;font-size:12px;cursor:pointer;font-family:'Nunito',sans-serif">
+        Skip for now (AI features won't work)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- API KEY INDICATOR in settings (shown in header) -->
+
+<!-- ══════════════════════════════════════════════════ LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeLogin()">×</button>
+    <h2>🔐 <span data-en="School Login" data-ar="تسجيل الدخول">School Login</span></h2>
+    <div class="form-group">
+      <label data-en="Username / Email" data-ar="اسم المستخدم">Username / Email</label>
+      <input type="text" id="loginUser" placeholder="admin@ikhaa.edu.lb">
+    </div>
+    <div class="form-group">
+      <label data-en="Password" data-ar="كلمة المرور">Password</label>
+      <input type="password" id="loginPass" placeholder="••••••••">
+    </div>
+    <div class="form-group">
+      <label data-en="Role" data-ar="الدور">Role</label>
+      <select id="loginRole">
+        <option value="admin">Administrator</option>
+        <option value="principal">Principal</option>
+        <option value="coordinator">Coordinator</option>
+        <option value="teacher">Teacher</option>
+        <option value="student">Student</option>
+        <option value="parent">Parent</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" style="width:100%;margin-top:.5rem" onclick="doLogin()">
+      <span data-en="Sign In" data-ar="دخول">Sign In</span>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ PAGE: DASHBOARD -->
+<div id="page-dashboard" class="page active">
+  <div class="page-inner">
+    <div class="flex items-center justify-between mb-2">
+      <h2 class="section-title" data-en="🏠 Admin Dashboard — Ikhaa National School" data-ar="🏠 لوحة التحكم — مدرسة الإخاء الوطنية">🏠 Admin Dashboard — Ikhaa National School</h2>
+      <span id="dashRoleBadge" class="badge badge-blue">Not Logged In</span>
+    </div>
+    <div class="grid-4 mb-2">
+      <div class="stat-box" style="border-left-color:var(--teal)">
+        <div class="stat-icon">👥</div>
+        <div class="stat-val" id="statStudents">0</div>
+        <div class="stat-lbl" data-en="Total Students" data-ar="إجمالي الطلاب">Total Students</div>
+      </div>
+      <div class="stat-box" style="border-left-color:var(--purple)">
+        <div class="stat-icon">👨‍🏫</div>
+        <div class="stat-val" id="statTeachers">0</div>
+        <div class="stat-lbl" data-en="Teachers" data-ar="المعلمون">Teachers</div>
+      </div>
+      <div class="stat-box" style="border-left-color:var(--green)">
+        <div class="stat-icon">💰</div>
+        <div class="stat-val" id="statRevenue">$0</div>
+        <div class="stat-lbl" data-en="Total Revenue" data-ar="إجمالي الإيرادات">Total Revenue</div>
+      </div>
+      <div class="stat-box" style="border-left-color:var(--red)">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-val" id="statAlerts">0</div>
+        <div class="stat-lbl" data-en="Security Alerts" data-ar="تنبيهات الأمان">Security Alerts</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">📅 <span data-en="Recent Activity" data-ar="النشاط الأخير">Recent Activity</span></div>
+        <div id="recentActivity" style="font-size:13px;color:#666;line-height:2"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">💳 <span data-en="Pending Payments" data-ar="مدفوعات معلقة">Pending Payments</span></div>
+        <div id="pendingPayments" style="font-size:13px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ PAGE: ID CARDS -->
+<div id="page-idcards" class="page">
+  <div class="page-inner">
+    <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap;gap:10px">
+      <h2 class="section-title" data-en="🪪 ID Card Management" data-ar="🪪 إدارة بطاقات الهوية">🪪 ID Card Management</h2>
+      <div class="flex gap-8 flex-wrap">
+        <button class="btn btn-primary btn-sm" onclick="openAddCard()">➕ <span data-en="Add Person" data-ar="إضافة شخص">Add Person</span></button>
+        <button class="btn btn-success btn-sm" onclick="openBulkImport()">📁 <span data-en="Bulk Import" data-ar="استيراد جماعي">Bulk Import</span></button>
+      </div>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="cardSearch" placeholder="🔍 Search by name, ID, grade..." oninput="filterCards()">
+      <select id="cardRoleFilter" onchange="filterCards()">
+        <option value="">All Roles</option>
+        <option value="student">Students</option>
+        <option value="teacher">Teachers</option>
+        <option value="coordinator">Coordinators</option>
+        <option value="admin">Admins</option>
+        <option value="principal">Principals</option>
+      </select>
+    </div>
+    <div id="cardGrid" class="grid-3"></div>
+  </div>
+</div>
+
+<!-- ADD CARD MODAL -->
+<div class="modal-overlay" id="addCardModal">
+  <div class="modal-box" style="max-width:560px;max-height:90vh;overflow-y:auto">
+    <button class="modal-close" onclick="closeModal('addCardModal')">×</button>
+    <h2 id="addCardTitle">➕ Add Person</h2>
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Full Name (EN)</label>
+        <input type="text" id="cf-name-en" placeholder="Ahmad Hassan">
+      </div>
+      <div class="form-group">
+        <label>الاسم الكامل (AR)</label>
+        <input type="text" id="cf-name-ar" placeholder="أحمد حسن" style="direction:rtl">
+      </div>
+      <div class="form-group">
+        <label>Role</label>
+        <select id="cf-role" onchange="toggleCardFields()">
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+          <option value="coordinator">Coordinator</option>
+          <option value="admin">Administrator</option>
+          <option value="principal">Principal</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>ID Number</label>
+        <input type="text" id="cf-id" placeholder="IKH-2025-001">
+      </div>
+      <div class="form-group" id="cf-grade-wrap">
+        <label>Grade / Class</label>
+        <input type="text" id="cf-grade" placeholder="Grade 5A">
+      </div>
+      <div class="form-group" id="cf-subject-wrap" class="hidden">
+        <label>Subject(s)</label>
+        <input type="text" id="cf-subject" placeholder="Math, Science">
+      </div>
+      <div class="form-group">
+        <label>Date of Birth</label>
+        <input type="date" id="cf-dob">
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="text" id="cf-phone" placeholder="+961 70 123456">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="cf-email" placeholder="name@ikhaa.edu.lb">
+      </div>
+      <div class="form-group" id="cf-parent-wrap">
+        <label>Parent Name</label>
+        <input type="text" id="cf-parent" placeholder="Hassan Ahmad">
+      </div>
+      <div class="form-group" id="cf-parent-phone-wrap">
+        <label>Parent Phone</label>
+        <input type="text" id="cf-parent-phone" placeholder="+961 70 654321">
+      </div>
+      <div class="form-group">
+        <label>Address</label>
+        <input type="text" id="cf-address" placeholder="Beirut, Lebanon">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Notes</label>
+      <input type="text" id="cf-notes" placeholder="Any additional notes...">
+    </div>
+    <input type="hidden" id="cf-edit-id">
+    <button class="btn btn-primary" style="width:100%;margin-top:.5rem" onclick="saveCard()">💾 Save</button>
+  </div>
+</div>
+
+<!-- BULK IMPORT MODAL -->
+<div class="modal-overlay" id="bulkModal">
+  <div class="modal-box" style="max-width:500px">
+    <button class="modal-close" onclick="closeModal('bulkModal')">×</button>
+    <h2>📁 Bulk Import</h2>
+    <p style="font-size:13px;color:#666;margin-bottom:1rem">Upload a <strong>.csv, .txt, or .docx</strong> file. Each row: Name, Role, Grade, Phone, Email</p>
+    <div style="border:2px dashed var(--teal);border-radius:12px;padding:2rem;text-align:center;cursor:pointer" onclick="document.getElementById('bulkFile').click()">
+      <div style="font-size:40px">📂</div>
+      <p style="font-size:13px;color:#888;margin-top:.5rem">Click to select file</p>
+      <input type="file" id="bulkFile" style="display:none" accept=".csv,.txt,.docx" onchange="processBulkFile(this)">
+    </div>
+    <div id="bulkPreview" class="mt-2" style="font-size:12px;max-height:200px;overflow-y:auto"></div>
+    <button class="btn btn-success mt-2" style="width:100%" id="bulkImportBtn" onclick="confirmBulkImport()" disabled>✅ Import All</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ PAGE: PAYMENTS -->
+<div id="page-payments" class="page">
+  <div class="page-inner">
+    <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap;gap:10px">
+      <h2 class="section-title" data-en="💳 Payment Management" data-ar="💳 إدارة المدفوعات">💳 Payment Management</h2>
+      <button class="btn btn-primary btn-sm" onclick="openAddPayment()">➕ <span data-en="Add Payment" data-ar="إضافة دفعة">Add Payment</span></button>
+    </div>
+    <div class="grid-4 mb-2">
+      <div class="stat-box" style="border-left-color:var(--green)">
+        <div class="stat-icon">✅</div>
+        <div class="stat-val text-green" id="payStatPaid">$0</div>
+        <div class="stat-lbl">Total Paid</div>
+      </div>
+      <div class="stat-box" style="border-left-color:var(--red)">
+        <div class="stat-icon">❌</div>
+        <div class="stat-val text-red" id="payStatDue">$0</div>
+        <div class="stat-lbl">Total Due</div>
+      </div>
+      <div class="stat-box" style="border-left-color:var(--orange)">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-val" id="payStatPending">0</div>
+        <div class="stat-lbl">Pending Students</div>
+      </div>
+      <div class="stat-box" style="border-left-color:var(--teal)">
+        <div class="stat-icon">💰</div>
+        <div class="stat-val" id="payStatTotal">$0</div>
+        <div class="stat-lbl">Total Fees</div>
+      </div>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="paySearch" placeholder="🔍 Search student..." oninput="filterPayments()">
+      <select id="payStatusFilter" onchange="filterPayments()">
+        <option value="">All Status</option>
+        <option value="paid">Paid</option>
+        <option value="partial">Partial</option>
+        <option value="pending">Pending</option>
+      </select>
+    </div>
+    <div class="card">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Grade</th>
+              <th>Total Fees</th>
+              <th>Paid</th>
+              <th>Balance</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="payTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PAYMENT MODAL -->
+<div class="modal-overlay" id="addPaymentModal">
+  <div class="modal-box" style="max-width:480px">
+    <button class="modal-close" onclick="closeModal('addPaymentModal')">×</button>
+    <h2 id="payModalTitle">💳 Add Payment Record</h2>
+    <div class="form-group">
+      <label>Student</label>
+      <select id="pay-student"></select>
+    </div>
+    <div class="form-group">
+      <label>Total Annual Fees ($)</label>
+      <input type="number" id="pay-total" placeholder="3500">
+    </div>
+    <div class="form-group">
+      <label>Amount Paid ($)</label>
+      <input type="number" id="pay-amount" placeholder="1000">
+    </div>
+    <div class="form-group">
+      <label>Payment Date</label>
+      <input type="date" id="pay-date">
+    </div>
+    <div class="form-group">
+      <label>Payment Method</label>
+      <select id="pay-method">
+        <option>Cash</option>
+        <option>Bank Transfer</option>
+        <option>Cheque</option>
+        <option>OMT</option>
+        <option>WhishMoney</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Notes</label>
+      <input type="text" id="pay-notes" placeholder="Installment 1 of 3...">
+    </div>
+    <input type="hidden" id="pay-edit-id">
+    <div class="flex gap-8 mt-2">
+      <button class="btn btn-primary" style="flex:1" onclick="savePayment()">💾 Save</button>
+      <button class="btn btn-success" style="flex:1" onclick="printReceipt()" id="printReceiptBtn" disabled>🖨️ Print وصل</button>
+    </div>
+  </div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="modal-overlay" id="receiptModal">
+  <div class="modal-box" style="max-width:480px">
+    <button class="modal-close" onclick="closeModal('receiptModal')">×</button>
+    <div id="receiptContent"></div>
+    <button class="btn btn-primary mt-2" style="width:100%" onclick="window.print()">🖨️ Print Receipt</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ PAGE: TEACHER -->
+<div id="page-teacher" class="page">
+  <div class="page-inner">
+    <h2 class="section-title" data-en="👨‍🏫 Private Teacher — Grade 5A" data-ar="👨‍🏫 المعلم الخاص — الصف الخامس أ">👨‍🏫 Private Teacher — Grade 5A</h2>
+    <div class="teacher-layout">
+      <div class="hw-panel">
+        <div class="card-title">📚 <span data-en="Homework" data-ar="الواجبات">Homework</span></div>
+        <div class="day-btns" id="dayBtns"></div>
+        <div id="hwList"></div>
+      </div>
+      <div class="teacher-main">
+        <div id="exBox" class="ex-box hidden">
+          <div id="exContent"></div>
+        </div>
+        <div class="chat-wrap" style="height:auto;flex:1;min-height:300px">
+          <div id="teacherMsgs" class="messages-area"></div>
+          <div class="chat-input-row">
+            <button class="icon-btn mic" id="micTeacher" onclick="toggleMic('teacher')">🎙️</button>
+            <label class="photo-attach-btn" for="photoInput">📷</label>
+            <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(this)">
+            <input type="text" id="teacherInput" placeholder="Ask or answer..." onkeydown="if(event.key==='Enter')sendTeacher()">
+            <button class="icon-btn send" onclick="sendTeacher()">➤</button>
+          </div>
+          <div id="photoPreviewWrap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ PAGE: WELLBEING -->
+<div id="page-wellbeing" class="page">
+  <div class="page-inner">
+    <h2 class="section-title" data-en="💬 Student Wellbeing Chat" data-ar="💬 دعم الصحة النفسية">💬 Student Wellbeing Chat</h2>
+    <div style="max-width:700px;margin:0 auto">
+      <div style="text-align:center;padding:1.5rem;background:white;border-radius:16px;margin-bottom:1rem;box-shadow:0 2px 10px rgba(0,0,0,.05)">
+        <div style="font-size:50px;animation:float 3s ease-in-out infinite">😊</div>
+        <p style="color:#666;font-size:13px;margin-top:.5rem" data-en="Hi! I'm Rafiq. Talk to me about anything — feelings, stress, school, friends. Everything is confidential." data-ar="مرحباً! أنا رفيق. تحدث معي عن أي شيء — مشاعرك، ضغط الدراسة، الأصدقاء. كل شيء سري.">Hi! I'm Rafiq. Talk to me about anything — feelings, stress, school, friends. Everything is confidential.</p>
+      </div>
+      <div class="chat-wrap">
+        <div id="wellbeingMsgs" class="messages-area" style="height:380px"></div>
+        <div class="chat-input-row">
+          <button class="icon-btn mic" id="micWellbeing" onclick="toggleMic('wellbeing')">🎙️</button>
+          <input type="text" id="wellbeingInput" placeholder="How are you feeling today?..." onkeydown="if(event.key==='Enter')sendWellbeing()">
+          <button class="icon-btn send" onclick="sendWellbeing()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ PAGE: ANALYTICS -->
+<div id="page-analytics" class="page">
+  <div class="page-inner">
+    <h2 class="section-title" data-en="📊 Analytics & Reports" data-ar="📊 الإحصاءات والتقارير">📊 Analytics & Reports</h2>
+    <div class="grid-2 mb-2">
+      <div class="card">
+        <div class="card-title">📅 Monthly AI Sessions</div>
+        <div class="chart-bar-wrap" id="monthlyChart"></div>
+        <div class="chart-labels" id="monthlyLabels"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">📆 Yearly Overview</div>
+        <div class="chart-bar-wrap" id="yearlyChart"></div>
+        <div class="chart-labels" id="yearlyLabels"></div>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">📚 Subject Breakdown</div>
+        <div id="subjectBreakdown" style="font-size:13px"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">💳 Payment Overview</div>
+        <div id="paymentOverview" style="font-size:13px"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">👥 User Breakdown</div>
+        <div id="userBreakdown" style="font-size:13px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ PAGE: SIEM -->
+<div id="page-siem" class="page">
+  <div class="page-inner">
+    <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap;gap:10px">
+      <h2 class="section-title" data-en="🛡️ Security Dashboard (SIEM)" data-ar="🛡️ لوحة الأمان">🛡️ Security Dashboard (SIEM)</h2>
+      <div class="flex gap-8">
+        <button class="btn btn-danger btn-sm" onclick="clearSIEM()">🗑️ Clear Logs</button>
+        <button class="btn btn-primary btn-sm" onclick="exportSIEM()">📤 Export</button>
+      </div>
+    </div>
+    <div class="grid-4 mb-2">
+      <div class="stat-box" style="border-left-color:var(--red)">
+        <div class="stat-icon">🚨</div>
+        <div class="stat-val text-red" id="siemDanger">0</div>
+        <div class="stat-lbl">Critical Alerts</div>
+      </div>
+      <div class="stat-box" style="border-left-color:var(--orange)">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-val" id="siemWarn">0</div>
+        <div class="stat-lbl">Warnings</div>
+      </div>
+      <div class="stat-box" style="border-left-color:var(--teal)">
+        <div class="stat-icon">ℹ️</div>
+        <div class="stat-val" id="siemInfo">0</div>
+        <div class="stat-lbl">Info Events</div>
+      </div>
+      <div class="stat-box" style="border-left-color:var(--green)">
+        <div class="stat-icon">✅</div>
+        <div class="stat-val" id="siemSuccess">0</div>
+        <div class="stat-lbl">Successful Logins</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title flex justify-between">
+        <span>📋 Activity Log</span>
+        <select id="siemFilter" onchange="renderSIEM()" style="font-size:12px;padding:4px 8px;border:1px solid var(--border);border-radius:6px">
+          <option value="">All Events</option>
+          <option value="danger">Critical</option>
+          <option value="warn">Warnings</option>
+          <option value="info">Info</option>
+          <option value="success">Success</option>
+        </select>
+      </div>
+      <div id="siemLogs" style="max-height:500px;overflow-y:auto"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════
+// GROQ CONFIG — key stored in localStorage, never in code
+// ════════════════════════════════════════════════════════
+const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+const MODEL_MAIN = "llama-3.3-70b-versatile";
+const MODEL_VISION = "meta-llama/llama-4-scout-17b-16e-instruct";
+
+function getGroqKey() {
+  return localStorage.getItem("rafiq_groq_key") || "";
+}
+function setGroqKey(key) {
+  localStorage.setItem("rafiq_groq_key", key.trim());
+}
+function clearGroqKey() {
+  localStorage.removeItem("rafiq_groq_key");
+}
+
+// ════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════
+let lang = "en";
+let currentUser = null;
+let siemLogs = [];
+let idCards = [];
+let payments = [];
+let bulkParsed = [];
+let teacherMsgs = [];
+let wellbeingMsgs = [];
+let currentDay = "Monday";
+let selectedPhoto = null;
+let speechRec = null;
+let isListening = { teacher: false, wellbeing: false };
+let editCardId = null;
+
+// ════════════════════════════════════════════════════════
+// DEMO DATA
+// ════════════════════════════════════════════════════════
+const DEMO_CARDS = [
+  { id:"IKH-S-001", nameEn:"Ahmad Hassan", nameAr:"أحمد حسن", role:"student", grade:"Grade 5A", dob:"2014-03-15", phone:"+961 70 111111", email:"ahmad@ikhaa.lb", parent:"Hassan Ahmad", parentPhone:"+961 70 222222", address:"Beirut", notes:"" },
+  { id:"IKH-S-002", nameEn:"Lara Khalil", nameAr:"لارا خليل", role:"student", grade:"Grade 5A", dob:"2014-07-22", phone:"+961 70 333333", email:"lara@ikhaa.lb", parent:"Khalil Saad", parentPhone:"+961 70 444444", address:"Tripoli", notes:"Allergy: nuts" },
+  { id:"IKH-S-003", nameEn:"Omar Nassar", nameAr:"عمر نصار", role:"student", grade:"Grade 5B", dob:"2014-01-10", phone:"+961 70 555555", email:"omar@ikhaa.lb", parent:"Nassar Ziad", parentPhone:"+961 70 666666", address:"Saida", notes:"" },
+  { id:"IKH-T-001", nameEn:"Ms. Rima Saleh", nameAr:"الأستاذة ريما صالح", role:"teacher", subject:"Science, Math", grade:"Grade 5", dob:"1985-05-20", phone:"+961 70 777777", email:"rima@ikhaa.lb", parent:"", parentPhone:"", address:"Beirut", notes:"Head of Science Dept." },
+  { id:"IKH-T-002", nameEn:"Mr. Karim Azar", nameAr:"الأستاذ كريم عازار", role:"teacher", subject:"English", grade:"Grades 4-6", dob:"1980-11-08", phone:"+961 70 888888", email:"karim@ikhaa.lb", parent:"", parentPhone:"", address:"Jounieh", notes:"" },
+  { id:"IKH-C-001", nameEn:"Mrs. Maya Haddad", nameAr:"المنسقة مايا حداد", role:"coordinator", subject:"Academic Coordinator", grade:"All Grades", dob:"1978-09-12", phone:"+961 70 999999", email:"maya@ikhaa.lb", parent:"", parentPhone:"", address:"Beirut", notes:"" },
+  { id:"IKH-A-001", nameEn:"Mr. Sami Khoury", nameAr:"الإداري سامي خوري", role:"admin", subject:"", grade:"Administration", dob:"1975-02-28", phone:"+961 70 101010", email:"sami@ikhaa.lb", parent:"", parentPhone:"", address:"Beirut", notes:"Finance Admin" },
+  { id:"IKH-P-001", nameEn:"Dr. Hana Frem", nameAr:"المديرة الدكتورة هنا فرم", role:"principal", subject:"", grade:"School Principal", dob:"1970-06-15", phone:"+961 70 121212", email:"hana@ikhaa.lb", parent:"", parentPhone:"", address:"Beirut", notes:"School Principal since 2015" }
+];
+
+const DEMO_PAYMENTS = [
+  { id:"PAY-001", studentId:"IKH-S-001", studentName:"Ahmad Hassan", grade:"Grade 5A", totalFees:3500, paid:3500, date:"2025-09-01", method:"Bank Transfer", notes:"Full year paid", status:"paid" },
+  { id:"PAY-002", studentId:"IKH-S-002", studentName:"Lara Khalil", grade:"Grade 5A", totalFees:3500, paid:2000, date:"2025-09-01", method:"Cash", notes:"Installment 1+2", status:"partial" },
+  { id:"PAY-003", studentId:"IKH-S-003", studentName:"Omar Nassar", grade:"Grade 5B", totalFees:3500, paid:0, date:"", method:"", notes:"", status:"pending" }
+];
+
+const AGENDA = {
+  Monday:[
+    {subject:"Science",icon:"🔬",color:"#4CAF50",tasks:["Study book p. 146→149","Do workbook p. 94 E1"]},
+    {subject:"English",icon:"🇬🇧",color:"#2196F3",tasks:["Read 'Where's Brownie?' page 153","Study vocabulary (1–3) page 72"]},
+    {subject:"Math",icon:"📐",color:"#FF9800",tasks:["HW Book p.105 nb 5+8 on C.B"]}
+  ],
+  Tuesday:[
+    {subject:"English",icon:"🇬🇧",color:"#2196F3",tasks:["Do Comprehension worksheet"]},
+    {subject:"Arabic",icon:"🇱🇧",color:"#9C27B0",tasks:["قراءة ص ١٠-١١","أجيب بالعودة للنص"]},
+    {subject:"Math Test",icon:"📊",color:"#F44336",tasks:["Review book p.101-105"]}
+  ],
+  Wednesday:[
+    {subject:"Quran",icon:"📖",color:"#009688",tasks:["حفظ سورة المزمل من ١١ إلى ١٩"]},
+    {subject:"Arabic",icon:"🇱🇧",color:"#9C27B0",tasks:["مراجعة ص ١٨٦-١٨٧","التدرب على الإملاء"]}
+  ],
+  Thursday:[
+    {subject:"English",icon:"🇬🇧",color:"#2196F3",tasks:["Read page 154","Study vocabulary (4–6) page 72-73"]}
+  ],
+  Friday:[
+    {subject:"Arabic",icon:"🇱🇧",color:"#9C27B0",tasks:["مراجعة ص ٢٣-٢٥","حفظ الإعراب ص ٢٦"]}
+  ]
+};
+
+const EXERCISES = [
+  { id:"E1", page:94, topic:"Passage of Light Through Objects", subject:"Science",
+    instructions:"Indicate if statements are TRUE or FALSE.",
+    statements:[
+      {num:1,text:"A red filter absorbs red light and allows all other colors to pass through.",correct:false},
+      {num:2,text:"A translucent medium allows all the light to pass through.",correct:false},
+      {num:3,text:"Light propagates in transparent mediums and in a vacuum.",correct:true},
+      {num:4,text:"A colored filter allows light different from its own color to pass through.",correct:false}
+    ]
+  }
+];
+
+// ════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════
+document.addEventListener("DOMContentLoaded", () => {
+  idCards = [...DEMO_CARDS];
+  payments = [...DEMO_PAYMENTS];
+  initSpeech();
+  renderTeacher();
+  renderCards();
+  renderPayments();
+  renderDashboard();
+  renderAnalytics();
+  renderSIEM();
+  logSIEM("info", "System", "Platform initialized — Ikhaa National School");
+  logSIEM("success", "System", "All modules loaded successfully");
+  logSIEM("warn", "Security", "3 students have pending payments");
+  spawnGlitter();
+  // Check API key on load
+  checkApiKeyStatus();
+  if(!getGroqKey()) {
+    setTimeout(() => openApiKeyModal(), 800);
+  }
+});
+
+// ════════════════════════════════════════════════════════
+// API KEY MANAGEMENT
+// ════════════════════════════════════════════════════════
+function openApiKeyModal() {
+  const existing = getGroqKey();
+  if(existing) document.getElementById("apiKeyInput").value = existing;
+  document.getElementById("apiKeyError").style.display = "none";
+  document.getElementById("apiKeyModal").classList.add("open");
+}
+function saveApiKey() {
+  const val = document.getElementById("apiKeyInput").value.trim();
+  if(!val.startsWith("gsk_")) {
+    document.getElementById("apiKeyError").style.display = "block";
+    return;
+  }
+  setGroqKey(val);
+  document.getElementById("apiKeyModal").classList.remove("open");
+  checkApiKeyStatus();
+  logSIEM("success", "System", "Groq API key configured and saved to browser");
+}
+function skipApiKey() {
+  document.getElementById("apiKeyModal").classList.remove("open");
+  logSIEM("warn", "System", "API key not configured — AI features disabled");
+}
+function checkApiKeyStatus() {
+  const btn = document.getElementById("apiKeyBtn");
+  if(getGroqKey()) {
+    btn.style.background = "#e8f5e9";
+    btn.style.color = "#2e7d32";
+    btn.textContent = "✅ API Key";
+  } else {
+    btn.style.background = "#ffebee";
+    btn.style.color = "#c62828";
+    btn.textContent = "⚠️ No API Key";
+  }
+}
+
+// ════════════════════════════════════════════════════════
+// LANGUAGE TOGGLE
+// ════════════════════════════════════════════════════════
+function toggleLang() {
+  lang = lang === "en" ? "ar" : "en";
+  document.getElementById("langBtn").textContent = lang === "en" ? "🌐 عربي" : "🌐 English";
+  document.querySelectorAll("[data-en]").forEach(el => {
+    el.textContent = lang === "en" ? el.dataset.en : el.dataset.ar;
+  });
+  document.querySelectorAll("[data-label-en]").forEach(el => {
+    el.textContent = lang === "en" ? el.dataset.labelEn : el.dataset.labelAr;
+  });
+  document.body.style.direction = lang === "ar" ? "rtl" : "ltr";
+  logSIEM("info", "User", `Language switched to ${lang === "en" ? "English" : "Arabic"}`);
+}
+
+// ════════════════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════════════════
+function showPage(name) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("page-"+name).classList.add("active");
+  const btns = document.querySelectorAll(".nav-btn");
+  btns.forEach(b => { if(b.getAttribute("onclick") === `showPage('${name}')`) b.classList.add("active"); });
+  logSIEM("info", currentUser?.name || "Guest", `Navigated to ${name}`);
+  if(name === "analytics") renderAnalytics();
+}
+
+// ════════════════════════════════════════════════════════
+// LOGIN
+// ════════════════════════════════════════════════════════
+function openLogin() {
+  if(currentUser) { doLogout(); return; }
+  document.getElementById("loginModal").classList.add("open");
+}
+function closeLogin() { document.getElementById("loginModal").classList.remove("open"); }
+function doLogin() {
+  const user = document.getElementById("loginUser").value || "User";
+  const role = document.getElementById("loginRole").value;
+  const roleNames = { admin:"Administrator", principal:"Principal", coordinator:"Coordinator", teacher:"Teacher", student:"Student", parent:"Parent" };
+  currentUser = { name: user, role };
+  document.getElementById("userBadge").textContent = `${roleEmoji(role)} ${user.split("@")[0]}`;
+  document.getElementById("dashRoleBadge").textContent = roleNames[role];
+  document.getElementById("dashRoleBadge").className = "badge badge-" + roleBadgeColor(role);
+  closeLogin();
+  logSIEM("success", user, `Logged in as ${roleNames[role]}`);
+  renderDashboard();
+}
+function doLogout() {
+  logSIEM("warn", currentUser?.name || "User", "Logged out");
+  currentUser = null;
+  document.getElementById("userBadge").textContent = "🔐 Login";
+  document.getElementById("dashRoleBadge").textContent = "Not Logged In";
+  document.getElementById("dashRoleBadge").className = "badge badge-blue";
+}
+function roleEmoji(r) { return {admin:"⚙️",principal:"🎓",coordinator:"📋",teacher:"👨‍🏫",student:"🎒",parent:"👨‍👩‍👧"}[r] || "👤"; }
+function roleBadgeColor(r) { return {admin:"red",principal:"purple",coordinator:"orange",teacher:"blue",student:"green",parent:"teal"}[r] || "blue"; }
+
+// ════════════════════════════════════════════════════════
+// DASHBOARD
+// ════════════════════════════════════════════════════════
+function renderDashboard() {
+  const students = idCards.filter(c => c.role === "student").length;
+  const teachers = idCards.filter(c => c.role === "teacher").length;
+  const totalPaid = payments.reduce((s,p) => s + p.paid, 0);
+  const alerts = siemLogs.filter(l => l.type === "danger").length;
+  document.getElementById("statStudents").textContent = students;
+  document.getElementById("statTeachers").textContent = teachers;
+  document.getElementById("statRevenue").textContent = "$" + totalPaid.toLocaleString();
+  document.getElementById("statAlerts").textContent = alerts;
+  document.getElementById("recentActivity").innerHTML = siemLogs.slice(-5).reverse().map(l =>
+    `<div style="padding:4px 0;border-bottom:1px solid var(--border);font-size:12px">
+      <span style="color:${logColor(l.type)}">●</span> <strong>${l.user}</strong>: ${l.msg}
+      <span style="float:right;color:#aaa">${l.time}</span>
+    </div>`
+  ).join("");
+  const pending = payments.filter(p => p.status !== "paid");
+  document.getElementById("pendingPayments").innerHTML = pending.length === 0
+    ? '<p style="color:var(--green);font-size:13px">✅ All payments up to date!</p>'
+    : pending.map(p => `
+        <div style="padding:8px;border-radius:8px;background:#fff3e0;margin-bottom:6px;font-size:12px">
+          ⚠️ <strong>${p.studentName}</strong> — Balance: <span style="color:var(--red)">$${(p.totalFees - p.paid).toLocaleString()}</span>
+        </div>`).join("");
+}
+
+// ════════════════════════════════════════════════════════
+// ID CARDS
+// ════════════════════════════════════════════════════════
+function renderCards(filter="", roleFilter="") {
+  const grid = document.getElementById("cardGrid");
+  let cards = idCards.filter(c => {
+    const matchText = !filter || c.nameEn.toLowerCase().includes(filter) || c.nameAr.includes(filter) || c.id.toLowerCase().includes(filter) || (c.grade||"").toLowerCase().includes(filter);
+    const matchRole = !roleFilter || c.role === roleFilter;
+    return matchText && matchRole;
+  });
+  if(cards.length === 0) { grid.innerHTML = '<p style="color:#aaa;padding:2rem">No results found.</p>'; return; }
+  grid.innerHTML = cards.map(c => `
+    <div class="id-card">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="id-avatar">${roleEmoji(c.role)}</div>
+        <div style="flex:1">
+          <div class="id-name">${c.nameEn}</div>
+          <div class="id-name" style="font-size:.85rem;color:#888;direction:rtl">${c.nameAr}</div>
+          <div class="id-info">🆔 ${c.id}</div>
+          <div class="id-info">📍 ${c.grade || c.subject || ""}</div>
+          ${c.phone ? `<div class="id-info">📞 ${c.phone}</div>` : ""}
+          ${c.parent ? `<div class="id-info">👨‍👩‍👧 ${c.parent}</div>` : ""}
+          <span class="badge badge-${roleBadgeColor(c.role)}" style="margin-top:6px">${c.role.toUpperCase()}</span>
+        </div>
+      </div>
+      <div class="id-actions">
+        <button class="btn btn-primary btn-sm" onclick="editCard('${c.id}')">✏️ Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteCard('${c.id}')">🗑️ Delete</button>
+        <button class="btn btn-success btn-sm" onclick="printCard('${c.id}')">🖨️ Print</button>
+      </div>
+    </div>
+  `).join("");
+}
+function filterCards() {
+  renderCards(document.getElementById("cardSearch").value.toLowerCase(), document.getElementById("cardRoleFilter").value);
+}
+function openAddCard() {
+  editCardId = null;
+  document.getElementById("addCardTitle").textContent = "➕ Add Person";
+  ["cf-name-en","cf-name-ar","cf-id","cf-grade","cf-subject","cf-phone","cf-email","cf-parent","cf-parent-phone","cf-address","cf-notes","cf-edit-id"].forEach(id => { const el = document.getElementById(id); if(el) el.value = ""; });
+  document.getElementById("cf-role").value = "student";
+  document.getElementById("cf-dob").value = "";
+  toggleCardFields();
+  document.getElementById("addCardModal").classList.add("open");
+}
+function editCard(id) {
+  const c = idCards.find(x => x.id === id);
+  if(!c) return;
+  editCardId = id;
+  document.getElementById("addCardTitle").textContent = "✏️ Edit: " + c.nameEn;
+  document.getElementById("cf-name-en").value = c.nameEn;
+  document.getElementById("cf-name-ar").value = c.nameAr;
+  document.getElementById("cf-role").value = c.role;
+  document.getElementById("cf-id").value = c.id;
+  document.getElementById("cf-grade").value = c.grade || "";
+  document.getElementById("cf-subject").value = c.subject || "";
+  document.getElementById("cf-dob").value = c.dob || "";
+  document.getElementById("cf-phone").value = c.phone || "";
+  document.getElementById("cf-email").value = c.email || "";
+  document.getElementById("cf-parent").value = c.parent || "";
+  document.getElementById("cf-parent-phone").value = c.parentPhone || "";
+  document.getElementById("cf-address").value = c.address || "";
+  document.getElementById("cf-notes").value = c.notes || "";
+  toggleCardFields();
+  document.getElementById("addCardModal").classList.add("open");
+}
+function toggleCardFields() {
+  const role = document.getElementById("cf-role").value;
+  const isStudent = role === "student";
+  document.getElementById("cf-parent-wrap").style.display = isStudent ? "" : "none";
+  document.getElementById("cf-parent-phone-wrap").style.display = isStudent ? "" : "none";
+  document.getElementById("cf-grade-wrap").style.display = isStudent || role === "teacher" || role === "coordinator" ? "" : "none";
+}
+function saveCard() {
+  const nameEn = document.getElementById("cf-name-en").value.trim();
+  if(!nameEn) { alert("Name is required!"); return; }
+  const card = {
+    id: document.getElementById("cf-id").value.trim() || "IKH-" + Date.now(),
+    nameEn, nameAr: document.getElementById("cf-name-ar").value.trim(),
+    role: document.getElementById("cf-role").value,
+    grade: document.getElementById("cf-grade").value.trim(),
+    subject: document.getElementById("cf-subject").value.trim(),
+    dob: document.getElementById("cf-dob").value,
+    phone: document.getElementById("cf-phone").value.trim(),
+    email: document.getElementById("cf-email").value.trim(),
+    parent: document.getElementById("cf-parent").value.trim(),
+    parentPhone: document.getElementById("cf-parent-phone").value.trim(),
+    address: document.getElementById("cf-address").value.trim(),
+    notes: document.getElementById("cf-notes").value.trim()
+  };
+  if(editCardId) {
+    const idx = idCards.findIndex(c => c.id === editCardId);
+    if(idx >= 0) idCards[idx] = card;
+    logSIEM("info", currentUser?.name || "Admin", `Updated ID card: ${nameEn}`);
+  } else {
+    idCards.push(card);
+    logSIEM("success", currentUser?.name || "Admin", `Added new ${card.role}: ${nameEn}`);
+  }
+  closeModal("addCardModal");
+  renderCards();
+  renderDashboard();
+}
+function deleteCard(id) {
+  const c = idCards.find(x => x.id === id);
+  if(!c) return;
+  if(!confirm(`Delete ${c.nameEn}? This cannot be undone.`)) return;
+  idCards = idCards.filter(x => x.id !== id);
+  logSIEM("danger", currentUser?.name || "Admin", `DELETED ID card: ${c.nameEn} (${id})`);
+  renderCards(); renderDashboard();
+}
+function printCard(id) {
+  const c = idCards.find(x => x.id === id);
+  if(!c) return;
+  const w = window.open("","_blank");
+  w.document.write(`<html><head><title>ID Card - ${c.nameEn}</title>
+    <style>body{font-family:Arial,sans-serif;padding:20px}
+    .card{border:3px solid #5DADE2;border-radius:16px;padding:20px;max-width:340px;margin:0 auto}
+    .top-bar{background:linear-gradient(135deg,#5DADE2,#B088D9);height:8px;border-radius:8px;margin-bottom:12px}
+    .school{text-align:center;font-size:12px;color:#888;margin-bottom:8px}
+    .name{font-size:18px;font-weight:bold;color:#2C3E50}
+    .ar{font-size:14px;color:#888;direction:rtl}
+    .info{font-size:12px;margin:3px 0;color:#555}
+    .badge{background:#e3f2fd;color:#1565c0;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+    </style></head><body>
+    <div class="card">
+      <div class="top-bar"></div>
+      <div class="school">🏫 Ikhaa National School — مدرسة الإخاء الوطنية</div>
+      <div class="name">${c.nameEn}</div>
+      <div class="ar">${c.nameAr}</div>
+      <div class="info">🆔 ${c.id}</div>
+      <div class="info">📍 ${c.grade || c.subject || ""}</div>
+      ${c.dob ? `<div class="info">🎂 ${c.dob}</div>` : ""}
+      ${c.phone ? `<div class="info">📞 ${c.phone}</div>` : ""}
+      ${c.parent ? `<div class="info">👨‍👩‍👧 ${c.parent} — ${c.parentPhone}</div>` : ""}
+      <br><span class="badge">${c.role.toUpperCase()}</span>
+    </div>
+    <script>window.print()<\/script></body></html>`);
+  logSIEM("info", currentUser?.name || "Admin", `Printed ID card: ${c.nameEn}`);
+}
+
+// ════════════════════════════════════════════════════════
+// BULK IMPORT
+// ════════════════════════════════════════════════════════
+function openBulkImport() { document.getElementById("bulkModal").classList.add("open"); }
+async function processBulkFile(input) {
+  const file = input.files[0];
+  if(!file) return;
+  const preview = document.getElementById("bulkPreview");
+  preview.innerHTML = "<p style='color:#888'>Processing file with AI...</p>";
+  const text = await file.text();
+  const lines = text.split("\n").filter(l => l.trim());
+  bulkParsed = lines.slice(0,20).map((line,i) => {
+    const parts = line.split(",").map(p => p.trim());
+    return {
+      id: `IKH-BULK-${Date.now()}-${i}`,
+      nameEn: parts[0] || `Person ${i+1}`,
+      nameAr: parts[1] || "",
+      role: (parts[2] || "student").toLowerCase().trim(),
+      grade: parts[3] || "",
+      phone: parts[4] || "",
+      email: parts[5] || "",
+      parent:"", parentPhone:"", address:"", subject:"", dob:"", notes:"Bulk import"
+    };
+  });
+  preview.innerHTML = `<p style='color:var(--green);font-weight:700'>✅ Found ${bulkParsed.length} records:</p>` +
+    bulkParsed.map(c => `<div style='padding:4px;border-bottom:1px solid var(--border);font-size:11px'>
+      ${roleEmoji(c.role)} <strong>${c.nameEn}</strong> — ${c.role} — ${c.grade}</div>`).join("");
+  document.getElementById("bulkImportBtn").disabled = false;
+}
+function confirmBulkImport() {
+  idCards.push(...bulkParsed);
+  logSIEM("success", currentUser?.name || "Admin", `Bulk imported ${bulkParsed.length} records`);
+  closeModal("bulkModal");
+  renderCards(); renderDashboard();
+  bulkParsed = [];
+  document.getElementById("bulkPreview").innerHTML = "";
+  document.getElementById("bulkImportBtn").disabled = true;
+}
+
+// ════════════════════════════════════════════════════════
+// PAYMENTS
+// ════════════════════════════════════════════════════════
+function renderPayments(filter="", statusFilter="") {
+  const rows = payments.filter(p => {
+    const m = !filter || p.studentName.toLowerCase().includes(filter);
+    const s = !statusFilter || p.status === statusFilter;
+    return m && s;
+  });
+  const totalFees = payments.reduce((a,p) => a+p.totalFees,0);
+  const totalPaid = payments.reduce((a,p) => a+p.paid,0);
+  const totalDue = totalFees - totalPaid;
+  const pending = payments.filter(p => p.status !== "paid").length;
+  document.getElementById("payStatPaid").textContent = "$" + totalPaid.toLocaleString();
+  document.getElementById("payStatDue").textContent = "$" + totalDue.toLocaleString();
+  document.getElementById("payStatPending").textContent = pending;
+  document.getElementById("payStatTotal").textContent = "$" + totalFees.toLocaleString();
+  document.getElementById("payTable").innerHTML = rows.map(p => {
+    const bal = p.totalFees - p.paid;
+    const statusBadge = p.status === "paid" ? "badge-green" : p.status === "partial" ? "badge-orange" : "badge-red";
+    return `<tr>
+      <td><strong>${p.studentName}</strong></td>
+      <td>${p.grade}</td>
+      <td>$${p.totalFees.toLocaleString()}</td>
+      <td style="color:var(--green)">$${p.paid.toLocaleString()}</td>
+      <td style="color:${bal > 0 ? 'var(--red)' : 'var(--green)'}">$${bal.toLocaleString()}</td>
+      <td><span class="badge ${statusBadge}">${p.status.toUpperCase()}</span></td>
+      <td>
+        <button class="btn btn-primary btn-sm" onclick="editPayment('${p.id}')">✏️</button>
+        <button class="btn btn-success btn-sm" onclick="showReceipt('${p.id}')">🧾 وصل</button>
+        <button class="btn btn-danger btn-sm" onclick="deletePayment('${p.id}')">🗑️</button>
+      </td>
+    </tr>`;
+  }).join("");
+}
+function filterPayments() {
+  renderPayments(document.getElementById("paySearch").value.toLowerCase(), document.getElementById("payStatusFilter").value);
+}
+function openAddPayment() {
+  document.getElementById("pay-edit-id").value = "";
+  document.getElementById("payModalTitle").textContent = "💳 Add Payment Record";
+  const sel = document.getElementById("pay-student");
+  sel.innerHTML = idCards.filter(c => c.role === "student").map(c => `<option value="${c.id}">${c.nameEn} (${c.grade})</option>`).join("");
+  document.getElementById("pay-total").value = "3500";
+  document.getElementById("pay-amount").value = "";
+  document.getElementById("pay-date").value = new Date().toISOString().split("T")[0];
+  document.getElementById("pay-method").value = "Cash";
+  document.getElementById("pay-notes").value = "";
+  document.getElementById("printReceiptBtn").disabled = true;
+  document.getElementById("addPaymentModal").classList.add("open");
+}
+function editPayment(id) {
+  const p = payments.find(x => x.id === id);
+  if(!p) return;
+  openAddPayment();
+  document.getElementById("pay-edit-id").value = id;
+  document.getElementById("payModalTitle").textContent = "✏️ Edit Payment: " + p.studentName;
+  const sel = document.getElementById("pay-student");
+  [...sel.options].forEach(o => { if(o.value === p.studentId) o.selected = true; });
+  document.getElementById("pay-total").value = p.totalFees;
+  document.getElementById("pay-amount").value = p.paid;
+  document.getElementById("pay-date").value = p.date;
+  document.getElementById("pay-method").value = p.method;
+  document.getElementById("pay-notes").value = p.notes;
+  document.getElementById("printReceiptBtn").disabled = false;
+}
+function savePayment() {
+  const editId = document.getElementById("pay-edit-id").value;
+  const studentId = document.getElementById("pay-student").value;
+  const student = idCards.find(c => c.id === studentId);
+  const totalFees = parseFloat(document.getElementById("pay-total").value) || 0;
+  const paid = parseFloat(document.getElementById("pay-amount").value) || 0;
+  const status = paid >= totalFees ? "paid" : paid > 0 ? "partial" : "pending";
+  const rec = {
+    id: editId || "PAY-" + Date.now(),
+    studentId, studentName: student?.nameEn || "Unknown",
+    grade: student?.grade || "",
+    totalFees, paid, status,
+    date: document.getElementById("pay-date").value,
+    method: document.getElementById("pay-method").value,
+    notes: document.getElementById("pay-notes").value
+  };
+  if(editId) {
+    const idx = payments.findIndex(p => p.id === editId);
+    if(idx >= 0) payments[idx] = rec;
+    logSIEM("info", currentUser?.name || "Admin", `Updated payment for ${rec.studentName}: $${paid}`);
+  } else {
+    payments.push(rec);
+    logSIEM("success", currentUser?.name || "Admin", `Payment recorded: ${rec.studentName} paid $${paid}`);
+  }
+  closeModal("addPaymentModal");
+  renderPayments(); renderDashboard();
+}
+function deletePayment(id) {
+  const p = payments.find(x => x.id === id);
+  if(!p || !confirm(`Delete payment record for ${p.studentName}?`)) return;
+  payments = payments.filter(x => x.id !== id);
+  logSIEM("danger", currentUser?.name || "Admin", `DELETED payment record: ${p.studentName}`);
+  renderPayments(); renderDashboard();
+}
+function showReceipt(id) {
+  const p = payments.find(x => x.id === id);
+  if(!p) return;
+  const refNum = "REF-" + p.id + "-" + new Date().getFullYear();
+  document.getElementById("receiptContent").innerHTML = `
+    <div class="receipt" style="direction:rtl;text-align:right">
+      <div style="text-align:center;margin-bottom:1rem">
+        <div style="font-size:24px">🏫</div>
+        <strong style="font-size:1.1rem">مدرسة الإخاء الوطنية</strong><br>
+        <span style="font-size:11px;color:#888">Ikhaa National School</span>
+      </div>
+      <div style="border-top:2px dashed var(--border);border-bottom:2px dashed var(--border);padding:1rem 0;margin:1rem 0">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+          <span>رقم الوصل:</span><strong>${refNum}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+          <span>اسم الطالب:</span><strong>${p.studentName}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+          <span>الصف:</span><strong>${p.grade}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+          <span>المبلغ المدفوع:</span><strong style="color:var(--green)">$${p.paid.toLocaleString()}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+          <span>الرصيد المتبقي:</span><strong style="color:${p.totalFees-p.paid>0?'var(--red)':'var(--green)'}">$${(p.totalFees-p.paid).toLocaleString()}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+          <span>طريقة الدفع:</span><strong>${p.method}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+          <span>التاريخ:</span><strong>${p.date}</strong>
+        </div>
+        ${p.notes ? `<div style="font-size:12px;color:#888;margin-top:6px">ملاحظة: ${p.notes}</div>` : ""}
+      </div>
+      <div style="text-align:center;font-size:11px;color:#aaa">توقيع الإدارة: ________________</div>
+    </div>`;
+  document.getElementById("receiptModal").classList.add("open");
+  logSIEM("info", currentUser?.name || "Admin", `Printed receipt for ${p.studentName} — ${refNum}`);
+}
+
+// ════════════════════════════════════════════════════════
+// TEACHER
+// ════════════════════════════════════════════════════════
+function renderTeacher() {
+  const days = Object.keys(AGENDA);
+  document.getElementById("dayBtns").innerHTML = days.map(d =>
+    `<button class="day-btn ${d===currentDay?'active':''}" onclick="switchDay('${d}')">${d.slice(0,3)}</button>`
+  ).join("");
+  renderHW();
+}
+function switchDay(d) {
+  currentDay = d;
+  document.querySelectorAll(".day-btn").forEach(b => b.classList.remove("active"));
+  event.target.classList.add("active");
+  renderHW();
+  teacherMsgs = [];
+  renderTeacherMsgs();
+}
+function renderHW() {
+  const tasks = AGENDA[currentDay] || [];
+  document.getElementById("hwList").innerHTML = tasks.map(s =>
+    s.tasks.map(t => `<div class="hw-item" style="border-left-color:${s.color}" onclick="selectSubject('${s.subject}')">
+      ${s.icon} <strong style="color:${s.color}">${s.subject}</strong><br><span style="font-size:11px">${t}</span>
+    </div>`).join("")
+  ).join("");
+}
+function selectSubject(subject) {
+  const ex = EXERCISES.find(e => e.subject === subject);
+  if(ex) {
+    document.getElementById("exBox").classList.remove("hidden");
+    document.getElementById("exContent").innerHTML = `
+      <div style="font-size:12px">
+        <span style="background:var(--teal);color:white;padding:2px 8px;border-radius:6px;font-size:10px">${ex.id}</span>
+        <strong style="margin-left:8px">${ex.topic}</strong><br>
+        <span style="color:#666;font-size:11px">${ex.instructions}</span>
+        ${ex.statements ? ex.statements.map(s => `<div style="margin-top:4px;font-size:11px;color:#888">• S${s.num}: ${s.text.substring(0,60)}...</div>`).join("") : ""}
+      </div>`;
+  }
+  if(teacherMsgs.length === 0) {
+    const greet = `Let's work on ${subject}! 📚 Ask me anything or tell me your answer!`;
+    pushMsg("teacher", "bot", greet);
+  }
+}
+function sendTeacher() {
+  const input = document.getElementById("teacherInput");
+  const text = input.value.trim();
+  if(!text && !selectedPhoto) return;
+  input.value = "";
+  if(text) pushMsg("teacher", "user", text);
+  askGroq("teacher", text);
+}
+async function askGroq(mode, userText) {
+  const isTeacher = mode === "teacher";
+  const msgs = isTeacher ? teacherMsgs : wellbeingMsgs;
+
+  // Guard: no API key
+  if(!getGroqKey()) {
+    pushMsg(mode, "bot", "⚠️ No Groq API key found. Click the '⚠️ No API Key' button in the header to add your key. Get a free key at console.groq.com");
+    return;
+  }
+  const systemPrompt = isTeacher
+    ? `You are Rafiq, a warm and encouraging private teacher for Grade 5 students at Ikhaa National School in Lebanon. You teach Math, Science, English, and Arabic. Give hints rather than direct answers. Use simple clear examples. Be supportive. If a photo is shared, analyze the homework in it. Respond in ${lang === "ar" ? "Arabic" : "English"}.`
+    : `You are Rafiq, a compassionate school counselor and wellbeing companion. Listen with empathy. Support students dealing with stress, friendships, academic pressure. Never give clinical advice. Encourage talking to trusted adults for serious issues. Keep responses warm and concise. Respond in ${lang === "ar" ? "Arabic" : "English"}.`;
+  const history = msgs.slice(-6).map(m => ({ role: m.role === "bot" ? "assistant" : "user", content: m.text }));
+  let model = MODEL_MAIN;
+  let messages = [{ role:"system", content: systemPrompt }, ...history];
+  if(selectedPhoto) {
+    model = MODEL_VISION;
+    messages = [{ role:"system", content: systemPrompt }, {
+      role:"user", content:[
+        { type:"image_url", image_url:{ url: selectedPhoto } },
+        { type:"text", text: userText || "What homework is shown in this image? Help me understand it." }
+      ]
+    }];
+    selectedPhoto = null;
+    document.getElementById("photoPreviewWrap").innerHTML = "";
+  } else {
+    messages.push({ role:"user", content: userText });
+  }
+  const thinkId = "think-" + Date.now();
+  const area = document.getElementById(isTeacher ? "teacherMsgs" : "wellbeingMsgs");
+  area.innerHTML += `<div id="${thinkId}" class="msg bot"><div class="bubble" style="background:#f0f0f0;color:#aaa;font-style:italic">Rafiq is thinking...</div></div>`;
+  area.scrollTop = area.scrollHeight;
+  try {
+    const res = await fetch(GROQ_URL, {
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+getGroqKey()},
+      body: JSON.stringify({ model, max_tokens:300, messages })
+    });
+    const data = await res.json();
+    const reply = data.choices?.[0]?.message?.content || "I'm here to help! Could you say that again?";
+    document.getElementById(thinkId)?.remove();
+    pushMsg(mode, "bot", reply);
+  } catch(e) {
+    document.getElementById(thinkId)?.remove();
+    pushMsg(mode, "bot", "Connection issue. Please try again!");
+  }
+}
+function pushMsg(mode, role, text) {
+  const time = new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+  const msg = { role, text, time };
+  if(mode === "teacher") { teacherMsgs.push(msg); renderTeacherMsgs(); }
+  else { wellbeingMsgs.push(msg); renderWellbeingMsgs(); }
+}
+function renderTeacherMsgs() {
+  const area = document.getElementById("teacherMsgs");
+  area.innerHTML = teacherMsgs.length === 0
+    ? `<div style="text-align:center;color:#aaa;padding:2rem"><div style="font-size:40px">👨‍🏫</div><p>Select a homework task to start!</p></div>`
+    : teacherMsgs.map(m => `<div class="msg ${m.role}">
+        ${m.role==="bot"?'<div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--purple));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">👨‍🏫</div>':""}
+        <div><div class="bubble">${m.text}</div><div class="msg-time">${m.time}</div></div>
+      </div>`).join("");
+  area.scrollTop = area.scrollHeight;
+}
+
+// PHOTO ATTACHMENT
+function handlePhoto(input) {
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    selectedPhoto = e.target.result;
+    document.getElementById("photoPreviewWrap").innerHTML =
+      `<img src="${selectedPhoto}" class="photo-preview"><br>
+       <button onclick="clearPhoto()" style="font-size:11px;color:var(--red);background:none;border:none;cursor:pointer">✕ Remove</button>`;
+    pushMsg("teacher","user","📷 [Photo attached — analyzing homework...]");
+    askGroq("teacher", "Please analyze this homework image and help me understand what to do.");
+  };
+  reader.readAsDataURL(file);
+}
+function clearPhoto() {
+  selectedPhoto = null;
+  document.getElementById("photoPreviewWrap").innerHTML = "";
+  document.getElementById("photoInput").value = "";
+}
+
+// ════════════════════════════════════════════════════════
+// WELLBEING
+// ════════════════════════════════════════════════════════
+function sendWellbeing() {
+  const input = document.getElementById("wellbeingInput");
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = "";
+  pushMsg("wellbeing","user",text);
+  askGroq("wellbeing",text);
+}
+function renderWellbeingMsgs() {
+  const area = document.getElementById("wellbeingMsgs");
+  area.innerHTML = wellbeingMsgs.length === 0
+    ? `<div style="text-align:center;color:#aaa;padding:2rem"><p>Start by saying hi! 👋</p></div>`
+    : wellbeingMsgs.map(m => `<div class="msg ${m.role}">
+        ${m.role==="bot"?'<div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--purple));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">😊</div>':""}
+        <div><div class="bubble">${m.text}</div><div class="msg-time">${m.time}</div></div>
+      </div>`).join("");
+  area.scrollTop = area.scrollHeight;
+}
+
+// ════════════════════════════════════════════════════════
+// ANALYTICS
+// ════════════════════════════════════════════════════════
+function renderAnalytics() {
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const mData = [12,18,25,30,22,28,15,8,35,42,38,20];
+  const yData = [120,185,220,275];
+  const yLabels = ["2022","2023","2024","2025"];
+  const maxM = Math.max(...mData);
+  const maxY = Math.max(...yData);
+  document.getElementById("monthlyChart").innerHTML = mData.map((v,i) =>
+    `<div class="chart-bar" style="height:${(v/maxM)*100}%" title="${months[i]}: ${v} sessions">
+      <div class="bar-tip">${v}</div>
+    </div>`).join("");
+  document.getElementById("monthlyLabels").innerHTML = months.map(m => `<span>${m}</span>`).join("");
+  document.getElementById("yearlyChart").innerHTML = yData.map((v,i) =>
+    `<div class="chart-bar" style="height:${(v/maxY)*100}%;background:linear-gradient(to top,var(--pink),var(--purple))" title="${yLabels[i]}: ${v}">
+      <div class="bar-tip">${v}</div>
+    </div>`).join("");
+  document.getElementById("yearlyLabels").innerHTML = yLabels.map(y => `<span>${y}</span>`).join("");
+  const subjects = [{s:"Science",n:42,c:"var(--green)"},{s:"Math",n:38,c:"var(--orange)"},{s:"English",n:35,c:"var(--teal)"},{s:"Arabic",n:28,c:"var(--purple)"}];
+  document.getElementById("subjectBreakdown").innerHTML = subjects.map(x =>
+    `<div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>${x.s}</span><strong>${x.n} sessions</strong></div>
+      <div style="background:#f0f0f0;border-radius:6px;height:8px"><div style="background:${x.c};height:8px;border-radius:6px;width:${(x.n/42)*100}%"></div></div>
+    </div>`).join("");
+  const totalFees = payments.reduce((a,p)=>a+p.totalFees,0);
+  const totalPaid = payments.reduce((a,p)=>a+p.paid,0);
+  document.getElementById("paymentOverview").innerHTML = `
+    <div style="font-size:13px">
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)">
+        <span>Total Fees</span><strong>$${totalFees.toLocaleString()}</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)">
+        <span>Collected</span><strong style="color:var(--green)">$${totalPaid.toLocaleString()}</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0">
+        <span>Outstanding</span><strong style="color:var(--red)">$${(totalFees-totalPaid).toLocaleString()}</strong>
+      </div>
+      <div style="background:#f0f0f0;border-radius:6px;height:10px;margin-top:8px">
+        <div style="background:var(--green);height:10px;border-radius:6px;width:${totalFees>0?Math.round((totalPaid/totalFees)*100):0}%"></div>
+      </div>
+      <p style="font-size:11px;color:#888;margin-top:4px">${totalFees>0?Math.round((totalPaid/totalFees)*100):0}% collected</p>
+    </div>`;
+  const roles = ["student","teacher","coordinator","admin","principal"];
+  document.getElementById("userBreakdown").innerHTML = roles.map(r => {
+    const count = idCards.filter(c => c.role === r).length;
+    return `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px">
+      <span>${roleEmoji(r)} ${r.charAt(0).toUpperCase()+r.slice(1)}s</span>
+      <strong>${count}</strong>
+    </div>`;
+  }).join("");
+}
+
+// ════════════════════════════════════════════════════════
+// SIEM
+// ════════════════════════════════════════════════════════
+function logSIEM(type, user, msg) {
+  siemLogs.push({ type, user, msg, time: new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"}) });
+  if(document.getElementById("page-siem")?.classList.contains("active")) renderSIEM();
+  renderDashboard();
+}
+function renderSIEM() {
+  const filter = document.getElementById("siemFilter")?.value || "";
+  const logs = filter ? siemLogs.filter(l => l.type === filter) : siemLogs;
+  document.getElementById("siemDanger").textContent = siemLogs.filter(l=>l.type==="danger").length;
+  document.getElementById("siemWarn").textContent = siemLogs.filter(l=>l.type==="warn").length;
+  document.getElementById("siemInfo").textContent = siemLogs.filter(l=>l.type==="info").length;
+  document.getElementById("siemSuccess").textContent = siemLogs.filter(l=>l.type==="success").length;
+  document.getElementById("statAlerts").textContent = siemLogs.filter(l=>l.type==="danger").length;
+  document.getElementById("siemLogs").innerHTML = [...logs].reverse().map(l =>
+    `<div class="siem-log ${l.type}">
+      <span style="font-size:16px">${logIcon(l.type)}</span>
+      <span style="font-weight:700;min-width:80px">${l.user}</span>
+      <span style="flex:1">${l.msg}</span>
+      <span style="font-size:10px;opacity:.7">${l.time}</span>
+    </div>`).join("");
+}
+function logIcon(t) { return {danger:"🚨",warn:"⚠️",info:"ℹ️",success:"✅"}[t]||"•"; }
+function logColor(t) { return {danger:"var(--red)",warn:"var(--orange)",info:"var(--teal)",success:"var(--green)"}[t]||"#888"; }
+function clearSIEM() {
+  if(!confirm("Clear all SIEM logs?")) return;
+  siemLogs = [];
+  logSIEM("warn", currentUser?.name || "Admin", "All SIEM logs cleared");
+  renderSIEM();
+}
+function exportSIEM() {
+  const csv = ["Time,Type,User,Event", ...siemLogs.map(l => `"${l.time}","${l.type}","${l.user}","${l.msg}"`)].join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+  a.download = "rafiq-siem-" + new Date().toISOString().split("T")[0] + ".csv";
+  a.click();
+  logSIEM("info", currentUser?.name || "Admin", "SIEM logs exported to CSV");
+}
+
+// ════════════════════════════════════════════════════════
+// SPEECH RECOGNITION
+// ════════════════════════════════════════════════════════
+function initSpeech() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR) return;
+  speechRec = new SR();
+  speechRec.continuous = false;
+  speechRec.onresult = e => {
+    const text = e.results[0][0].transcript;
+    const mode = isListening.teacher ? "teacher" : "wellbeing";
+    const inputId = mode === "teacher" ? "teacherInput" : "wellbeingInput";
+    document.getElementById(inputId).value = text;
+    stopMic();
+    if(mode === "teacher") sendTeacher(); else sendWellbeing();
+  };
+  speechRec.onerror = () => stopMic();
+  speechRec.onend = () => stopMic();
+}
+function toggleMic(mode) {
+  if(!speechRec) { alert("Speech recognition not supported in this browser."); return; }
+  const active = isListening[mode];
+  stopMic();
+  if(!active) {
+    isListening[mode] = true;
+    const id = mode === "teacher" ? "micTeacher" : "micWellbeing";
+    document.getElementById(id).classList.add("listening");
+    speechRec.lang = lang === "ar" ? "ar-LB" : "en-US";
+    speechRec.start();
+  }
+}
+function stopMic() {
+  isListening = { teacher:false, wellbeing:false };
+  document.querySelectorAll(".icon-btn.mic").forEach(b => b.classList.remove("listening"));
+  try { speechRec?.stop(); } catch(e) {}
+}
+
+// ════════════════════════════════════════════════════════
+// UTILS
+// ════════════════════════════════════════════════════════
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function spawnGlitter() {
+  setInterval(() => {
+    const g = document.createElement("div");
+    g.className = "glitter";
+    g.style.left = Math.random()*100+"%";
+    g.style.top = "-10px";
+    g.style.setProperty("--tx",(Math.random()-.5)*100+"px");
+    g.textContent = ["✨","⭐","💫","🌟"][Math.floor(Math.random()*4)];
+    document.body.appendChild(g);
+    setTimeout(() => g.remove(), 2000);
+  }, 600);
+}
+</script>
+</body>
+</html>
