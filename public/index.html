@@ -196,38 +196,11 @@ tr:hover td{background:#f8fbff}
     </nav>
     <div class="header-right">
       <button class="lang-btn" onclick="toggleLang()" id="langBtn">🌐 عربي</button>
-      <button class="lang-btn" id="apiKeyBtn" onclick="openApiKeyModal()" title="Configure Groq API Key">🔑 API Key</button>
+      <span class="lang-btn" id="apiKeyBtn" title="AI status">⏳ AI</span>
       <div class="user-badge" onclick="openLogin()" id="userBadge">🔐 Login</div>
     </div>
   </div>
 </header>
-
-<!-- ══════════════════════════════════════════════════ API KEY MODAL -->
-<div class="modal-overlay" id="apiKeyModal">
-  <div class="modal-box" style="max-width:460px">
-    <h2>🔑 Groq API Key Setup</h2>
-    <p style="font-size:13px;color:#666;margin-bottom:1.2rem;line-height:1.7">
-      Rafiq uses <strong>Groq AI</strong> for all tutoring and wellbeing features.<br>
-      Your key is stored <strong>only in your browser</strong> (localStorage) — never sent anywhere else and never visible in the source code.
-    </p>
-    <div style="background:#e3f2fd;border-radius:10px;padding:12px;margin-bottom:1rem;font-size:12px;color:#1565c0">
-      💡 Get a free key at <strong>console.groq.com</strong> → API Keys → Create Key
-    </div>
-    <div class="form-group">
-      <label>Groq API Key</label>
-      <input type="password" id="apiKeyInput" placeholder="gsk_..." style="font-family:monospace;font-size:13px">
-    </div>
-    <div id="apiKeyError" style="color:var(--red);font-size:12px;margin-bottom:.5rem;display:none">❌ Invalid key format. Should start with gsk_</div>
-    <button class="btn btn-primary" style="width:100%" onclick="saveApiKey()">✅ Save & Continue</button>
-    <div style="margin-top:.8rem;text-align:center">
-      <button onclick="skipApiKey()" style="background:none;border:none;color:#aaa;font-size:12px;cursor:pointer;font-family:'Nunito',sans-serif">
-        Skip for now (AI features won't work)
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- API KEY INDICATOR in settings (shown in header) -->
 
 <!-- ══════════════════════════════════════════════════ LOGIN MODAL -->
 <div class="modal-overlay" id="loginModal">
@@ -657,21 +630,13 @@ tr:hover td{background:#f8fbff}
 
 <script>
 // ════════════════════════════════════════════════════════
-// GROQ CONFIG — key stored in localStorage, never in code
+// AI CONFIG — requests go through our server (/api/chat).
+// The Groq key lives only on the server (Railway variable GROQ_API_KEY).
 // ════════════════════════════════════════════════════════
-const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+const AI_URL = "/api/chat";
 const MODEL_MAIN = "llama-3.3-70b-versatile";
 const MODEL_VISION = "meta-llama/llama-4-scout-17b-16e-instruct";
-
-function getGroqKey() {
-  return localStorage.getItem("rafiq_groq_key") || "";
-}
-function setGroqKey(key) {
-  localStorage.setItem("rafiq_groq_key", key.trim());
-}
-function clearGroqKey() {
-  localStorage.removeItem("rafiq_groq_key");
-}
+let aiReady = false;
 
 // ════════════════════════════════════════════════════════
 // STATE
@@ -762,48 +727,22 @@ document.addEventListener("DOMContentLoaded", () => {
   logSIEM("success", "System", "All modules loaded successfully");
   logSIEM("warn", "Security", "3 students have pending payments");
   spawnGlitter();
-  // Check API key on load
   checkApiKeyStatus();
-  if(!getGroqKey()) {
-    setTimeout(() => openApiKeyModal(), 800);
-  }
 });
 
 // ════════════════════════════════════════════════════════
 // API KEY MANAGEMENT
 // ════════════════════════════════════════════════════════
-function openApiKeyModal() {
-  const existing = getGroqKey();
-  if(existing) document.getElementById("apiKeyInput").value = existing;
-  document.getElementById("apiKeyError").style.display = "none";
-  document.getElementById("apiKeyModal").classList.add("open");
-}
-function saveApiKey() {
-  const val = document.getElementById("apiKeyInput").value.trim();
-  if(!val.startsWith("gsk_")) {
-    document.getElementById("apiKeyError").style.display = "block";
-    return;
-  }
-  setGroqKey(val);
-  document.getElementById("apiKeyModal").classList.remove("open");
-  checkApiKeyStatus();
-  logSIEM("success", "System", "Groq API key configured and saved to browser");
-}
-function skipApiKey() {
-  document.getElementById("apiKeyModal").classList.remove("open");
-  logSIEM("warn", "System", "API key not configured — AI features disabled");
-}
-function checkApiKeyStatus() {
+async function checkApiKeyStatus() {
   const btn = document.getElementById("apiKeyBtn");
-  if(getGroqKey()) {
-    btn.style.background = "#e8f5e9";
-    btn.style.color = "#2e7d32";
-    btn.textContent = "✅ API Key";
-  } else {
-    btn.style.background = "#ffebee";
-    btn.style.color = "#c62828";
-    btn.textContent = "⚠️ No API Key";
-  }
+  try {
+    const res = await fetch("/api/status");
+    aiReady = (await res.json()).ai === true;
+  } catch(e) { aiReady = false; }
+  btn.style.background = aiReady ? "#e8f5e9" : "#ffebee";
+  btn.style.color = aiReady ? "#2e7d32" : "#c62828";
+  btn.textContent = aiReady ? "✅ AI Online" : "⚠️ AI Offline";
+  if(!aiReady) logSIEM("warn", "System", "AI is not configured on the server");
 }
 
 // ════════════════════════════════════════════════════════
@@ -1268,8 +1207,8 @@ async function askGroq(mode, userText) {
   const msgs = isTeacher ? teacherMsgs : wellbeingMsgs;
 
   // Guard: no API key
-  if(!getGroqKey()) {
-    pushMsg(mode, "bot", "⚠️ No Groq API key found. Click the '⚠️ No API Key' button in the header to add your key. Get a free key at console.groq.com");
+  if(!aiReady) {
+    pushMsg(mode, "bot", "⚠️ Rafiq's AI is not available right now. Please tell the school administrator.");
     return;
   }
   const systemPrompt = isTeacher
@@ -1296,12 +1235,17 @@ async function askGroq(mode, userText) {
   area.innerHTML += `<div id="${thinkId}" class="msg bot"><div class="bubble" style="background:#f0f0f0;color:#aaa;font-style:italic">Rafiq is thinking...</div></div>`;
   area.scrollTop = area.scrollHeight;
   try {
-    const res = await fetch(GROQ_URL, {
+    const res = await fetch(AI_URL, {
       method:"POST",
-      headers:{"Content-Type":"application/json","Authorization":"Bearer "+getGroqKey()},
-      body: JSON.stringify({ model, max_tokens:300, messages })
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ model, max_tokens:800, messages })
     });
     const data = await res.json();
+    if(res.status === 429) {
+      document.getElementById(thinkId)?.remove();
+      pushMsg(mode, "bot", "⏳ You're sending messages too fast. Please wait a minute and try again.");
+      return;
+    }
     const reply = data.choices?.[0]?.message?.content || "I'm here to help! Could you say that again?";
     document.getElementById(thinkId)?.remove();
     pushMsg(mode, "bot", reply);

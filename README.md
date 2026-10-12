@@ -142,11 +142,10 @@ Enterprise-grade security event monitoring built into the platform:
 
 ### 🔑 Secure API Key Management
 
-* Groq API key is **never hardcoded** in the source
-* Key is stored in browser `localStorage` only
-* First-time setup modal guides users to get a free key at console.groq.com
-* Header indicator shows ✅ green when configured, ⚠️ red when missing
-* AI features gracefully degrade with a helpful message if no key is set
+* The Groq API key lives **only on the server**, in the Railway variable `GROQ_API_KEY`
+* Browsers talk to `/api/chat` on our own server; the key is never sent to visitors or stored in the page
+* The server only allows approved models, caps answer length, and limits each visitor to 20 AI requests per minute
+* Header shows ✅ **AI Online** when the key is configured, ⚠️ **AI Offline** when it is missing
 
 * * *
 
@@ -191,11 +190,10 @@ Visit **[rafic-ai.netlify.app](https://rafic-ai.netlify.app)** — no installati
 
 ### First-time setup
 
-1. Open the app
-2. Click the **⚠️ No API Key** button in the header
-3. Get your free Groq API key at **console.groq.com → API Keys**
-4. Paste it in → Save
-5. The header turns **✅ API Key** — you're ready!
+1. Get a Groq API key at **console.groq.com → API Keys**
+2. In Railway: open the service → **Variables → New Variable**
+3. Name: `GROQ_API_KEY`, value: your key → **Add** (Railway redeploys automatically)
+4. The header turns **✅ AI Online** — you're ready!
 
 * * *
 
