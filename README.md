@@ -175,16 +175,19 @@ Visit **[rafic-ai.netlify.app](https://rafic-ai.netlify.app)** — no installati
 
     # Clone the repo
     git clone https://github.com/YOUR-USERNAME/rafiq-ai.git
-    
-    # Open in browser — that's it!
-    open index.html
+    cd rafiq-ai
 
-### Option 3 — Deploy your own copy
+    # Start the server (Node 18+, no npm install needed)
+    npm start
+    # → http://localhost:3000
+
+### Option 3 — Deploy your own copy on Railway
 
 1. Fork this repository
-2. Go to [netlify.com](https://netlify.com) → New site from Git
-3. Connect your fork → Deploy
-4. Your own Rafiq instance is live in 2 minutes ✅
+2. Go to [railway.com](https://railway.com) → **New Project → Deploy from GitHub repo**
+3. Pick your fork — Railway detects Node and runs `npm start` (see `railway.json`)
+4. In the service → **Settings → Networking → Generate Domain**
+5. Your own Rafiq instance is live ✅
 
 ### First-time setup
 
