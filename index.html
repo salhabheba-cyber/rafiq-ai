@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rafiq رفيق — AI School Management Platform</title>
+<meta name="description" content="Rafiq — AI-powered school management and tutoring platform for Lebanese schools.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -30,30 +32,34 @@ body{background:linear-gradient(135deg,#FFF0F6 0%,#E8F5F9 50%,#F0E8FF 100%);min-
 .header-right{display:flex;align-items:center;gap:10px}
 .lang-btn{background:#f0f0f0;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px;font-family:'Nunito',sans-serif;transition:all .2s}
 .lang-btn:hover{background:var(--teal);color:white}
-.user-badge{background:linear-gradient(135deg,var(--teal),var(--purple));color:white;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
+.user-badge{background:linear-gradient(135deg,var(--teal),var(--purple));color:white;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:none;font-family:'Nunito',sans-serif}
 
 /* ── PAGES ── */
 .page{display:none;min-height:calc(100vh - 70px);padding:1.5rem}
 .page.active{display:block}
 .page-inner{max-width:1300px;margin:0 auto}
 
-/* ── LOGIN MODAL ── */
+/* ── MODALS ── */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center}
 .modal-overlay.open{display:flex}
-.modal-box{background:white;border-radius:20px;padding:2.5rem;width:90%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.2);position:relative}
+.modal-box{background:white;border-radius:20px;padding:2.5rem;width:90%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.2);position:relative;max-height:92vh;overflow-y:auto}
 .modal-box h2{font-size:1.4rem;font-weight:900;color:var(--teal);margin-bottom:1.5rem;text-align:center}
 .form-group{margin-bottom:1rem}
 .form-group label{display:block;font-size:12px;font-weight:700;color:#666;margin-bottom:5px}
 .form-group input,.form-group select{width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:'Nunito',sans-serif;outline:none;transition:border-color .2s}
 .form-group input:focus,.form-group select:focus{border-color:var(--teal)}
-.btn{padding:10px 20px;border-radius:10px;border:none;font-weight:700;font-size:13px;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.form-hint{font-size:11px;color:#888;margin-top:4px}
+.btn{padding:10px 20px;border-radius:10px;border:none;font-weight:700;font-size:13px;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;display:inline-block;text-align:center}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important;box-shadow:none!important}
 .btn-primary{background:linear-gradient(135deg,var(--teal),var(--purple));color:white}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(93,173,226,.4)}
 .btn-danger{background:var(--red);color:white}
 .btn-success{background:var(--green);color:white}
 .btn-warning{background:var(--orange);color:white}
 .btn-sm{padding:6px 12px;font-size:11px}
-.modal-close{position:absolute;top:12px;right:16px;font-size:22px;cursor:pointer;color:#aaa;background:none;border:none}
+.btn-link{background:none;border:none;color:#aaa;font-size:12px;cursor:pointer;font-family:'Nunito',sans-serif}
+.btn-link:hover{color:var(--red)}
+.modal-close{position:absolute;top:12px;inset-inline-end:16px;font-size:22px;cursor:pointer;color:#aaa;background:none;border:none}
 
 /* ── CARDS ── */
 .card{background:white;border-radius:16px;padding:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid var(--border)}
@@ -63,7 +69,7 @@ body{background:linear-gradient(135deg,#FFF0F6 0%,#E8F5F9 50%,#F0E8FF 100%);min-
 .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
 
 /* ── STAT BOXES ── */
-.stat-box{background:white;border-radius:14px;padding:1.2rem;box-shadow:0 2px 10px rgba(0,0,0,.06);border-left:4px solid var(--teal);display:flex;flex-direction:column;gap:4px}
+.stat-box{background:white;border-radius:14px;padding:1.2rem;box-shadow:0 2px 10px rgba(0,0,0,.06);border-inline-start:4px solid var(--teal);display:flex;flex-direction:column;gap:4px}
 .stat-box .stat-val{font-size:2rem;font-weight:900;color:var(--dark)}
 .stat-box .stat-lbl{font-size:11px;color:#888;font-weight:700}
 .stat-box .stat-icon{font-size:28px;align-self:flex-end;margin-top:-20px}
@@ -71,7 +77,7 @@ body{background:linear-gradient(135deg,#FFF0F6 0%,#E8F5F9 50%,#F0E8FF 100%);min-
 /* ── TABLE ── */
 .tbl-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{background:linear-gradient(135deg,var(--teal),var(--purple));color:white;padding:10px 12px;text-align:left;font-weight:700}
+th{background:linear-gradient(135deg,var(--teal),var(--purple));color:white;padding:10px 12px;text-align:start;font-weight:700}
 td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
 tr:hover td{background:#f8fbff}
 .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700}
@@ -88,35 +94,41 @@ tr:hover td{background:#f8fbff}
 .msg{display:flex;gap:10px;align-items:flex-end;animation:slideIn .3s}
 @keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .msg.user{flex-direction:row-reverse}
-.bubble{max-width:75%;padding:11px 15px;border-radius:16px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.bubble{max-width:75%;padding:11px 15px;border-radius:16px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble img{display:block;max-width:220px;max-height:180px;border-radius:10px;margin-bottom:6px}
 .msg.user .bubble{background:linear-gradient(135deg,var(--teal),var(--purple));color:white}
 .msg.bot .bubble{background:#f0f0f0;color:#333}
+.msg.bot.error .bubble{background:#ffebee;color:#c62828}
+.msg.thinking .bubble{color:#aaa;font-style:italic}
+.msg-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--purple));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
 .msg-time{font-size:10px;opacity:.5;margin-top:3px}
 .chat-input-row{display:flex;gap:8px;align-items:center;margin-top:.8rem}
-.chat-input-row input{flex:1;padding:11px 16px;border:2px solid var(--border);border-radius:12px;font-family:'Nunito',sans-serif;font-size:14px;outline:none}
+.chat-input-row input{flex:1;min-width:0;padding:11px 16px;border:2px solid var(--border);border-radius:12px;font-family:'Nunito',sans-serif;font-size:14px;outline:none}
 .chat-input-row input:focus{border-color:var(--teal)}
 .icon-btn{width:44px;height:44px;border-radius:12px;border:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
 .icon-btn.mic{background:var(--pink);color:white}
 .icon-btn.mic.listening{background:var(--red);animation:pulse 1s ease infinite}
 .icon-btn.photo{background:var(--orange);color:white}
 .icon-btn.send{background:var(--teal);color:white}
+.icon-btn:disabled{opacity:.5;cursor:wait}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 
 /* ── TEACHER LAYOUT ── */
-.teacher-layout{display:grid;grid-template-columns:280px 1fr;gap:1rem;height:calc(100vh-160px);min-height:500px}
+.teacher-layout{display:grid;grid-template-columns:280px 1fr;gap:1rem;height:calc(100vh - 160px);min-height:500px}
 .hw-panel{background:white;border-radius:14px;padding:1rem;overflow-y:auto;box-shadow:0 2px 10px rgba(0,0,0,.05)}
 .day-btns{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:.8rem}
 .day-btn{flex:1;min-width:32px;padding:5px;background:#f0f0f0;border:none;border-radius:7px;font-size:10px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
 .day-btn.active{background:var(--teal);color:white}
-.hw-item{padding:9px 11px;border-radius:8px;background:#f8f9ff;border-left:3px solid #e8eeff;font-size:12px;cursor:pointer;margin-bottom:6px;transition:all .2s;color:#555}
-.hw-item:hover{border-left-color:var(--teal);transform:translateX(3px)}
-.teacher-main{display:flex;flex-direction:column;gap:.8rem;overflow:hidden}
-.ex-box{background:white;border-radius:12px;padding:1rem;border:1.5px solid rgba(93,173,226,.2);max-height:160px;overflow-y:auto;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.hw-item{padding:9px 11px;border-radius:8px;background:#f8f9ff;border-inline-start:3px solid #e8eeff;font-size:12px;cursor:pointer;margin-bottom:6px;transition:all .2s;color:#555}
+.hw-item:hover{transform:translateX(3px)}
+.hw-item.selected{background:#eef7fd;box-shadow:0 0 0 2px var(--teal) inset}
+.teacher-main{display:flex;flex-direction:column;gap:.8rem;overflow:hidden;min-height:0}
+.ex-box{background:white;border-radius:12px;padding:1rem;border:1.5px solid rgba(93,173,226,.2);max-height:180px;overflow-y:auto;box-shadow:0 2px 8px rgba(0,0,0,.05);flex-shrink:0}
 
 /* ── ID CARDS ── */
 .id-card{background:white;border-radius:16px;padding:1.2rem;box-shadow:0 4px 20px rgba(0,0,0,.1);border:2px solid var(--border);position:relative;overflow:hidden}
 .id-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(135deg,var(--teal),var(--purple))}
-.id-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--purple));display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:.8rem}
+.id-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--purple));display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:.8rem;flex-shrink:0}
 .id-name{font-size:1rem;font-weight:900;color:var(--dark)}
 .id-info{font-size:11px;color:#888;margin-top:2px}
 .id-actions{display:flex;gap:6px;margin-top:.8rem;flex-wrap:wrap}
@@ -124,21 +136,23 @@ tr:hover td{background:#f8fbff}
 /* ── PAYMENT ── */
 .receipt{background:white;border-radius:12px;padding:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.08);border:1px dashed var(--border);position:relative}
 .receipt::before{content:'وصل دفعة';position:absolute;top:-10px;left:20px;background:var(--teal);color:white;padding:2px 12px;border-radius:20px;font-size:10px;font-weight:700}
+.receipt-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;gap:12px}
 
 /* ── SIEM ── */
-.siem-log{padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:6px;display:flex;align-items:center;gap:10px;border-left:3px solid transparent}
-.siem-log.info{background:#e3f2fd;border-left-color:#1565c0;color:#1565c0}
-.siem-log.warn{background:#fff3e0;border-left-color:#e65100;color:#e65100}
-.siem-log.danger{background:#ffebee;border-left-color:#c62828;color:#c62828}
-.siem-log.success{background:#e8f5e9;border-left-color:#2e7d32;color:#2e7d32}
+.siem-log{padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:6px;display:flex;align-items:center;gap:10px;border-inline-start:3px solid transparent}
+.siem-log.info{background:#e3f2fd;border-color:#1565c0;color:#1565c0}
+.siem-log.warn{background:#fff3e0;border-color:#e65100;color:#e65100}
+.siem-log.danger{background:#ffebee;border-color:#c62828;color:#c62828}
+.siem-log.success{background:#e8f5e9;border-color:#2e7d32;color:#2e7d32}
 
 /* ── CHARTS ── */
-.chart-bar-wrap{display:flex;align-items:flex-end;gap:6px;height:120px;padding:8px 0}
+.chart-bar-wrap{display:flex;align-items:flex-end;gap:6px;height:120px;padding:8px 0;margin-top:14px}
 .chart-bar{flex:1;background:linear-gradient(to top,var(--teal),var(--purple));border-radius:6px 6px 0 0;min-width:20px;position:relative;cursor:pointer;transition:opacity .2s}
 .chart-bar:hover{opacity:.8}
-.chart-bar .bar-tip{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;white-space:nowrap;color:var(--dark)}
+.chart-bar .bar-tip{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;white-space:nowrap;color:var(--dark)}
 .chart-labels{display:flex;gap:6px;margin-top:4px}
 .chart-labels span{flex:1;text-align:center;font-size:9px;color:#888;min-width:20px}
+.empty-note{font-size:12px;color:#aaa;text-align:center;padding:.5rem 0}
 
 /* ── SEARCH & FILTERS ── */
 .search-bar{display:flex;gap:8px;align-items:center;margin-bottom:1rem;flex-wrap:wrap}
@@ -152,7 +166,7 @@ tr:hover td{background:#f8fbff}
 
 /* ── UTILS ── */
 .hidden{display:none!important}
-.flex{display:flex}.gap-8{gap:8px}.gap-12{gap:12px}.items-center{align-items:center}.justify-between{justify-content:space-between}
+.flex{display:flex}.flex-wrap{flex-wrap:wrap}.gap-8{gap:8px}.gap-12{gap:12px}.items-center{align-items:center}.justify-between{justify-content:space-between}
 .mt-1{margin-top:.5rem}.mt-2{margin-top:1rem}.mt-3{margin-top:1.5rem}
 .mb-1{margin-bottom:.5rem}.mb-2{margin-bottom:1rem}
 .text-sm{font-size:12px}.text-xs{font-size:11px}.text-muted{color:#888}
@@ -163,13 +177,24 @@ tr:hover td{background:#f8fbff}
 
 /* ── PHOTO PREVIEW ── */
 .photo-preview{max-width:200px;max-height:150px;border-radius:10px;border:2px solid var(--teal);margin-top:6px}
-.photo-attach-btn{background:#fff3e0;border:2px dashed var(--orange);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:12px;font-weight:700;color:var(--orange);transition:all .2s}
+.photo-attach-btn{background:#fff3e0;border:2px dashed var(--orange);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:12px;font-weight:700;color:var(--orange);transition:all .2s;flex-shrink:0}
 .photo-attach-btn:hover{background:var(--orange);color:white}
 
 @media(max-width:768px){
-  .teacher-layout{grid-template-columns:1fr}
-  .nav-tabs{display:none}
+  .header{padding:.8rem 1rem}
+  .teacher-layout{grid-template-columns:1fr;height:auto}
+  .hw-panel{max-height:260px}
+  .teacher-main .chat-wrap{min-height:420px}
+  .nav-tabs{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .nav-btn{flex-shrink:0}
   .header-inner{gap:8px}
+  .logo-wrap p{display:none}
+  .page{padding:1rem}
+  .modal-box{padding:1.8rem 1.2rem}
+  .bubble{max-width:88%}
+}
+@media(prefers-reduced-motion:reduce){
+  .logo-icon,.msg,.icon-btn.mic.listening{animation:none}
 }
 </style>
 </head>
@@ -182,22 +207,22 @@ tr:hover td{background:#f8fbff}
       <div class="logo-icon">🤖</div>
       <div>
         <h1>Rafiq رفيق</h1>
-        <p>AI School Management Platform</p>
+        <p data-en="AI School Management Platform" data-ar="منصة ذكية لإدارة المدارس">AI School Management Platform</p>
       </div>
     </div>
     <nav class="nav-tabs" id="navTabs">
-      <button class="nav-btn active" onclick="showPage('dashboard')" data-label-en="🏠 Dashboard" data-label-ar="🏠 لوحة التحكم">🏠 Dashboard</button>
-      <button class="nav-btn" onclick="showPage('idcards')" data-label-en="🪪 ID Cards" data-label-ar="🪪 بطاقات الهوية">🪪 ID Cards</button>
-      <button class="nav-btn" onclick="showPage('payments')" data-label-en="💳 Payments" data-label-ar="💳 المدفوعات">💳 Payments</button>
-      <button class="nav-btn" onclick="showPage('teacher')" data-label-en="👨‍🏫 Teacher" data-label-ar="👨‍🏫 المعلم الخاص">👨‍🏫 Teacher</button>
-      <button class="nav-btn" onclick="showPage('wellbeing')" data-label-en="💬 Wellbeing" data-label-ar="💬 الدعم النفسي">💬 Wellbeing</button>
-      <button class="nav-btn" onclick="showPage('analytics')" data-label-en="📊 Analytics" data-label-ar="📊 الإحصاءات">📊 Analytics</button>
-      <button class="nav-btn" onclick="showPage('siem')" data-label-en="🛡️ SIEM" data-label-ar="🛡️ الأمان">🛡️ SIEM</button>
+      <button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard')" data-label-en="🏠 Dashboard" data-label-ar="🏠 لوحة التحكم">🏠 Dashboard</button>
+      <button class="nav-btn" data-page="idcards" onclick="showPage('idcards')" data-label-en="🪪 ID Cards" data-label-ar="🪪 بطاقات الهوية">🪪 ID Cards</button>
+      <button class="nav-btn" data-page="payments" onclick="showPage('payments')" data-label-en="💳 Payments" data-label-ar="💳 المدفوعات">💳 Payments</button>
+      <button class="nav-btn" data-page="teacher" onclick="showPage('teacher')" data-label-en="👨‍🏫 Teacher" data-label-ar="👨‍🏫 المعلم الخاص">👨‍🏫 Teacher</button>
+      <button class="nav-btn" data-page="wellbeing" onclick="showPage('wellbeing')" data-label-en="💬 Wellbeing" data-label-ar="💬 الدعم النفسي">💬 Wellbeing</button>
+      <button class="nav-btn" data-page="analytics" onclick="showPage('analytics')" data-label-en="📊 Analytics" data-label-ar="📊 الإحصاءات">📊 Analytics</button>
+      <button class="nav-btn" data-page="siem" onclick="showPage('siem')" data-label-en="🛡️ SIEM" data-label-ar="🛡️ الأمان">🛡️ SIEM</button>
     </nav>
     <div class="header-right">
       <button class="lang-btn" onclick="toggleLang()" id="langBtn">🌐 عربي</button>
       <button class="lang-btn" id="apiKeyBtn" onclick="openApiKeyModal()" title="Configure Groq API Key">🔑 API Key</button>
-      <div class="user-badge" onclick="openLogin()" id="userBadge">🔐 Login</div>
+      <button class="user-badge" onclick="openLogin()" id="userBadge">🔐 Login</button>
     </div>
   </div>
 </header>
@@ -205,54 +230,51 @@ tr:hover td{background:#f8fbff}
 <!-- ══════════════════════════════════════════════════ API KEY MODAL -->
 <div class="modal-overlay" id="apiKeyModal">
   <div class="modal-box" style="max-width:460px">
-    <h2>🔑 Groq API Key Setup</h2>
-    <p style="font-size:13px;color:#666;margin-bottom:1.2rem;line-height:1.7">
-      Rafiq uses <strong>Groq AI</strong> for all tutoring and wellbeing features.<br>
-      Your key is stored <strong>only in your browser</strong> (localStorage) — never sent anywhere else and never visible in the source code.
-    </p>
+    <button class="modal-close" onclick="closeModal('apiKeyModal')" aria-label="Close">×</button>
+    <h2>🔑 <span data-en="Groq API Key Setup" data-ar="إعداد مفتاح Groq">Groq API Key Setup</span></h2>
+    <p style="font-size:13px;color:#666;margin-bottom:1.2rem;line-height:1.7" data-en="Rafiq uses Groq AI for all tutoring and wellbeing features. Your key is stored only in this browser (localStorage) and is sent only to Groq — it never appears in the source code." data-ar="يستخدم رفيق ذكاء Groq لميزات التعليم والدعم النفسي. يُحفظ مفتاحك في هذا المتصفح فقط ويُرسل إلى Groq فقط، ولا يظهر أبداً في الشيفرة المصدرية.">Rafiq uses Groq AI for all tutoring and wellbeing features. Your key is stored only in this browser (localStorage) and is sent only to Groq — it never appears in the source code.</p>
     <div style="background:#e3f2fd;border-radius:10px;padding:12px;margin-bottom:1rem;font-size:12px;color:#1565c0">
-      💡 Get a free key at <strong>console.groq.com</strong> → API Keys → Create Key
+      💡 <span data-en="Get a free key at console.groq.com → API Keys → Create Key" data-ar="احصل على مفتاح مجاني من console.groq.com ← API Keys ← Create Key">Get a free key at console.groq.com → API Keys → Create Key</span>
     </div>
     <div class="form-group">
-      <label>Groq API Key</label>
-      <input type="password" id="apiKeyInput" placeholder="gsk_..." style="font-family:monospace;font-size:13px">
+      <label for="apiKeyInput">Groq API Key</label>
+      <input type="password" id="apiKeyInput" placeholder="gsk_..." autocomplete="off" style="font-family:monospace;font-size:13px" onkeydown="if(event.key==='Enter')saveApiKey()">
     </div>
-    <div id="apiKeyError" style="color:var(--red);font-size:12px;margin-bottom:.5rem;display:none">❌ Invalid key format. Should start with gsk_</div>
-    <button class="btn btn-primary" style="width:100%" onclick="saveApiKey()">✅ Save & Continue</button>
-    <div style="margin-top:.8rem;text-align:center">
-      <button onclick="skipApiKey()" style="background:none;border:none;color:#aaa;font-size:12px;cursor:pointer;font-family:'Nunito',sans-serif">
-        Skip for now (AI features won't work)
-      </button>
+    <div id="apiKeyError" style="color:var(--red);font-size:12px;margin-bottom:.5rem;display:none" data-en="❌ Invalid key format. It should start with gsk_" data-ar="❌ صيغة المفتاح غير صحيحة. يجب أن يبدأ بـ gsk_">❌ Invalid key format. It should start with gsk_</div>
+    <button class="btn btn-primary" style="width:100%" onclick="saveApiKey()"><span data-en="✅ Save & Continue" data-ar="✅ حفظ ومتابعة">✅ Save & Continue</span></button>
+    <div style="margin-top:.8rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <button class="btn-link" onclick="skipApiKey()"><span data-en="Skip for now (AI features won't work)" data-ar="تخطَّ الآن (لن تعمل ميزات الذكاء الاصطناعي)">Skip for now (AI features won't work)</span></button>
+      <button class="btn-link" id="removeKeyBtn" onclick="removeApiKey()"><span data-en="🗑️ Remove saved key" data-ar="🗑️ حذف المفتاح المحفوظ">🗑️ Remove saved key</span></button>
     </div>
   </div>
 </div>
 
-<!-- API KEY INDICATOR in settings (shown in header) -->
-
 <!-- ══════════════════════════════════════════════════ LOGIN MODAL -->
 <div class="modal-overlay" id="loginModal">
   <div class="modal-box">
-    <button class="modal-close" onclick="closeLogin()">×</button>
+    <button class="modal-close" onclick="closeLogin()" aria-label="Close">×</button>
     <h2>🔐 <span data-en="School Login" data-ar="تسجيل الدخول">School Login</span></h2>
     <div class="form-group">
-      <label data-en="Username / Email" data-ar="اسم المستخدم">Username / Email</label>
-      <input type="text" id="loginUser" placeholder="admin@ikhaa.edu.lb">
+      <label for="loginUser" data-en="Username / Email" data-ar="اسم المستخدم / البريد">Username / Email</label>
+      <input type="text" id="loginUser" placeholder="admin@ikhaa.edu.lb" autocomplete="username">
     </div>
     <div class="form-group">
-      <label data-en="Password" data-ar="كلمة المرور">Password</label>
-      <input type="password" id="loginPass" placeholder="••••••••">
+      <label for="loginPass" data-en="Password" data-ar="كلمة المرور">Password</label>
+      <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
     </div>
     <div class="form-group">
-      <label data-en="Role" data-ar="الدور">Role</label>
+      <label for="loginRole" data-en="Role" data-ar="الدور">Role</label>
       <select id="loginRole">
-        <option value="admin">Administrator</option>
-        <option value="principal">Principal</option>
-        <option value="coordinator">Coordinator</option>
-        <option value="teacher">Teacher</option>
-        <option value="student">Student</option>
-        <option value="parent">Parent</option>
+        <option value="admin" data-en="Administrator" data-ar="إداري">Administrator</option>
+        <option value="principal" data-en="Principal" data-ar="مدير المدرسة">Principal</option>
+        <option value="coordinator" data-en="Coordinator" data-ar="منسق">Coordinator</option>
+        <option value="teacher" data-en="Teacher" data-ar="معلم">Teacher</option>
+        <option value="student" data-en="Student" data-ar="طالب">Student</option>
+        <option value="parent" data-en="Parent" data-ar="ولي أمر">Parent</option>
       </select>
+      <div class="form-hint" data-en="Parents: sign in with the parent name or phone number registered on your child's ID card." data-ar="أولياء الأمور: سجّلوا الدخول باسم ولي الأمر أو رقم هاتفه المسجّل على بطاقة الطالب.">Parents: sign in with the parent name or phone number registered on your child's ID card.</div>
     </div>
+    <div id="loginError" class="text-red text-sm mb-1 hidden"></div>
     <button class="btn btn-primary" style="width:100%;margin-top:.5rem" onclick="doLogin()">
       <span data-en="Sign In" data-ar="دخول">Sign In</span>
     </button>
@@ -262,40 +284,59 @@ tr:hover td{background:#f8fbff}
 <!-- ══════════════════════════════════════════════════ PAGE: DASHBOARD -->
 <div id="page-dashboard" class="page active">
   <div class="page-inner">
-    <div class="flex items-center justify-between mb-2">
+    <div class="flex items-center justify-between mb-2 flex-wrap gap-8">
       <h2 class="section-title" data-en="🏠 Admin Dashboard — Ikhaa National School" data-ar="🏠 لوحة التحكم — مدرسة الإخاء الوطنية">🏠 Admin Dashboard — Ikhaa National School</h2>
       <span id="dashRoleBadge" class="badge badge-blue">Not Logged In</span>
     </div>
-    <div class="grid-4 mb-2">
-      <div class="stat-box" style="border-left-color:var(--teal)">
-        <div class="stat-icon">👥</div>
-        <div class="stat-val" id="statStudents">0</div>
-        <div class="stat-lbl" data-en="Total Students" data-ar="إجمالي الطلاب">Total Students</div>
-      </div>
-      <div class="stat-box" style="border-left-color:var(--purple)">
-        <div class="stat-icon">👨‍🏫</div>
-        <div class="stat-val" id="statTeachers">0</div>
-        <div class="stat-lbl" data-en="Teachers" data-ar="المعلمون">Teachers</div>
-      </div>
-      <div class="stat-box" style="border-left-color:var(--green)">
-        <div class="stat-icon">💰</div>
-        <div class="stat-val" id="statRevenue">$0</div>
-        <div class="stat-lbl" data-en="Total Revenue" data-ar="إجمالي الإيرادات">Total Revenue</div>
-      </div>
-      <div class="stat-box" style="border-left-color:var(--red)">
-        <div class="stat-icon">⚠️</div>
-        <div class="stat-val" id="statAlerts">0</div>
-        <div class="stat-lbl" data-en="Security Alerts" data-ar="تنبيهات الأمان">Security Alerts</div>
-      </div>
+
+    <div id="guestPanel" class="card" style="text-align:center;padding:2.5rem;max-width:560px;margin:2rem auto">
+      <div style="font-size:56px">🏫</div>
+      <h3 class="fw-900 mt-1" style="color:var(--dark)" data-en="Welcome to Rafiq" data-ar="أهلاً بك في رفيق">Welcome to Rafiq</h3>
+      <p class="text-muted text-sm mt-1" style="line-height:1.8" data-en="Please sign in to continue. Each role sees the tools it needs: administration, payments, the AI private teacher and the wellbeing chat." data-ar="يرجى تسجيل الدخول للمتابعة. يرى كل دور الأدوات التي يحتاجها: الإدارة، المدفوعات، المعلم الخاص الذكي، ودردشة الدعم النفسي.">Please sign in to continue. Each role sees the tools it needs: administration, payments, the AI private teacher and the wellbeing chat.</p>
+      <button class="btn btn-primary mt-2" onclick="openLogin()"><span data-en="🔐 Sign In" data-ar="🔐 تسجيل الدخول">🔐 Sign In</span></button>
     </div>
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-title">📅 <span data-en="Recent Activity" data-ar="النشاط الأخير">Recent Activity</span></div>
-        <div id="recentActivity" style="font-size:13px;color:#666;line-height:2"></div>
+
+    <div id="dashMain" class="hidden">
+      <div class="grid-4 mb-2">
+        <div class="stat-box" style="border-inline-start-color:var(--teal)">
+          <div class="stat-icon">👥</div>
+          <div class="stat-val" id="statStudents">0</div>
+          <div class="stat-lbl" data-en="Total Students" data-ar="إجمالي الطلاب">Total Students</div>
+        </div>
+        <div class="stat-box" style="border-inline-start-color:var(--purple)">
+          <div class="stat-icon">👨‍🏫</div>
+          <div class="stat-val" id="statTeachers">0</div>
+          <div class="stat-lbl" data-en="Teachers" data-ar="المعلمون">Teachers</div>
+        </div>
+        <div class="stat-box" style="border-inline-start-color:var(--green)">
+          <div class="stat-icon">💰</div>
+          <div class="stat-val" id="statRevenue">$0</div>
+          <div class="stat-lbl" data-en="Total Revenue" data-ar="إجمالي الإيرادات">Total Revenue</div>
+        </div>
+        <div class="stat-box" style="border-inline-start-color:var(--red)">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-val" id="statAlerts">0</div>
+          <div class="stat-lbl" data-en="Security Alerts" data-ar="تنبيهات الأمان">Security Alerts</div>
+        </div>
       </div>
-      <div class="card">
-        <div class="card-title">💳 <span data-en="Pending Payments" data-ar="مدفوعات معلقة">Pending Payments</span></div>
-        <div id="pendingPayments" style="font-size:13px"></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">📅 <span data-en="Recent Activity" data-ar="النشاط الأخير">Recent Activity</span></div>
+          <div id="recentActivity" style="font-size:13px;color:#666;line-height:2"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">💳 <span data-en="Pending Payments" data-ar="مدفوعات معلقة">Pending Payments</span></div>
+          <div id="pendingPayments" style="font-size:13px"></div>
+        </div>
+      </div>
+      <div class="card mt-2" id="backupCard">
+        <div class="card-title">💾 <span data-en="Data Backup" data-ar="النسخ الاحتياطي">Data Backup</span></div>
+        <p class="text-sm text-muted mb-1" style="line-height:1.7" data-en="All school data is saved in this browser only. Download a backup regularly — you can restore it here or on another computer." data-ar="تُحفظ جميع بيانات المدرسة في هذا المتصفح فقط. نزّل نسخة احتياطية بانتظام — يمكنك استعادتها هنا أو على جهاز آخر.">All school data is saved in this browser only. Download a backup regularly — you can restore it here or on another computer.</p>
+        <div class="flex gap-8 flex-wrap">
+          <button class="btn btn-primary btn-sm" onclick="exportBackup()">⬇️ <span data-en="Download Backup" data-ar="تنزيل نسخة احتياطية">Download Backup</span></button>
+          <label class="btn btn-success btn-sm" for="restoreFile">⬆️ <span data-en="Restore Backup" data-ar="استعادة نسخة احتياطية">Restore Backup</span></label>
+          <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="importBackup(this)">
+        </div>
       </div>
     </div>
   </div>
@@ -306,20 +347,20 @@ tr:hover td{background:#f8fbff}
   <div class="page-inner">
     <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap;gap:10px">
       <h2 class="section-title" data-en="🪪 ID Card Management" data-ar="🪪 إدارة بطاقات الهوية">🪪 ID Card Management</h2>
-      <div class="flex gap-8 flex-wrap">
+      <div class="flex gap-8 flex-wrap" id="cardManageBtns">
         <button class="btn btn-primary btn-sm" onclick="openAddCard()">➕ <span data-en="Add Person" data-ar="إضافة شخص">Add Person</span></button>
         <button class="btn btn-success btn-sm" onclick="openBulkImport()">📁 <span data-en="Bulk Import" data-ar="استيراد جماعي">Bulk Import</span></button>
       </div>
     </div>
     <div class="search-bar">
-      <input type="text" id="cardSearch" placeholder="🔍 Search by name, ID, grade..." oninput="filterCards()">
-      <select id="cardRoleFilter" onchange="filterCards()">
-        <option value="">All Roles</option>
-        <option value="student">Students</option>
-        <option value="teacher">Teachers</option>
-        <option value="coordinator">Coordinators</option>
-        <option value="admin">Admins</option>
-        <option value="principal">Principals</option>
+      <input type="text" id="cardSearch" placeholder="🔍 Search by name, ID, grade..." data-ph-en="🔍 Search by name, ID, grade..." data-ph-ar="🔍 ابحث بالاسم أو الرقم أو الصف..." oninput="renderCards()">
+      <select id="cardRoleFilter" onchange="renderCards()">
+        <option value="" data-en="All Roles" data-ar="كل الأدوار">All Roles</option>
+        <option value="student" data-en="Students" data-ar="الطلاب">Students</option>
+        <option value="teacher" data-en="Teachers" data-ar="المعلمون">Teachers</option>
+        <option value="coordinator" data-en="Coordinators" data-ar="المنسقون">Coordinators</option>
+        <option value="admin" data-en="Admins" data-ar="الإداريون">Admins</option>
+        <option value="principal" data-en="Principals" data-ar="المدراء">Principals</option>
       </select>
     </div>
     <div id="cardGrid" class="grid-3"></div>
@@ -328,87 +369,91 @@ tr:hover td{background:#f8fbff}
 
 <!-- ADD CARD MODAL -->
 <div class="modal-overlay" id="addCardModal">
-  <div class="modal-box" style="max-width:560px;max-height:90vh;overflow-y:auto">
-    <button class="modal-close" onclick="closeModal('addCardModal')">×</button>
+  <div class="modal-box" style="max-width:560px">
+    <button class="modal-close" onclick="closeModal('addCardModal')" aria-label="Close">×</button>
     <h2 id="addCardTitle">➕ Add Person</h2>
     <div class="grid-2">
       <div class="form-group">
-        <label>Full Name (EN)</label>
+        <label for="cf-name-en" data-en="Full Name (EN) *" data-ar="الاسم الكامل (بالإنجليزية) *">Full Name (EN) *</label>
         <input type="text" id="cf-name-en" placeholder="Ahmad Hassan">
       </div>
       <div class="form-group">
-        <label>الاسم الكامل (AR)</label>
+        <label for="cf-name-ar">الاسم الكامل (AR)</label>
         <input type="text" id="cf-name-ar" placeholder="أحمد حسن" style="direction:rtl">
       </div>
       <div class="form-group">
-        <label>Role</label>
+        <label for="cf-role" data-en="Role" data-ar="الدور">Role</label>
         <select id="cf-role" onchange="toggleCardFields()">
-          <option value="student">Student</option>
-          <option value="teacher">Teacher</option>
-          <option value="coordinator">Coordinator</option>
-          <option value="admin">Administrator</option>
-          <option value="principal">Principal</option>
+          <option value="student" data-en="Student" data-ar="طالب">Student</option>
+          <option value="teacher" data-en="Teacher" data-ar="معلم">Teacher</option>
+          <option value="coordinator" data-en="Coordinator" data-ar="منسق">Coordinator</option>
+          <option value="admin" data-en="Administrator" data-ar="إداري">Administrator</option>
+          <option value="principal" data-en="Principal" data-ar="مدير المدرسة">Principal</option>
         </select>
       </div>
       <div class="form-group">
-        <label>ID Number</label>
+        <label for="cf-id" data-en="ID Number" data-ar="رقم الهوية">ID Number</label>
         <input type="text" id="cf-id" placeholder="IKH-2025-001">
+        <div class="form-hint" data-en="Leave empty to generate one automatically." data-ar="اتركه فارغاً لإنشائه تلقائياً.">Leave empty to generate one automatically.</div>
       </div>
       <div class="form-group" id="cf-grade-wrap">
-        <label>Grade / Class</label>
+        <label for="cf-grade" data-en="Grade / Class" data-ar="الصف / الشعبة">Grade / Class</label>
         <input type="text" id="cf-grade" placeholder="Grade 5A">
       </div>
-      <div class="form-group" id="cf-subject-wrap" class="hidden">
-        <label>Subject(s)</label>
+      <div class="form-group hidden" id="cf-subject-wrap">
+        <label for="cf-subject" data-en="Subject(s) / Position" data-ar="المادة / المنصب">Subject(s) / Position</label>
         <input type="text" id="cf-subject" placeholder="Math, Science">
       </div>
       <div class="form-group">
-        <label>Date of Birth</label>
+        <label for="cf-dob" data-en="Date of Birth" data-ar="تاريخ الميلاد">Date of Birth</label>
         <input type="date" id="cf-dob">
       </div>
       <div class="form-group">
-        <label>Phone</label>
+        <label for="cf-phone" data-en="Phone" data-ar="الهاتف">Phone</label>
         <input type="text" id="cf-phone" placeholder="+961 70 123456">
       </div>
       <div class="form-group">
-        <label>Email</label>
+        <label for="cf-email" data-en="Email" data-ar="البريد الإلكتروني">Email</label>
         <input type="email" id="cf-email" placeholder="name@ikhaa.edu.lb">
       </div>
       <div class="form-group" id="cf-parent-wrap">
-        <label>Parent Name</label>
+        <label for="cf-parent" data-en="Parent Name" data-ar="اسم ولي الأمر">Parent Name</label>
         <input type="text" id="cf-parent" placeholder="Hassan Ahmad">
       </div>
       <div class="form-group" id="cf-parent-phone-wrap">
-        <label>Parent Phone</label>
+        <label for="cf-parent-phone" data-en="Parent Phone" data-ar="هاتف ولي الأمر">Parent Phone</label>
         <input type="text" id="cf-parent-phone" placeholder="+961 70 654321">
       </div>
       <div class="form-group">
-        <label>Address</label>
+        <label for="cf-address" data-en="Address" data-ar="العنوان">Address</label>
         <input type="text" id="cf-address" placeholder="Beirut, Lebanon">
       </div>
     </div>
     <div class="form-group">
-      <label>Notes</label>
+      <label for="cf-notes" data-en="Notes" data-ar="ملاحظات">Notes</label>
       <input type="text" id="cf-notes" placeholder="Any additional notes...">
     </div>
-    <input type="hidden" id="cf-edit-id">
-    <button class="btn btn-primary" style="width:100%;margin-top:.5rem" onclick="saveCard()">💾 Save</button>
+    <button class="btn btn-primary" style="width:100%;margin-top:.5rem" onclick="saveCard()">💾 <span data-en="Save" data-ar="حفظ">Save</span></button>
   </div>
 </div>
 
 <!-- BULK IMPORT MODAL -->
 <div class="modal-overlay" id="bulkModal">
-  <div class="modal-box" style="max-width:500px">
-    <button class="modal-close" onclick="closeModal('bulkModal')">×</button>
-    <h2>📁 Bulk Import</h2>
-    <p style="font-size:13px;color:#666;margin-bottom:1rem">Upload a <strong>.csv, .txt, or .docx</strong> file. Each row: Name, Role, Grade, Phone, Email</p>
+  <div class="modal-box" style="max-width:520px">
+    <button class="modal-close" onclick="closeModal('bulkModal')" aria-label="Close">×</button>
+    <h2>📁 <span data-en="Bulk Import" data-ar="استيراد جماعي">Bulk Import</span></h2>
+    <p style="font-size:13px;color:#666;margin-bottom:.6rem;line-height:1.7" data-en="Upload a .csv, .txt or .docx file (Word tables work too). One person per row, in this order: Name (EN), Name (AR), Role, Grade, Phone, Email. A header row with these column names is also understood. Up to 20 records per import." data-ar="ارفع ملف ‎.csv أو ‎.txt أو ‎.docx (جداول Word مدعومة). شخص واحد في كل سطر بهذا الترتيب: الاسم (إنجليزي)، الاسم (عربي)، الدور، الصف، الهاتف، البريد. يمكن أيضاً استخدام سطر عناوين. حتى 20 سجلاً في كل استيراد.">Upload a .csv, .txt or .docx file (Word tables work too). One person per row, in this order: Name (EN), Name (AR), Role, Grade, Phone, Email. A header row with these column names is also understood. Up to 20 records per import.</p>
+    <label class="text-sm flex items-center gap-8 mb-1" style="cursor:pointer;color:#555">
+      <input type="checkbox" id="bulkUseAI">
+      <span data-en="✨ Use AI to read messy files (sends the file's text to Groq)" data-ar="✨ استخدم الذكاء الاصطناعي لقراءة الملفات غير المنظمة (يُرسل نص الملف إلى Groq)">✨ Use AI to read messy files (sends the file's text to Groq)</span>
+    </label>
     <div style="border:2px dashed var(--teal);border-radius:12px;padding:2rem;text-align:center;cursor:pointer" onclick="document.getElementById('bulkFile').click()">
       <div style="font-size:40px">📂</div>
-      <p style="font-size:13px;color:#888;margin-top:.5rem">Click to select file</p>
+      <p style="font-size:13px;color:#888;margin-top:.5rem" data-en="Click to select file" data-ar="انقر لاختيار ملف">Click to select file</p>
       <input type="file" id="bulkFile" style="display:none" accept=".csv,.txt,.docx" onchange="processBulkFile(this)">
     </div>
-    <div id="bulkPreview" class="mt-2" style="font-size:12px;max-height:200px;overflow-y:auto"></div>
-    <button class="btn btn-success mt-2" style="width:100%" id="bulkImportBtn" onclick="confirmBulkImport()" disabled>✅ Import All</button>
+    <div id="bulkPreview" class="mt-2" style="font-size:12px;max-height:220px;overflow-y:auto"></div>
+    <button class="btn btn-success mt-2" style="width:100%" id="bulkImportBtn" onclick="confirmBulkImport()" disabled><span data-en="✅ Import All" data-ar="✅ استيراد الكل">✅ Import All</span></button>
   </div>
 </div>
 
@@ -417,37 +462,37 @@ tr:hover td{background:#f8fbff}
   <div class="page-inner">
     <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap;gap:10px">
       <h2 class="section-title" data-en="💳 Payment Management" data-ar="💳 إدارة المدفوعات">💳 Payment Management</h2>
-      <button class="btn btn-primary btn-sm" onclick="openAddPayment()">➕ <span data-en="Add Payment" data-ar="إضافة دفعة">Add Payment</span></button>
+      <button class="btn btn-primary btn-sm" id="addPaymentBtn" onclick="openAddPayment()">➕ <span data-en="Add Payment" data-ar="إضافة دفعة">Add Payment</span></button>
     </div>
     <div class="grid-4 mb-2">
-      <div class="stat-box" style="border-left-color:var(--green)">
+      <div class="stat-box" style="border-inline-start-color:var(--green)">
         <div class="stat-icon">✅</div>
         <div class="stat-val text-green" id="payStatPaid">$0</div>
-        <div class="stat-lbl">Total Paid</div>
+        <div class="stat-lbl" data-en="Total Paid" data-ar="إجمالي المدفوع">Total Paid</div>
       </div>
-      <div class="stat-box" style="border-left-color:var(--red)">
+      <div class="stat-box" style="border-inline-start-color:var(--red)">
         <div class="stat-icon">❌</div>
         <div class="stat-val text-red" id="payStatDue">$0</div>
-        <div class="stat-lbl">Total Due</div>
+        <div class="stat-lbl" data-en="Total Due" data-ar="إجمالي المستحق">Total Due</div>
       </div>
-      <div class="stat-box" style="border-left-color:var(--orange)">
+      <div class="stat-box" style="border-inline-start-color:var(--orange)">
         <div class="stat-icon">⏳</div>
         <div class="stat-val" id="payStatPending">0</div>
-        <div class="stat-lbl">Pending Students</div>
+        <div class="stat-lbl" data-en="Students With a Balance" data-ar="طلاب عليهم رصيد">Students With a Balance</div>
       </div>
-      <div class="stat-box" style="border-left-color:var(--teal)">
+      <div class="stat-box" style="border-inline-start-color:var(--teal)">
         <div class="stat-icon">💰</div>
         <div class="stat-val" id="payStatTotal">$0</div>
-        <div class="stat-lbl">Total Fees</div>
+        <div class="stat-lbl" data-en="Total Fees" data-ar="إجمالي الأقساط">Total Fees</div>
       </div>
     </div>
     <div class="search-bar">
-      <input type="text" id="paySearch" placeholder="🔍 Search student..." oninput="filterPayments()">
-      <select id="payStatusFilter" onchange="filterPayments()">
-        <option value="">All Status</option>
-        <option value="paid">Paid</option>
-        <option value="partial">Partial</option>
-        <option value="pending">Pending</option>
+      <input type="text" id="paySearch" placeholder="🔍 Search student..." data-ph-en="🔍 Search student..." data-ph-ar="🔍 ابحث عن طالب..." oninput="renderPayments()">
+      <select id="payStatusFilter" onchange="renderPayments()">
+        <option value="" data-en="All Status" data-ar="كل الحالات">All Status</option>
+        <option value="paid" data-en="Paid" data-ar="مدفوع">Paid</option>
+        <option value="partial" data-en="Partial" data-ar="جزئي">Partial</option>
+        <option value="pending" data-en="Pending" data-ar="معلق">Pending</option>
       </select>
     </div>
     <div class="card">
@@ -455,13 +500,13 @@ tr:hover td{background:#f8fbff}
         <table>
           <thead>
             <tr>
-              <th>Student</th>
-              <th>Grade</th>
-              <th>Total Fees</th>
-              <th>Paid</th>
-              <th>Balance</th>
-              <th>Status</th>
-              <th>Actions</th>
+              <th data-en="Student" data-ar="الطالب">Student</th>
+              <th data-en="Grade" data-ar="الصف">Grade</th>
+              <th data-en="Total Fees" data-ar="القسط السنوي">Total Fees</th>
+              <th data-en="Paid" data-ar="المدفوع">Paid</th>
+              <th data-en="Balance" data-ar="الرصيد">Balance</th>
+              <th data-en="Status" data-ar="الحالة">Status</th>
+              <th data-en="Actions" data-ar="إجراءات">Actions</th>
             </tr>
           </thead>
           <tbody id="payTable"></tbody>
@@ -474,42 +519,44 @@ tr:hover td{background:#f8fbff}
 <!-- ADD PAYMENT MODAL -->
 <div class="modal-overlay" id="addPaymentModal">
   <div class="modal-box" style="max-width:480px">
-    <button class="modal-close" onclick="closeModal('addPaymentModal')">×</button>
-    <h2 id="payModalTitle">💳 Add Payment Record</h2>
+    <button class="modal-close" onclick="closeModal('addPaymentModal')" aria-label="Close">×</button>
+    <h2 id="payModalTitle">💳 Add Payment</h2>
     <div class="form-group">
-      <label>Student</label>
-      <select id="pay-student"></select>
+      <label for="pay-student" data-en="Student" data-ar="الطالب">Student</label>
+      <select id="pay-student" onchange="onPayStudentChange()"></select>
+      <div class="form-hint" id="payStudentHint"></div>
     </div>
     <div class="form-group">
-      <label>Total Annual Fees ($)</label>
-      <input type="number" id="pay-total" placeholder="3500">
+      <label for="pay-total" data-en="Total Annual Fees ($)" data-ar="القسط السنوي ($)">Total Annual Fees ($)</label>
+      <input type="number" id="pay-total" min="0" step="any" placeholder="3500">
     </div>
     <div class="form-group">
-      <label>Amount Paid ($)</label>
-      <input type="number" id="pay-amount" placeholder="1000">
+      <label for="pay-amount" id="payAmountLabel">Amount of This Payment ($)</label>
+      <input type="number" id="pay-amount" min="0" step="any" placeholder="1000">
     </div>
     <div class="form-group">
-      <label>Payment Date</label>
+      <label for="pay-date" data-en="Payment Date" data-ar="تاريخ الدفع">Payment Date</label>
       <input type="date" id="pay-date">
     </div>
     <div class="form-group">
-      <label>Payment Method</label>
+      <label for="pay-method" data-en="Payment Method" data-ar="طريقة الدفع">Payment Method</label>
       <select id="pay-method">
-        <option>Cash</option>
-        <option>Bank Transfer</option>
-        <option>Cheque</option>
-        <option>OMT</option>
-        <option>WhishMoney</option>
+        <option value="Cash" data-en="Cash" data-ar="نقداً">Cash</option>
+        <option value="Bank Transfer" data-en="Bank Transfer" data-ar="تحويل مصرفي">Bank Transfer</option>
+        <option value="Cheque" data-en="Cheque" data-ar="شيك">Cheque</option>
+        <option value="OMT">OMT</option>
+        <option value="WhishMoney">WhishMoney</option>
       </select>
     </div>
     <div class="form-group">
-      <label>Notes</label>
+      <label for="pay-notes" data-en="Notes" data-ar="ملاحظات">Notes</label>
       <input type="text" id="pay-notes" placeholder="Installment 1 of 3...">
     </div>
     <input type="hidden" id="pay-edit-id">
+    <div id="payError" class="text-red text-sm mb-1 hidden"></div>
     <div class="flex gap-8 mt-2">
-      <button class="btn btn-primary" style="flex:1" onclick="savePayment()">💾 Save</button>
-      <button class="btn btn-success" style="flex:1" onclick="printReceipt()" id="printReceiptBtn" disabled>🖨️ Print وصل</button>
+      <button class="btn btn-primary" style="flex:1" onclick="savePayment()">💾 <span data-en="Save" data-ar="حفظ">Save</span></button>
+      <button class="btn btn-success" style="flex:1" onclick="printReceipt()">🖨️ <span data-en="Save & Print وصل" data-ar="حفظ وطباعة الوصل">Save & Print وصل</span></button>
     </div>
   </div>
 </div>
@@ -517,9 +564,9 @@ tr:hover td{background:#f8fbff}
 <!-- RECEIPT MODAL -->
 <div class="modal-overlay" id="receiptModal">
   <div class="modal-box" style="max-width:480px">
-    <button class="modal-close" onclick="closeModal('receiptModal')">×</button>
+    <button class="modal-close" onclick="closeModal('receiptModal')" aria-label="Close">×</button>
     <div id="receiptContent"></div>
-    <button class="btn btn-primary mt-2" style="width:100%" onclick="window.print()">🖨️ Print Receipt</button>
+    <button class="btn btn-primary mt-2" style="width:100%" onclick="printCurrentReceipt()">🖨️ <span data-en="Print Receipt" data-ar="طباعة الوصل">Print Receipt</span></button>
   </div>
 </div>
 
@@ -539,14 +586,14 @@ tr:hover td{background:#f8fbff}
         </div>
         <div class="chat-wrap" style="height:auto;flex:1;min-height:300px">
           <div id="teacherMsgs" class="messages-area"></div>
-          <div class="chat-input-row">
-            <button class="icon-btn mic" id="micTeacher" onclick="toggleMic('teacher')">🎙️</button>
-            <label class="photo-attach-btn" for="photoInput">📷</label>
-            <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(this)">
-            <input type="text" id="teacherInput" placeholder="Ask or answer..." onkeydown="if(event.key==='Enter')sendTeacher()">
-            <button class="icon-btn send" onclick="sendTeacher()">➤</button>
-          </div>
           <div id="photoPreviewWrap"></div>
+          <div class="chat-input-row">
+            <button class="icon-btn mic" id="micTeacher" onclick="toggleMic('teacher')" aria-label="Voice input">🎙️</button>
+            <label class="photo-attach-btn" for="photoInput" title="Attach a homework photo">📷</label>
+            <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(this)">
+            <input type="text" id="teacherInput" placeholder="Ask or answer..." data-ph-en="Ask or answer..." data-ph-ar="اسأل أو أجب..." onkeydown="if(event.key==='Enter')sendTeacher()">
+            <button class="icon-btn send" id="sendTeacherBtn" onclick="sendTeacher()" aria-label="Send">➤</button>
+          </div>
         </div>
       </div>
     </div>
@@ -560,14 +607,15 @@ tr:hover td{background:#f8fbff}
     <div style="max-width:700px;margin:0 auto">
       <div style="text-align:center;padding:1.5rem;background:white;border-radius:16px;margin-bottom:1rem;box-shadow:0 2px 10px rgba(0,0,0,.05)">
         <div style="font-size:50px;animation:float 3s ease-in-out infinite">😊</div>
-        <p style="color:#666;font-size:13px;margin-top:.5rem" data-en="Hi! I'm Rafiq. Talk to me about anything — feelings, stress, school, friends. Everything is confidential." data-ar="مرحباً! أنا رفيق. تحدث معي عن أي شيء — مشاعرك، ضغط الدراسة، الأصدقاء. كل شيء سري.">Hi! I'm Rafiq. Talk to me about anything — feelings, stress, school, friends. Everything is confidential.</p>
+        <p style="color:#666;font-size:13px;margin-top:.5rem" data-en="Hi! I'm Rafiq. Talk to me about anything — feelings, stress, school, friends. This chat is not saved anywhere." data-ar="مرحباً! أنا رفيق. تحدث معي عن أي شيء — مشاعرك، ضغط الدراسة، الأصدقاء. هذه المحادثة لا تُحفظ في أي مكان.">Hi! I'm Rafiq. Talk to me about anything — feelings, stress, school, friends. This chat is not saved anywhere.</p>
+        <p style="color:#c62828;font-size:12px;margin-top:.5rem" data-en="If you are in danger or thinking about hurting yourself, tell a trusted adult now or call Embrace Lifeline 1564 (Lebanon)." data-ar="إذا كنت في خطر أو تفكر في إيذاء نفسك، أخبر شخصاً بالغاً تثق به الآن أو اتصل بخط الحياة Embrace على الرقم 1564 (لبنان).">If you are in danger or thinking about hurting yourself, tell a trusted adult now or call Embrace Lifeline 1564 (Lebanon).</p>
       </div>
       <div class="chat-wrap">
         <div id="wellbeingMsgs" class="messages-area" style="height:380px"></div>
         <div class="chat-input-row">
-          <button class="icon-btn mic" id="micWellbeing" onclick="toggleMic('wellbeing')">🎙️</button>
-          <input type="text" id="wellbeingInput" placeholder="How are you feeling today?..." onkeydown="if(event.key==='Enter')sendWellbeing()">
-          <button class="icon-btn send" onclick="sendWellbeing()">➤</button>
+          <button class="icon-btn mic" id="micWellbeing" onclick="toggleMic('wellbeing')" aria-label="Voice input">🎙️</button>
+          <input type="text" id="wellbeingInput" placeholder="How are you feeling today?..." data-ph-en="How are you feeling today?..." data-ph-ar="كيف تشعر اليوم؟..." onkeydown="if(event.key==='Enter')sendWellbeing()">
+          <button class="icon-btn send" id="sendWellbeingBtn" onclick="sendWellbeing()" aria-label="Send">➤</button>
         </div>
       </div>
     </div>
@@ -580,27 +628,28 @@ tr:hover td{background:#f8fbff}
     <h2 class="section-title" data-en="📊 Analytics & Reports" data-ar="📊 الإحصاءات والتقارير">📊 Analytics & Reports</h2>
     <div class="grid-2 mb-2">
       <div class="card">
-        <div class="card-title">📅 Monthly AI Sessions</div>
+        <div class="card-title">📅 <span id="monthlyTitle">Monthly AI Sessions</span></div>
         <div class="chart-bar-wrap" id="monthlyChart"></div>
         <div class="chart-labels" id="monthlyLabels"></div>
+        <div class="empty-note" id="monthlyEmpty"></div>
       </div>
       <div class="card">
-        <div class="card-title">📆 Yearly Overview</div>
+        <div class="card-title">📆 <span data-en="Yearly Overview" data-ar="نظرة سنوية">Yearly Overview</span></div>
         <div class="chart-bar-wrap" id="yearlyChart"></div>
         <div class="chart-labels" id="yearlyLabels"></div>
       </div>
     </div>
     <div class="grid-3">
       <div class="card">
-        <div class="card-title">📚 Subject Breakdown</div>
+        <div class="card-title">📚 <span data-en="Subject Breakdown" data-ar="توزيع المواد">Subject Breakdown</span></div>
         <div id="subjectBreakdown" style="font-size:13px"></div>
       </div>
       <div class="card">
-        <div class="card-title">💳 Payment Overview</div>
+        <div class="card-title">💳 <span data-en="Payment Overview" data-ar="نظرة على المدفوعات">Payment Overview</span></div>
         <div id="paymentOverview" style="font-size:13px"></div>
       </div>
       <div class="card">
-        <div class="card-title">👥 User Breakdown</div>
+        <div class="card-title">👥 <span data-en="User Breakdown" data-ar="توزيع المستخدمين">User Breakdown</span></div>
         <div id="userBreakdown" style="font-size:13px"></div>
       </div>
     </div>
@@ -613,41 +662,41 @@ tr:hover td{background:#f8fbff}
     <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap;gap:10px">
       <h2 class="section-title" data-en="🛡️ Security Dashboard (SIEM)" data-ar="🛡️ لوحة الأمان">🛡️ Security Dashboard (SIEM)</h2>
       <div class="flex gap-8">
-        <button class="btn btn-danger btn-sm" onclick="clearSIEM()">🗑️ Clear Logs</button>
-        <button class="btn btn-primary btn-sm" onclick="exportSIEM()">📤 Export</button>
+        <button class="btn btn-danger btn-sm" onclick="clearSIEM()">🗑️ <span data-en="Clear Logs" data-ar="مسح السجلات">Clear Logs</span></button>
+        <button class="btn btn-primary btn-sm" onclick="exportSIEM()">📤 <span data-en="Export CSV" data-ar="تصدير CSV">Export CSV</span></button>
       </div>
     </div>
     <div class="grid-4 mb-2">
-      <div class="stat-box" style="border-left-color:var(--red)">
+      <div class="stat-box" style="border-inline-start-color:var(--red)">
         <div class="stat-icon">🚨</div>
         <div class="stat-val text-red" id="siemDanger">0</div>
-        <div class="stat-lbl">Critical Alerts</div>
+        <div class="stat-lbl" data-en="Critical Alerts" data-ar="تنبيهات حرجة">Critical Alerts</div>
       </div>
-      <div class="stat-box" style="border-left-color:var(--orange)">
+      <div class="stat-box" style="border-inline-start-color:var(--orange)">
         <div class="stat-icon">⚠️</div>
         <div class="stat-val" id="siemWarn">0</div>
-        <div class="stat-lbl">Warnings</div>
+        <div class="stat-lbl" data-en="Warnings" data-ar="تحذيرات">Warnings</div>
       </div>
-      <div class="stat-box" style="border-left-color:var(--teal)">
+      <div class="stat-box" style="border-inline-start-color:var(--teal)">
         <div class="stat-icon">ℹ️</div>
         <div class="stat-val" id="siemInfo">0</div>
-        <div class="stat-lbl">Info Events</div>
+        <div class="stat-lbl" data-en="Info Events" data-ar="أحداث معلوماتية">Info Events</div>
       </div>
-      <div class="stat-box" style="border-left-color:var(--green)">
+      <div class="stat-box" style="border-inline-start-color:var(--green)">
         <div class="stat-icon">✅</div>
         <div class="stat-val" id="siemSuccess">0</div>
-        <div class="stat-lbl">Successful Logins</div>
+        <div class="stat-lbl" data-en="Success Events" data-ar="أحداث ناجحة">Success Events</div>
       </div>
     </div>
     <div class="card">
       <div class="card-title flex justify-between">
-        <span>📋 Activity Log</span>
+        <span data-en="📋 Activity Log" data-ar="📋 سجل النشاط">📋 Activity Log</span>
         <select id="siemFilter" onchange="renderSIEM()" style="font-size:12px;padding:4px 8px;border:1px solid var(--border);border-radius:6px">
-          <option value="">All Events</option>
-          <option value="danger">Critical</option>
-          <option value="warn">Warnings</option>
-          <option value="info">Info</option>
-          <option value="success">Success</option>
+          <option value="" data-en="All Events" data-ar="كل الأحداث">All Events</option>
+          <option value="danger" data-en="Critical" data-ar="حرج">Critical</option>
+          <option value="warn" data-en="Warnings" data-ar="تحذيرات">Warnings</option>
+          <option value="info" data-en="Info" data-ar="معلومات">Info</option>
+          <option value="success" data-en="Success" data-ar="نجاح">Success</option>
         </select>
       </div>
       <div id="siemLogs" style="max-height:500px;overflow-y:auto"></div>
@@ -663,14 +712,37 @@ const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 const MODEL_MAIN = "llama-3.3-70b-versatile";
 const MODEL_VISION = "meta-llama/llama-4-scout-17b-16e-instruct";
 
-function getGroqKey() {
-  return localStorage.getItem("rafiq_groq_key") || "";
+function getGroqKey() { return localStorage.getItem("rafiq_groq_key") || ""; }
+function setGroqKey(key) { localStorage.setItem("rafiq_groq_key", key.trim()); }
+function clearGroqKey() { localStorage.removeItem("rafiq_groq_key"); }
+
+// ════════════════════════════════════════════════════════
+// STORAGE — all school data persists in this browser
+// ════════════════════════════════════════════════════════
+const STORE = {
+  cards: "rafiq_cards",
+  payments: "rafiq_payments",
+  siem: "rafiq_siem",
+  usage: "rafiq_usage",
+  lang: "rafiq_lang",
+  user: "rafiq_session_user" // sessionStorage
+};
+const MAX_SIEM = 500;
+const MAX_USAGE = 5000;
+
+function loadJSON(key, fallback, store = localStorage) {
+  try {
+    const raw = store.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) { return fallback; }
 }
-function setGroqKey(key) {
-  localStorage.setItem("rafiq_groq_key", key.trim());
+function saveJSON(key, value, store = localStorage) {
+  try { store.setItem(key, JSON.stringify(value)); }
+  catch (e) { console.warn("Rafiq: could not save", key, e); }
 }
-function clearGroqKey() {
-  localStorage.removeItem("rafiq_groq_key");
+function persistData() {
+  saveJSON(STORE.cards, idCards);
+  saveJSON(STORE.payments, payments);
 }
 
 // ════════════════════════════════════════════════════════
@@ -681,17 +753,93 @@ let currentUser = null;
 let siemLogs = [];
 let idCards = [];
 let payments = [];
+let usageLog = [];
 let bulkParsed = [];
 let teacherMsgs = [];
 let wellbeingMsgs = [];
 let currentDay = "Monday";
+let currentTask = null;       // { subject, task, color, exercise }
 let selectedPhoto = null;
 let speechRec = null;
 let isListening = { teacher: false, wellbeing: false };
+let aiBusy = { teacher: false, wellbeing: false };
 let editCardId = null;
+let currentReceiptId = null;
 
 // ════════════════════════════════════════════════════════
-// DEMO DATA
+// HELPERS
+// ════════════════════════════════════════════════════════
+const tr = (en, ar) => (lang === "ar" ? ar : en);
+const $ = id => document.getElementById(id);
+
+// Escape any value before putting it into HTML
+function esc(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+// Safe JS string literal for inline onclick="fn(...)" attributes
+function jsArg(v) { return esc(JSON.stringify(String(v ?? ""))); }
+function money(n) { return "$" + (Number(n) || 0).toLocaleString(); }
+function num(id) { const v = parseFloat($(id).value); return Number.isFinite(v) ? v : NaN; }
+function todayISO() {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+}
+
+const ROLE_NAMES = {
+  admin: ["Administrator", "إداري"], principal: ["Principal", "مدير المدرسة"], coordinator: ["Coordinator", "منسق"],
+  teacher: ["Teacher", "معلم"], student: ["Student", "طالب"], parent: ["Parent", "ولي أمر"], guest: ["Not Logged In", "غير مسجّل"]
+};
+function roleName(r) { const n = ROLE_NAMES[r] || [r, r]; return tr(n[0], n[1]); }
+function roleEmoji(r) { return { admin: "⚙️", principal: "🎓", coordinator: "📋", teacher: "👨‍🏫", student: "🎒", parent: "👨‍👩‍👧" }[r] || "👤"; }
+function roleBadgeColor(r) { return { admin: "red", principal: "purple", coordinator: "orange", teacher: "blue", student: "green", parent: "teal" }[r] || "blue"; }
+const STATUS_NAMES = { paid: ["Paid", "مدفوع"], partial: ["Partial", "جزئي"], pending: ["Pending", "معلق"] };
+const METHOD_AR = { "Cash": "نقداً", "Bank Transfer": "تحويل مصرفي", "Cheque": "شيك", "OMT": "OMT", "WhishMoney": "WhishMoney" };
+function methodName(m) { return lang === "ar" ? (METHOD_AR[m] || m) : m; }
+
+// ════════════════════════════════════════════════════════
+// ROLE-BASED ACCESS CONTROL (client-side)
+// ════════════════════════════════════════════════════════
+const ALL_PAGES = ["dashboard", "idcards", "payments", "teacher", "wellbeing", "analytics", "siem"];
+const ACCESS = {
+  guest: ["dashboard"],
+  admin: ALL_PAGES,
+  principal: ALL_PAGES,
+  coordinator: ["dashboard", "idcards", "teacher", "wellbeing", "analytics"],
+  teacher: ["teacher", "wellbeing"],
+  student: ["teacher", "wellbeing"],
+  parent: ["payments"]
+};
+function role() { return currentUser?.role || "guest"; }
+function canAccess(page) { return (ACCESS[role()] || []).includes(page); }
+function isAdmin() { return ["admin", "principal"].includes(role()); }
+function canManageCards() { return ["admin", "principal", "coordinator"].includes(role()); }
+function canEditPayments() { return isAdmin(); }
+function actor() { return currentUser?.name || "Guest"; }
+
+// Parents only see payments for students whose parent name / phone matches their login
+function parentStudentIds() {
+  if (role() !== "parent") return null;
+  const login = (currentUser.name || "").trim().toLowerCase();
+  const digits = login.replace(/\D/g, "");
+  return idCards.filter(c => {
+    if (c.role !== "student") return false;
+    if (c.parent && c.parent.trim().toLowerCase() === login) return true;
+    const pd = (c.parentPhone || "").replace(/\D/g, "");
+    return digits.length >= 6 && pd.length >= 6 && (pd.endsWith(digits) || digits.endsWith(pd));
+  }).map(c => c.id);
+}
+
+function applyAccess() {
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("hidden", !canAccess(b.dataset.page)));
+  $("cardManageBtns").classList.toggle("hidden", !canManageCards());
+  $("addPaymentBtn").classList.toggle("hidden", !canEditPayments());
+  $("backupCard").classList.toggle("hidden", !isAdmin());
+  const active = document.querySelector(".page.active")?.id.replace("page-", "");
+  if (!canAccess(active)) showPage(ACCESS[role()][0], true);
+}
+
+// ════════════════════════════════════════════════════════
+// DEMO DATA (used only the first time, before anything is saved)
 // ════════════════════════════════════════════════════════
 const DEMO_CARDS = [
   { id:"IKH-S-001", nameEn:"Ahmad Hassan", nameAr:"أحمد حسن", role:"student", grade:"Grade 5A", dob:"2014-03-15", phone:"+961 70 111111", email:"ahmad@ikhaa.lb", parent:"Hassan Ahmad", parentPhone:"+961 70 222222", address:"Beirut", notes:"" },
@@ -700,15 +848,17 @@ const DEMO_CARDS = [
   { id:"IKH-T-001", nameEn:"Ms. Rima Saleh", nameAr:"الأستاذة ريما صالح", role:"teacher", subject:"Science, Math", grade:"Grade 5", dob:"1985-05-20", phone:"+961 70 777777", email:"rima@ikhaa.lb", parent:"", parentPhone:"", address:"Beirut", notes:"Head of Science Dept." },
   { id:"IKH-T-002", nameEn:"Mr. Karim Azar", nameAr:"الأستاذ كريم عازار", role:"teacher", subject:"English", grade:"Grades 4-6", dob:"1980-11-08", phone:"+961 70 888888", email:"karim@ikhaa.lb", parent:"", parentPhone:"", address:"Jounieh", notes:"" },
   { id:"IKH-C-001", nameEn:"Mrs. Maya Haddad", nameAr:"المنسقة مايا حداد", role:"coordinator", subject:"Academic Coordinator", grade:"All Grades", dob:"1978-09-12", phone:"+961 70 999999", email:"maya@ikhaa.lb", parent:"", parentPhone:"", address:"Beirut", notes:"" },
-  { id:"IKH-A-001", nameEn:"Mr. Sami Khoury", nameAr:"الإداري سامي خوري", role:"admin", subject:"", grade:"Administration", dob:"1975-02-28", phone:"+961 70 101010", email:"sami@ikhaa.lb", parent:"", parentPhone:"", address:"Beirut", notes:"Finance Admin" },
-  { id:"IKH-P-001", nameEn:"Dr. Hana Frem", nameAr:"المديرة الدكتورة هنا فرم", role:"principal", subject:"", grade:"School Principal", dob:"1970-06-15", phone:"+961 70 121212", email:"hana@ikhaa.lb", parent:"", parentPhone:"", address:"Beirut", notes:"School Principal since 2015" }
+  { id:"IKH-A-001", nameEn:"Mr. Sami Khoury", nameAr:"الإداري سامي خوري", role:"admin", subject:"Finance", grade:"", dob:"1975-02-28", phone:"+961 70 101010", email:"sami@ikhaa.lb", parent:"", parentPhone:"", address:"Beirut", notes:"Finance Admin" },
+  { id:"IKH-P-001", nameEn:"Dr. Hana Frem", nameAr:"المديرة الدكتورة هنا فرم", role:"principal", subject:"School Principal", grade:"", dob:"1970-06-15", phone:"+961 70 121212", email:"hana@ikhaa.lb", parent:"", parentPhone:"", address:"Beirut", notes:"School Principal since 2015" }
 ];
 
 const DEMO_PAYMENTS = [
-  { id:"PAY-001", studentId:"IKH-S-001", studentName:"Ahmad Hassan", grade:"Grade 5A", totalFees:3500, paid:3500, date:"2025-09-01", method:"Bank Transfer", notes:"Full year paid", status:"paid" },
-  { id:"PAY-002", studentId:"IKH-S-002", studentName:"Lara Khalil", grade:"Grade 5A", totalFees:3500, paid:2000, date:"2025-09-01", method:"Cash", notes:"Installment 1+2", status:"partial" },
-  { id:"PAY-003", studentId:"IKH-S-003", studentName:"Omar Nassar", grade:"Grade 5B", totalFees:3500, paid:0, date:"", method:"", notes:"", status:"pending" }
+  { id:"PAY-001", studentId:"IKH-S-001", studentName:"Ahmad Hassan", grade:"Grade 5A", totalFees:3500, paid:3500, lastAmount:3500, date:"2025-09-01", method:"Bank Transfer", notes:"Full year paid", status:"paid" },
+  { id:"PAY-002", studentId:"IKH-S-002", studentName:"Lara Khalil", grade:"Grade 5A", totalFees:3500, paid:2000, lastAmount:1000, date:"2025-11-01", method:"Cash", notes:"Installment 2 of 3", status:"partial" },
+  { id:"PAY-003", studentId:"IKH-S-003", studentName:"Omar Nassar", grade:"Grade 5B", totalFees:3500, paid:0, lastAmount:0, date:"", method:"", notes:"", status:"pending" }
 ];
+
+const DAY_NAMES = { Monday: "الاثنين", Tuesday: "الثلاثاء", Wednesday: "الأربعاء", Thursday: "الخميس", Friday: "الجمعة" };
 
 const AGENDA = {
   Monday:[
@@ -735,7 +885,7 @@ const AGENDA = {
 
 const EXERCISES = [
   { id:"E1", page:94, topic:"Passage of Light Through Objects", subject:"Science",
-    instructions:"Indicate if statements are TRUE or FALSE.",
+    instructions:"Indicate if statements are TRUE or FALSE. Correct the false ones.",
     statements:[
       {num:1,text:"A red filter absorbs red light and allows all other colors to pass through.",correct:false},
       {num:2,text:"A translucent medium allows all the light to pass through.",correct:false},
@@ -745,64 +895,109 @@ const EXERCISES = [
   }
 ];
 
+// Find the exercise that a homework line refers to (e.g. "workbook p. 94 E1")
+function findExercise(subject, task) {
+  return EXERCISES.find(e =>
+    e.subject === subject &&
+    (new RegExp(`\\b${e.id}\\b`).test(task) || new RegExp(`p\\.?\\s*${e.page}\\b`).test(task))
+  ) || null;
+}
+
 // ════════════════════════════════════════════════════════
 // INIT
 // ════════════════════════════════════════════════════════
 document.addEventListener("DOMContentLoaded", () => {
-  idCards = [...DEMO_CARDS];
-  payments = [...DEMO_PAYMENTS];
+  const storedCards = loadJSON(STORE.cards, null);
+  const firstRun = storedCards === null;
+  idCards = Array.isArray(storedCards) ? storedCards : DEMO_CARDS.map(c => ({ ...c }));
+  payments = loadJSON(STORE.payments, null) || DEMO_PAYMENTS.map(p => ({ ...p }));
+  siemLogs = loadJSON(STORE.siem, []);
+  usageLog = loadJSON(STORE.usage, []);
+  if (firstRun) persistData();
+
+  currentUser = loadJSON(STORE.user, null, sessionStorage);
+  lang = localStorage.getItem(STORE.lang) === "ar" ? "ar" : "en";
+
+  const weekday = new Date().toLocaleDateString("en-US", { weekday: "long" });
+  if (AGENDA[weekday]) currentDay = weekday;
+
   initSpeech();
+  applyLang();
+  updateUserUI();
+  applyAccess();
+  renderAll();
+
+  logSIEM("info", "System", "Platform initialized — Ikhaa National School");
+  const pending = payments.filter(p => p.status !== "paid").length;
+  if (pending) logSIEM("warn", "Finance", `${pending} student(s) have outstanding payments`);
+
+  spawnGlitter();
+  checkApiKeyStatus();
+  if (!getGroqKey()) setTimeout(() => openApiKeyModal(), 800);
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") document.querySelectorAll(".modal-overlay.open").forEach(m => m.classList.remove("open"));
+  });
+  // Clicking the dark background closes a modal
+  document.querySelectorAll(".modal-overlay").forEach(m => m.addEventListener("click", e => {
+    if (e.target === m) m.classList.remove("open");
+  }));
+});
+
+function renderAll() {
   renderTeacher();
   renderCards();
   renderPayments();
   renderDashboard();
   renderAnalytics();
   renderSIEM();
-  logSIEM("info", "System", "Platform initialized — Ikhaa National School");
-  logSIEM("success", "System", "All modules loaded successfully");
-  logSIEM("warn", "Security", "3 students have pending payments");
-  spawnGlitter();
-  // Check API key on load
-  checkApiKeyStatus();
-  if(!getGroqKey()) {
-    setTimeout(() => openApiKeyModal(), 800);
-  }
-});
+  renderMsgs("teacher");
+  renderMsgs("wellbeing");
+}
 
 // ════════════════════════════════════════════════════════
 // API KEY MANAGEMENT
 // ════════════════════════════════════════════════════════
 function openApiKeyModal() {
-  const existing = getGroqKey();
-  if(existing) document.getElementById("apiKeyInput").value = existing;
-  document.getElementById("apiKeyError").style.display = "none";
-  document.getElementById("apiKeyModal").classList.add("open");
+  $("apiKeyInput").value = getGroqKey();
+  $("apiKeyError").style.display = "none";
+  $("removeKeyBtn").classList.toggle("hidden", !getGroqKey());
+  $("apiKeyModal").classList.add("open");
+  setTimeout(() => $("apiKeyInput").focus(), 50);
 }
 function saveApiKey() {
-  const val = document.getElementById("apiKeyInput").value.trim();
-  if(!val.startsWith("gsk_")) {
-    document.getElementById("apiKeyError").style.display = "block";
+  const val = $("apiKeyInput").value.trim();
+  if (!val.startsWith("gsk_") || val.length < 20) {
+    $("apiKeyError").style.display = "block";
     return;
   }
   setGroqKey(val);
-  document.getElementById("apiKeyModal").classList.remove("open");
+  closeModal("apiKeyModal");
   checkApiKeyStatus();
   logSIEM("success", "System", "Groq API key configured and saved to browser");
 }
 function skipApiKey() {
-  document.getElementById("apiKeyModal").classList.remove("open");
-  logSIEM("warn", "System", "API key not configured — AI features disabled");
+  closeModal("apiKeyModal");
+  if (!getGroqKey()) logSIEM("warn", "System", "API key not configured — AI features disabled");
+}
+function removeApiKey() {
+  if (!confirm(tr("Remove the saved Groq API key from this browser?", "حذف مفتاح Groq المحفوظ من هذا المتصفح؟"))) return;
+  clearGroqKey();
+  $("apiKeyInput").value = "";
+  closeModal("apiKeyModal");
+  checkApiKeyStatus();
+  logSIEM("warn", actor(), "Groq API key removed from browser");
 }
 function checkApiKeyStatus() {
-  const btn = document.getElementById("apiKeyBtn");
-  if(getGroqKey()) {
+  const btn = $("apiKeyBtn");
+  if (getGroqKey()) {
     btn.style.background = "#e8f5e9";
     btn.style.color = "#2e7d32";
-    btn.textContent = "✅ API Key";
+    btn.textContent = tr("✅ API Key", "✅ المفتاح");
   } else {
     btn.style.background = "#ffebee";
     btn.style.color = "#c62828";
-    btn.textContent = "⚠️ No API Key";
+    btn.textContent = tr("⚠️ No API Key", "⚠️ لا يوجد مفتاح");
   }
 }
 
@@ -811,658 +1006,1139 @@ function checkApiKeyStatus() {
 // ════════════════════════════════════════════════════════
 function toggleLang() {
   lang = lang === "en" ? "ar" : "en";
-  document.getElementById("langBtn").textContent = lang === "en" ? "🌐 عربي" : "🌐 English";
-  document.querySelectorAll("[data-en]").forEach(el => {
-    el.textContent = lang === "en" ? el.dataset.en : el.dataset.ar;
-  });
-  document.querySelectorAll("[data-label-en]").forEach(el => {
-    el.textContent = lang === "en" ? el.dataset.labelEn : el.dataset.labelAr;
-  });
-  document.body.style.direction = lang === "ar" ? "rtl" : "ltr";
-  logSIEM("info", "User", `Language switched to ${lang === "en" ? "English" : "Arabic"}`);
+  localStorage.setItem(STORE.lang, lang);
+  applyLang();
+  updateUserUI();
+  renderAll();
+  logSIEM("info", actor(), `Language switched to ${lang === "en" ? "English" : "Arabic"}`);
+}
+function applyLang() {
+  $("langBtn").textContent = lang === "en" ? "🌐 عربي" : "🌐 English";
+  document.querySelectorAll("[data-en]").forEach(el => { el.textContent = lang === "en" ? el.dataset.en : el.dataset.ar; });
+  document.querySelectorAll("[data-label-en]").forEach(el => { el.textContent = lang === "en" ? el.dataset.labelEn : el.dataset.labelAr; });
+  document.querySelectorAll("[data-ph-en]").forEach(el => { el.placeholder = lang === "en" ? el.dataset.phEn : el.dataset.phAr; });
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  $("monthlyTitle").textContent = tr(`Monthly AI Sessions — ${new Date().getFullYear()}`, `جلسات الذكاء الاصطناعي الشهرية — ${new Date().getFullYear()}`);
+  checkApiKeyStatus();
 }
 
 // ════════════════════════════════════════════════════════
 // NAVIGATION
 // ════════════════════════════════════════════════════════
-function showPage(name) {
+function showPage(name, silent) {
+  if (!canAccess(name)) {
+    if (role() === "guest") openLogin();
+    return;
+  }
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById("page-"+name).classList.add("active");
-  const btns = document.querySelectorAll(".nav-btn");
-  btns.forEach(b => { if(b.getAttribute("onclick") === `showPage('${name}')`) b.classList.add("active"); });
-  logSIEM("info", currentUser?.name || "Guest", `Navigated to ${name}`);
-  if(name === "analytics") renderAnalytics();
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === name));
+  $("page-" + name).classList.add("active");
+  if (!silent) logSIEM("info", actor(), `Navigated to ${name}`);
+  if (name === "analytics") renderAnalytics();
+  if (name === "siem") renderSIEM();
 }
 
 // ════════════════════════════════════════════════════════
 // LOGIN
+// NOTE: there is no backend, so this cannot verify passwords.
+// Roles control which modules are shown in this browser only.
 // ════════════════════════════════════════════════════════
 function openLogin() {
-  if(currentUser) { doLogout(); return; }
-  document.getElementById("loginModal").classList.add("open");
+  if (currentUser) {
+    if (confirm(tr("Log out?", "تسجيل الخروج؟"))) doLogout();
+    return;
+  }
+  $("loginError").classList.add("hidden");
+  $("loginPass").value = "";
+  $("loginModal").classList.add("open");
+  setTimeout(() => $("loginUser").focus(), 50);
 }
-function closeLogin() { document.getElementById("loginModal").classList.remove("open"); }
+function closeLogin() { closeModal("loginModal"); }
 function doLogin() {
-  const user = document.getElementById("loginUser").value || "User";
-  const role = document.getElementById("loginRole").value;
-  const roleNames = { admin:"Administrator", principal:"Principal", coordinator:"Coordinator", teacher:"Teacher", student:"Student", parent:"Parent" };
-  currentUser = { name: user, role };
-  document.getElementById("userBadge").textContent = `${roleEmoji(role)} ${user.split("@")[0]}`;
-  document.getElementById("dashRoleBadge").textContent = roleNames[role];
-  document.getElementById("dashRoleBadge").className = "badge badge-" + roleBadgeColor(role);
+  const user = $("loginUser").value.trim();
+  const pass = $("loginPass").value;
+  const r = $("loginRole").value;
+  const err = $("loginError");
+  if (!user || !pass) {
+    err.textContent = tr("Please enter your username and password.", "يرجى إدخال اسم المستخدم وكلمة المرور.");
+    err.classList.remove("hidden");
+    return;
+  }
+  currentUser = { name: user, role: r };
+  saveJSON(STORE.user, currentUser, sessionStorage);
   closeLogin();
-  logSIEM("success", user, `Logged in as ${roleNames[role]}`);
-  renderDashboard();
+  logSIEM("success", user, `Logged in as ${ROLE_NAMES[r][0]}`);
+  updateUserUI();
+  applyAccess();
+  showPage(ACCESS[r][0], true);
+  renderAll();
 }
 function doLogout() {
-  logSIEM("warn", currentUser?.name || "User", "Logged out");
+  logSIEM("warn", actor(), "Logged out");
   currentUser = null;
-  document.getElementById("userBadge").textContent = "🔐 Login";
-  document.getElementById("dashRoleBadge").textContent = "Not Logged In";
-  document.getElementById("dashRoleBadge").className = "badge badge-blue";
+  sessionStorage.removeItem(STORE.user);
+  teacherMsgs = []; wellbeingMsgs = []; currentTask = null; clearPhoto();
+  updateUserUI();
+  applyAccess();
+  renderAll();
 }
-function roleEmoji(r) { return {admin:"⚙️",principal:"🎓",coordinator:"📋",teacher:"👨‍🏫",student:"🎒",parent:"👨‍👩‍👧"}[r] || "👤"; }
-function roleBadgeColor(r) { return {admin:"red",principal:"purple",coordinator:"orange",teacher:"blue",student:"green",parent:"teal"}[r] || "blue"; }
+function updateUserUI() {
+  const r = role();
+  $("userBadge").textContent = currentUser ? `${roleEmoji(r)} ${currentUser.name.split("@")[0]}` : tr("🔐 Login", "🔐 دخول");
+  $("dashRoleBadge").textContent = roleName(r);
+  $("dashRoleBadge").className = "badge badge-" + (currentUser ? roleBadgeColor(r) : "blue");
+}
 
 // ════════════════════════════════════════════════════════
 // DASHBOARD
 // ════════════════════════════════════════════════════════
 function renderDashboard() {
-  const students = idCards.filter(c => c.role === "student").length;
-  const teachers = idCards.filter(c => c.role === "teacher").length;
-  const totalPaid = payments.reduce((s,p) => s + p.paid, 0);
-  const alerts = siemLogs.filter(l => l.type === "danger").length;
-  document.getElementById("statStudents").textContent = students;
-  document.getElementById("statTeachers").textContent = teachers;
-  document.getElementById("statRevenue").textContent = "$" + totalPaid.toLocaleString();
-  document.getElementById("statAlerts").textContent = alerts;
-  document.getElementById("recentActivity").innerHTML = siemLogs.slice(-5).reverse().map(l =>
-    `<div style="padding:4px 0;border-bottom:1px solid var(--border);font-size:12px">
-      <span style="color:${logColor(l.type)}">●</span> <strong>${l.user}</strong>: ${l.msg}
-      <span style="float:right;color:#aaa">${l.time}</span>
-    </div>`
-  ).join("");
+  const guest = role() === "guest";
+  $("guestPanel").classList.toggle("hidden", !guest);
+  $("dashMain").classList.toggle("hidden", guest);
+  if (guest) return;
+  $("statStudents").textContent = idCards.filter(c => c.role === "student").length;
+  $("statTeachers").textContent = idCards.filter(c => c.role === "teacher").length;
+  $("statRevenue").textContent = money(payments.reduce((s, p) => s + (Number(p.paid) || 0), 0));
+  $("statAlerts").textContent = siemLogs.filter(l => l.type === "danger").length;
+  $("recentActivity").innerHTML = siemLogs.length === 0
+    ? `<p class="text-muted">${tr("No activity yet.", "لا يوجد نشاط بعد.")}</p>`
+    : siemLogs.slice(-5).reverse().map(l =>
+      `<div style="padding:4px 0;border-bottom:1px solid var(--border);font-size:12px;display:flex;gap:6px">
+        <span style="color:${logColor(l.type)}">●</span>
+        <span style="flex:1"><strong>${esc(l.user)}</strong>: ${esc(l.msg)}</span>
+        <span style="color:#aaa;white-space:nowrap">${esc(l.time)}</span>
+      </div>`).join("");
   const pending = payments.filter(p => p.status !== "paid");
-  document.getElementById("pendingPayments").innerHTML = pending.length === 0
-    ? '<p style="color:var(--green);font-size:13px">✅ All payments up to date!</p>'
+  $("pendingPayments").innerHTML = pending.length === 0
+    ? `<p style="color:var(--green);font-size:13px">${tr("✅ All payments up to date!", "✅ جميع المدفوعات مسددة!")}</p>`
     : pending.map(p => `
         <div style="padding:8px;border-radius:8px;background:#fff3e0;margin-bottom:6px;font-size:12px">
-          ⚠️ <strong>${p.studentName}</strong> — Balance: <span style="color:var(--red)">$${(p.totalFees - p.paid).toLocaleString()}</span>
+          ⚠️ <strong>${esc(p.studentName)}</strong> — ${tr("Balance", "الرصيد")}: <span style="color:var(--red)">${money(p.totalFees - p.paid)}</span>
         </div>`).join("");
 }
 
 // ════════════════════════════════════════════════════════
 // ID CARDS
 // ════════════════════════════════════════════════════════
-function renderCards(filter="", roleFilter="") {
-  const grid = document.getElementById("cardGrid");
-  let cards = idCards.filter(c => {
-    const matchText = !filter || c.nameEn.toLowerCase().includes(filter) || c.nameAr.includes(filter) || c.id.toLowerCase().includes(filter) || (c.grade||"").toLowerCase().includes(filter);
+function renderCards() {
+  const grid = $("cardGrid");
+  const filter = $("cardSearch").value.trim().toLowerCase();
+  const roleFilter = $("cardRoleFilter").value;
+  const cards = idCards.filter(c => {
+    const hay = [c.nameEn, c.nameAr, c.id, c.grade, c.subject].map(x => String(x || "").toLowerCase());
+    const matchText = !filter || hay.some(h => h.includes(filter));
     const matchRole = !roleFilter || c.role === roleFilter;
     return matchText && matchRole;
   });
-  if(cards.length === 0) { grid.innerHTML = '<p style="color:#aaa;padding:2rem">No results found.</p>'; return; }
+  if (cards.length === 0) { grid.innerHTML = `<p style="color:#aaa;padding:2rem">${tr("No results found.", "لا توجد نتائج.")}</p>`; return; }
+  const canManage = canManageCards(), canDelete = isAdmin();
   grid.innerHTML = cards.map(c => `
     <div class="id-card">
       <div style="display:flex;align-items:flex-start;gap:12px">
         <div class="id-avatar">${roleEmoji(c.role)}</div>
-        <div style="flex:1">
-          <div class="id-name">${c.nameEn}</div>
-          <div class="id-name" style="font-size:.85rem;color:#888;direction:rtl">${c.nameAr}</div>
-          <div class="id-info">🆔 ${c.id}</div>
-          <div class="id-info">📍 ${c.grade || c.subject || ""}</div>
-          ${c.phone ? `<div class="id-info">📞 ${c.phone}</div>` : ""}
-          ${c.parent ? `<div class="id-info">👨‍👩‍👧 ${c.parent}</div>` : ""}
-          <span class="badge badge-${roleBadgeColor(c.role)}" style="margin-top:6px">${c.role.toUpperCase()}</span>
+        <div style="flex:1;min-width:0">
+          <div class="id-name">${esc(c.nameEn)}</div>
+          ${c.nameAr ? `<div class="id-name" style="font-size:.85rem;color:#888;direction:rtl;text-align:start">${esc(c.nameAr)}</div>` : ""}
+          <div class="id-info">🆔 ${esc(c.id)}</div>
+          ${c.grade || c.subject ? `<div class="id-info">📍 ${esc([c.grade, c.subject].filter(Boolean).join(" · "))}</div>` : ""}
+          ${c.phone ? `<div class="id-info">📞 ${esc(c.phone)}</div>` : ""}
+          ${c.parent ? `<div class="id-info">👨‍👩‍👧 ${esc(c.parent)}</div>` : ""}
+          <span class="badge badge-${roleBadgeColor(c.role)}" style="margin-top:6px">${esc(roleName(c.role))}</span>
         </div>
       </div>
       <div class="id-actions">
-        <button class="btn btn-primary btn-sm" onclick="editCard('${c.id}')">✏️ Edit</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteCard('${c.id}')">🗑️ Delete</button>
-        <button class="btn btn-success btn-sm" onclick="printCard('${c.id}')">🖨️ Print</button>
+        ${canManage ? `<button class="btn btn-primary btn-sm" onclick="editCard(${jsArg(c.id)})">✏️ ${tr("Edit", "تعديل")}</button>` : ""}
+        ${canDelete ? `<button class="btn btn-danger btn-sm" onclick="deleteCard(${jsArg(c.id)})">🗑️ ${tr("Delete", "حذف")}</button>` : ""}
+        <button class="btn btn-success btn-sm" onclick="printCard(${jsArg(c.id)})">🖨️ ${tr("Print", "طباعة")}</button>
       </div>
     </div>
   `).join("");
 }
-function filterCards() {
-  renderCards(document.getElementById("cardSearch").value.toLowerCase(), document.getElementById("cardRoleFilter").value);
-}
+const CARD_FIELDS = { "cf-name-en":"nameEn", "cf-name-ar":"nameAr", "cf-id":"id", "cf-grade":"grade", "cf-subject":"subject", "cf-dob":"dob",
+  "cf-phone":"phone", "cf-email":"email", "cf-parent":"parent", "cf-parent-phone":"parentPhone", "cf-address":"address", "cf-notes":"notes" };
 function openAddCard() {
+  if (!canManageCards()) return;
   editCardId = null;
-  document.getElementById("addCardTitle").textContent = "➕ Add Person";
-  ["cf-name-en","cf-name-ar","cf-id","cf-grade","cf-subject","cf-phone","cf-email","cf-parent","cf-parent-phone","cf-address","cf-notes","cf-edit-id"].forEach(id => { const el = document.getElementById(id); if(el) el.value = ""; });
-  document.getElementById("cf-role").value = "student";
-  document.getElementById("cf-dob").value = "";
+  $("addCardTitle").textContent = tr("➕ Add Person", "➕ إضافة شخص");
+  Object.keys(CARD_FIELDS).forEach(id => { $(id).value = ""; });
+  $("cf-role").value = "student";
   toggleCardFields();
-  document.getElementById("addCardModal").classList.add("open");
+  $("addCardModal").classList.add("open");
 }
 function editCard(id) {
   const c = idCards.find(x => x.id === id);
-  if(!c) return;
+  if (!c || !canManageCards()) return;
   editCardId = id;
-  document.getElementById("addCardTitle").textContent = "✏️ Edit: " + c.nameEn;
-  document.getElementById("cf-name-en").value = c.nameEn;
-  document.getElementById("cf-name-ar").value = c.nameAr;
-  document.getElementById("cf-role").value = c.role;
-  document.getElementById("cf-id").value = c.id;
-  document.getElementById("cf-grade").value = c.grade || "";
-  document.getElementById("cf-subject").value = c.subject || "";
-  document.getElementById("cf-dob").value = c.dob || "";
-  document.getElementById("cf-phone").value = c.phone || "";
-  document.getElementById("cf-email").value = c.email || "";
-  document.getElementById("cf-parent").value = c.parent || "";
-  document.getElementById("cf-parent-phone").value = c.parentPhone || "";
-  document.getElementById("cf-address").value = c.address || "";
-  document.getElementById("cf-notes").value = c.notes || "";
+  $("addCardTitle").textContent = tr("✏️ Edit: ", "✏️ تعديل: ") + c.nameEn;
+  Object.entries(CARD_FIELDS).forEach(([el, key]) => { $(el).value = c[key] || ""; });
+  $("cf-role").value = c.role;
   toggleCardFields();
-  document.getElementById("addCardModal").classList.add("open");
+  $("addCardModal").classList.add("open");
 }
 function toggleCardFields() {
-  const role = document.getElementById("cf-role").value;
-  const isStudent = role === "student";
-  document.getElementById("cf-parent-wrap").style.display = isStudent ? "" : "none";
-  document.getElementById("cf-parent-phone-wrap").style.display = isStudent ? "" : "none";
-  document.getElementById("cf-grade-wrap").style.display = isStudent || role === "teacher" || role === "coordinator" ? "" : "none";
+  const r = $("cf-role").value;
+  const isStudent = r === "student";
+  $("cf-parent-wrap").classList.toggle("hidden", !isStudent);
+  $("cf-parent-phone-wrap").classList.toggle("hidden", !isStudent);
+  $("cf-grade-wrap").classList.toggle("hidden", !(isStudent || r === "teacher" || r === "coordinator"));
+  $("cf-subject-wrap").classList.toggle("hidden", isStudent);
+}
+function generateId(r) {
+  const prefix = { student: "S", teacher: "T", coordinator: "C", admin: "A", principal: "P" }[r] || "X";
+  let n = idCards.filter(c => c.id.startsWith(`IKH-${prefix}-`)).length + 1, id;
+  do { id = `IKH-${prefix}-${String(n++).padStart(3, "0")}`; } while (idCards.some(c => c.id === id));
+  return id;
 }
 function saveCard() {
-  const nameEn = document.getElementById("cf-name-en").value.trim();
-  if(!nameEn) { alert("Name is required!"); return; }
-  const card = {
-    id: document.getElementById("cf-id").value.trim() || "IKH-" + Date.now(),
-    nameEn, nameAr: document.getElementById("cf-name-ar").value.trim(),
-    role: document.getElementById("cf-role").value,
-    grade: document.getElementById("cf-grade").value.trim(),
-    subject: document.getElementById("cf-subject").value.trim(),
-    dob: document.getElementById("cf-dob").value,
-    phone: document.getElementById("cf-phone").value.trim(),
-    email: document.getElementById("cf-email").value.trim(),
-    parent: document.getElementById("cf-parent").value.trim(),
-    parentPhone: document.getElementById("cf-parent-phone").value.trim(),
-    address: document.getElementById("cf-address").value.trim(),
-    notes: document.getElementById("cf-notes").value.trim()
-  };
-  if(editCardId) {
+  if (!canManageCards()) return;
+  const nameEn = $("cf-name-en").value.trim();
+  if (!nameEn) { alert(tr("Name is required!", "الاسم مطلوب!")); return; }
+  const r = $("cf-role").value;
+  const card = { role: r };
+  Object.entries(CARD_FIELDS).forEach(([el, key]) => { card[key] = $(el).value.trim(); });
+  if (r !== "student") { card.parent = ""; card.parentPhone = ""; }
+  card.id = card.id || generateId(r);
+  if (idCards.some(c => c.id === card.id && c.id !== editCardId)) {
+    alert(tr(`ID number "${card.id}" is already used by someone else.`, `رقم الهوية "${card.id}" مستخدم لشخص آخر.`));
+    return;
+  }
+  if (editCardId) {
     const idx = idCards.findIndex(c => c.id === editCardId);
-    if(idx >= 0) idCards[idx] = card;
-    logSIEM("info", currentUser?.name || "Admin", `Updated ID card: ${nameEn}`);
+    if (idx >= 0) idCards[idx] = card;
+    // keep payment records in sync with the student's card
+    payments.forEach(p => {
+      if (p.studentId === editCardId) { p.studentId = card.id; p.studentName = card.nameEn; p.grade = card.grade; }
+    });
+    logSIEM("info", actor(), `Updated ID card: ${nameEn}`);
   } else {
     idCards.push(card);
-    logSIEM("success", currentUser?.name || "Admin", `Added new ${card.role}: ${nameEn}`);
+    logSIEM("success", actor(), `Added new ${r}: ${nameEn}`);
   }
+  persistData();
   closeModal("addCardModal");
-  renderCards();
-  renderDashboard();
+  renderCards(); renderPayments(); renderDashboard();
 }
 function deleteCard(id) {
   const c = idCards.find(x => x.id === id);
-  if(!c) return;
-  if(!confirm(`Delete ${c.nameEn}? This cannot be undone.`)) return;
+  if (!c || !isAdmin()) return;
+  const linked = payments.filter(p => p.studentId === id);
+  const msg = tr(`Delete ${c.nameEn}? This cannot be undone.`, `حذف ${c.nameEn}؟ لا يمكن التراجع عن ذلك.`) +
+    (linked.length ? "\n" + tr(`Their payment record will also be deleted.`, `سيتم حذف سجل الدفع الخاص به أيضاً.`) : "");
+  if (!confirm(msg)) return;
   idCards = idCards.filter(x => x.id !== id);
-  logSIEM("danger", currentUser?.name || "Admin", `DELETED ID card: ${c.nameEn} (${id})`);
-  renderCards(); renderDashboard();
+  payments = payments.filter(p => p.studentId !== id);
+  persistData();
+  logSIEM("danger", actor(), `DELETED ID card: ${c.nameEn} (${id})` + (linked.length ? " + payment record" : ""));
+  renderCards(); renderPayments(); renderDashboard();
+}
+function openPrintWindow(title, bodyHtml, extraCss = "", dir = "ltr") {
+  const w = window.open("", "_blank");
+  if (!w) { alert(tr("Please allow pop-ups for this site to print.", "يرجى السماح بالنوافذ المنبثقة للطباعة.")); return false; }
+  w.document.write(`<!DOCTYPE html><html dir="${dir}"><head><meta charset="UTF-8"><title>${esc(title)}</title>
+    <style>body{font-family:Arial,sans-serif;padding:20px;color:#2C3E50}${extraCss}</style></head><body>${bodyHtml}
+    <script>window.onload=function(){window.print()}<\/script></body></html>`);
+  w.document.close();
+  return true;
 }
 function printCard(id) {
   const c = idCards.find(x => x.id === id);
-  if(!c) return;
-  const w = window.open("","_blank");
-  w.document.write(`<html><head><title>ID Card - ${c.nameEn}</title>
-    <style>body{font-family:Arial,sans-serif;padding:20px}
-    .card{border:3px solid #5DADE2;border-radius:16px;padding:20px;max-width:340px;margin:0 auto}
+  if (!c) return;
+  const css = `.card{border:3px solid #5DADE2;border-radius:16px;padding:20px;max-width:340px;margin:0 auto}
     .top-bar{background:linear-gradient(135deg,#5DADE2,#B088D9);height:8px;border-radius:8px;margin-bottom:12px}
     .school{text-align:center;font-size:12px;color:#888;margin-bottom:8px}
-    .name{font-size:18px;font-weight:bold;color:#2C3E50}
-    .ar{font-size:14px;color:#888;direction:rtl}
+    .name{font-size:18px;font-weight:bold}.ar{font-size:14px;color:#888;direction:rtl}
     .info{font-size:12px;margin:3px 0;color:#555}
     .badge{background:#e3f2fd;color:#1565c0;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:bold}
-    </style></head><body>
-    <div class="card">
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}`;
+  const body = `<div class="card">
       <div class="top-bar"></div>
       <div class="school">🏫 Ikhaa National School — مدرسة الإخاء الوطنية</div>
-      <div class="name">${c.nameEn}</div>
-      <div class="ar">${c.nameAr}</div>
-      <div class="info">🆔 ${c.id}</div>
-      <div class="info">📍 ${c.grade || c.subject || ""}</div>
-      ${c.dob ? `<div class="info">🎂 ${c.dob}</div>` : ""}
-      ${c.phone ? `<div class="info">📞 ${c.phone}</div>` : ""}
-      ${c.parent ? `<div class="info">👨‍👩‍👧 ${c.parent} — ${c.parentPhone}</div>` : ""}
-      <br><span class="badge">${c.role.toUpperCase()}</span>
-    </div>
-    <script>window.print()<\/script></body></html>`);
-  logSIEM("info", currentUser?.name || "Admin", `Printed ID card: ${c.nameEn}`);
+      <div class="name">${esc(c.nameEn)}</div>
+      <div class="ar">${esc(c.nameAr)}</div>
+      <div class="info">🆔 ${esc(c.id)}</div>
+      ${c.grade || c.subject ? `<div class="info">📍 ${esc([c.grade, c.subject].filter(Boolean).join(" · "))}</div>` : ""}
+      ${c.dob ? `<div class="info">🎂 ${esc(c.dob)}</div>` : ""}
+      ${c.phone ? `<div class="info">📞 ${esc(c.phone)}</div>` : ""}
+      ${c.parent ? `<div class="info">👨‍👩‍👧 ${esc(c.parent)}${c.parentPhone ? " — " + esc(c.parentPhone) : ""}</div>` : ""}
+      <br><span class="badge">${esc(ROLE_NAMES[c.role]?.[0] || c.role).toUpperCase()}</span>
+    </div>`;
+  if (openPrintWindow(`ID Card - ${c.nameEn}`, body, css)) logSIEM("info", actor(), `Printed ID card: ${c.nameEn}`);
 }
 
 // ════════════════════════════════════════════════════════
-// BULK IMPORT
+// BULK IMPORT (.csv / .txt / .docx, optional AI parsing)
 // ════════════════════════════════════════════════════════
-function openBulkImport() { document.getElementById("bulkModal").classList.add("open"); }
+const VALID_ROLES = ["student", "teacher", "coordinator", "admin", "principal"];
+const ROLE_SYNONYMS = {
+  student: "student", students: "student", pupil: "student", "طالب": "student", "طالبة": "student", "تلميذ": "student", "تلميذة": "student",
+  teacher: "teacher", teachers: "teacher", "معلم": "teacher", "معلمة": "teacher", "أستاذ": "teacher", "أستاذة": "teacher", "استاذ": "teacher", "استاذة": "teacher",
+  coordinator: "coordinator", "منسق": "coordinator", "منسقة": "coordinator",
+  admin: "admin", administrator: "admin", administration: "admin", "إداري": "admin", "اداري": "admin", "إدارية": "admin",
+  principal: "principal", director: "principal", headmaster: "principal", "مدير": "principal", "مديرة": "principal"
+};
+function normalizeRole(v) { return ROLE_SYNONYMS[String(v || "").trim().toLowerCase()] || null; }
+
+function openBulkImport() {
+  if (!canManageCards()) return;
+  bulkParsed = [];
+  $("bulkPreview").innerHTML = "";
+  $("bulkImportBtn").disabled = true;
+  $("bulkUseAI").checked = false;
+  $("bulkModal").classList.add("open");
+}
+
 async function processBulkFile(input) {
   const file = input.files[0];
-  if(!file) return;
-  const preview = document.getElementById("bulkPreview");
-  preview.innerHTML = "<p style='color:#888'>Processing file with AI...</p>";
-  const text = await file.text();
-  const lines = text.split("\n").filter(l => l.trim());
-  bulkParsed = lines.slice(0,20).map((line,i) => {
-    const parts = line.split(",").map(p => p.trim());
-    return {
-      id: `IKH-BULK-${Date.now()}-${i}`,
-      nameEn: parts[0] || `Person ${i+1}`,
-      nameAr: parts[1] || "",
-      role: (parts[2] || "student").toLowerCase().trim(),
-      grade: parts[3] || "",
-      phone: parts[4] || "",
-      email: parts[5] || "",
-      parent:"", parentPhone:"", address:"", subject:"", dob:"", notes:"Bulk import"
-    };
-  });
-  preview.innerHTML = `<p style='color:var(--green);font-weight:700'>✅ Found ${bulkParsed.length} records:</p>` +
+  input.value = ""; // allow re-selecting the same file
+  if (!file) return;
+  const preview = $("bulkPreview");
+  $("bulkImportBtn").disabled = true;
+  preview.innerHTML = `<p style="color:#888">${tr("Reading file...", "جارٍ قراءة الملف...")}</p>`;
+  let text;
+  try {
+    text = /\.docx$/i.test(file.name) ? await extractDocxText(file) : await file.text();
+  } catch (e) {
+    preview.innerHTML = `<p class="text-red">❌ ${esc(e.message)}</p>`;
+    return;
+  }
+  let records = [];
+  let source = "file";
+  if ($("bulkUseAI").checked) {
+    if (!getGroqKey()) {
+      preview.innerHTML = `<p class="text-red">${tr("⚠️ AI parsing needs a Groq API key. Reading the file directly instead...", "⚠️ التحليل بالذكاء الاصطناعي يحتاج مفتاح Groq. ستتم قراءة الملف مباشرة...")}</p>`;
+    } else {
+      preview.innerHTML = `<p style="color:#888">${tr("✨ Reading file with AI...", "✨ جارٍ تحليل الملف بالذكاء الاصطناعي...")}</p>`;
+      try { records = await aiParseRecords(text); source = "AI"; }
+      catch (e) { records = []; console.warn("AI parsing failed", e); }
+    }
+  }
+  if (!records.length) { records = parseDelimited(text); source = "file"; }
+
+  const stamp = Date.now().toString(36).toUpperCase();
+  const usedIds = new Set(idCards.map(c => c.id));
+  bulkParsed = records
+    .map(r => ({
+      nameEn: String(r.nameEn || "").trim(),
+      nameAr: String(r.nameAr || "").trim(),
+      role: normalizeRole(r.role) || "student",
+      grade: String(r.grade || "").trim(),
+      subject: String(r.subject || "").trim(),
+      phone: String(r.phone || "").trim(),
+      email: String(r.email || "").trim(),
+      parent: String(r.parent || "").trim(),
+      parentPhone: String(r.parentPhone || "").trim(),
+      address: "", dob: "", notes: "Bulk import"
+    }))
+    .filter(r => r.nameEn || r.nameAr)
+    .slice(0, 20)
+    .map((r, i) => {
+      if (!r.nameEn) r.nameEn = r.nameAr;
+      let id = `IKH-B${stamp}-${String(i + 1).padStart(2, "0")}`;
+      while (usedIds.has(id)) id += "X";
+      usedIds.add(id);
+      return { id, ...r };
+    });
+
+  if (!bulkParsed.length) {
+    preview.innerHTML = `<p class="text-red">${tr("❌ No records found. Check that each line has at least a name.", "❌ لم يتم العثور على سجلات. تأكد أن كل سطر يحتوي على اسم على الأقل.")}</p>`;
+    return;
+  }
+  preview.innerHTML = `<p style='color:var(--green);font-weight:700'>✅ ${tr(`Found ${bulkParsed.length} records`, `تم العثور على ${bulkParsed.length} سجلاً`)} ${source === "AI" ? "(AI ✨)" : ""}:</p>` +
     bulkParsed.map(c => `<div style='padding:4px;border-bottom:1px solid var(--border);font-size:11px'>
-      ${roleEmoji(c.role)} <strong>${c.nameEn}</strong> — ${c.role} — ${c.grade}</div>`).join("");
-  document.getElementById("bulkImportBtn").disabled = false;
+      ${roleEmoji(c.role)} <strong>${esc(c.nameEn)}</strong>${c.nameAr && c.nameAr !== c.nameEn ? ` · ${esc(c.nameAr)}` : ""} — ${esc(roleName(c.role))}${c.grade ? ` — ${esc(c.grade)}` : ""}</div>`).join("");
+  $("bulkImportBtn").disabled = false;
 }
+
 function confirmBulkImport() {
+  if (!bulkParsed.length || !canManageCards()) return;
   idCards.push(...bulkParsed);
-  logSIEM("success", currentUser?.name || "Admin", `Bulk imported ${bulkParsed.length} records`);
+  persistData();
+  logSIEM("success", actor(), `Bulk imported ${bulkParsed.length} records`);
   closeModal("bulkModal");
   renderCards(); renderDashboard();
   bulkParsed = [];
-  document.getElementById("bulkPreview").innerHTML = "";
-  document.getElementById("bulkImportBtn").disabled = true;
+  $("bulkPreview").innerHTML = "";
+  $("bulkImportBtn").disabled = true;
+}
+
+// Split one CSV line, honouring "quoted, values"
+function parseCSVLine(line, delim) {
+  const out = []; let cur = "", q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (q) {
+      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') q = false;
+      else cur += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === delim) { out.push(cur.trim()); cur = ""; }
+    else cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+const HEADER_PATTERNS = [
+  ["nameAr", /(arabic|\(ar\)|^ar$|name.?ar|الاسم.*عرب|بالعربية)/i],
+  ["parentPhone", /(parent.*(phone|mobile|tel)|هاتف ولي)/i],
+  ["parent", /(parent|guardian|ولي)/i],
+  ["nameEn", /^(name|full.?name|name.?\(?en\)?|english.?name|student.?name|الاسم)/i],
+  ["role", /^(role|type|position|الدور|الصفة)/i],
+  ["grade", /^(grade|class|grade.?\/.?class|الصف|الشعبة)/i],
+  ["subject", /^(subject|subjects|المادة|المواد)/i],
+  ["phone", /^(phone|mobile|tel|telephone|الهاتف|الجوال)/i],
+  ["email", /^(e-?mail|البريد)/i]
+];
+
+function parseDelimited(text) {
+  const lines = text.replace(/^﻿/, "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (!lines.length) return [];
+  const first = lines[0];
+  const delim = first.includes("\t") ? "\t" : (first.split(";").length > first.split(",").length ? ";" : ",");
+  let rows = lines.map(l => parseCSVLine(l, delim));
+
+  // Header row? Look in the first few rows (documents often start with a title line)
+  let headerMap = null;
+  for (let i = 0; i < Math.min(5, rows.length); i++) {
+    const head = rows[i].map(h => {
+      const hit = HEADER_PATTERNS.find(([, re]) => re.test(h.trim()));
+      return hit ? hit[0] : null;
+    });
+    if (rows[i].length > 1 && (head.includes("nameEn") || head.includes("role"))) {
+      headerMap = head;
+      rows = rows.slice(i + 1);
+      break;
+    }
+  }
+
+  return rows.map(cells => {
+    if (headerMap) {
+      const r = {};
+      headerMap.forEach((k, i) => { if (k && !r[k]) r[k] = cells[i] || ""; });
+      return r;
+    }
+    // No header: "Name, Name (AR), Role, Grade, Phone, Email" — or "Name, Role, Grade, Phone, Email"
+    const order = normalizeRole(cells[1]) && !normalizeRole(cells[2])
+      ? ["nameEn", "role", "grade", "phone", "email"]
+      : ["nameEn", "nameAr", "role", "grade", "phone", "email"];
+    const r = {};
+    order.forEach((k, i) => { r[k] = cells[i] || ""; });
+    return r;
+  });
+}
+
+async function aiParseRecords(text) {
+  const content = await groqChat({
+    model: MODEL_MAIN,
+    temperature: 0,
+    max_tokens: 4000,
+    response_format: { type: "json_object" },
+    messages: [
+      { role: "system", content: `You extract people records for a school database from messy text (CSV, Word documents, lists, Arabic or English).
+Return ONLY a JSON object: {"records":[{"nameEn":"","nameAr":"","role":"","grade":"","subject":"","phone":"","email":"","parent":"","parentPhone":""}]}
+- role must be one of: ${VALID_ROLES.join(", ")} (default "student").
+- nameEn is the name in Latin letters; nameAr is the name in Arabic letters (leave empty if not present — do not translate or invent).
+- Never invent data. Use "" for anything missing. Skip header rows and lines that are not people. At most 20 records.` },
+      { role: "user", content: text.slice(0, 12000) }
+    ]
+  });
+  const obj = JSON.parse(content);
+  return Array.isArray(obj.records) ? obj.records : [];
+}
+
+// ── Minimal .docx reader: unzip word/document.xml and pull out paragraphs + table rows ──
+async function extractDocxText(file) {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const xml = await unzipEntry(bytes, "word/document.xml");
+  const doc = new DOMParser().parseFromString(xml, "application/xml");
+  const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+  const body = doc.getElementsByTagNameNS(W, "body")[0];
+  if (!body) throw new Error(tr("Could not read this Word document.", "تعذرت قراءة مستند Word هذا."));
+  const textOf = el => [...el.getElementsByTagNameNS(W, "t")].map(t => t.textContent).join("");
+  const lines = [];
+  for (const child of body.children) {
+    if (child.localName === "p") {
+      const t = textOf(child).trim();
+      if (t) lines.push(t);
+    } else if (child.localName === "tbl") {
+      for (const row of child.getElementsByTagNameNS(W, "tr")) {
+        const cells = [...row.getElementsByTagNameNS(W, "tc")].map(tc => {
+          const v = textOf(tc).trim();
+          return /[",]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+        });
+        if (cells.some(Boolean)) lines.push(cells.join(","));
+      }
+    }
+  }
+  return lines.join("\n");
+}
+
+async function unzipEntry(bytes, wanted) {
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const notDocx = () => new Error(tr("This is not a valid .docx file.", "هذا ليس ملف ‎.docx صالحاً."));
+  let eocd = -1;
+  for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw notDocx();
+  const count = dv.getUint16(eocd + 10, true);
+  let ptr = dv.getUint32(eocd + 16, true);
+  const dec = new TextDecoder();
+  for (let n = 0; n < count; n++) {
+    if (dv.getUint32(ptr, true) !== 0x02014b50) break;
+    const method = dv.getUint16(ptr + 10, true);
+    const compSize = dv.getUint32(ptr + 20, true);
+    const nameLen = dv.getUint16(ptr + 28, true);
+    const extraLen = dv.getUint16(ptr + 30, true);
+    const commentLen = dv.getUint16(ptr + 32, true);
+    const localOff = dv.getUint32(ptr + 42, true);
+    const name = dec.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+    if (name === wanted) {
+      const start = localOff + 30 + dv.getUint16(localOff + 26, true) + dv.getUint16(localOff + 28, true);
+      const data = bytes.subarray(start, start + compSize);
+      if (method === 0) return dec.decode(data);
+      if (method === 8) {
+        if (typeof DecompressionStream === "undefined") {
+          throw new Error(tr("This browser can't read .docx files — please save the file as .csv instead.", "هذا المتصفح لا يدعم ملفات ‎.docx — يرجى حفظ الملف بصيغة ‎.csv."));
+        }
+        const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+        return await new Response(stream).text();
+      }
+      throw notDocx();
+    }
+    ptr += 46 + nameLen + extraLen + commentLen;
+  }
+  throw notDocx();
 }
 
 // ════════════════════════════════════════════════════════
 // PAYMENTS
+// One record per student: total annual fees + total paid so far.
+// "Add Payment" for a student who already has a record adds an installment.
 // ════════════════════════════════════════════════════════
-function renderPayments(filter="", statusFilter="") {
-  const rows = payments.filter(p => {
-    const m = !filter || p.studentName.toLowerCase().includes(filter);
-    const s = !statusFilter || p.status === statusFilter;
-    return m && s;
-  });
-  const totalFees = payments.reduce((a,p) => a+p.totalFees,0);
-  const totalPaid = payments.reduce((a,p) => a+p.paid,0);
-  const totalDue = totalFees - totalPaid;
-  const pending = payments.filter(p => p.status !== "paid").length;
-  document.getElementById("payStatPaid").textContent = "$" + totalPaid.toLocaleString();
-  document.getElementById("payStatDue").textContent = "$" + totalDue.toLocaleString();
-  document.getElementById("payStatPending").textContent = pending;
-  document.getElementById("payStatTotal").textContent = "$" + totalFees.toLocaleString();
-  document.getElementById("payTable").innerHTML = rows.map(p => {
+function statusOf(p) { return p.paid >= p.totalFees && p.totalFees > 0 ? "paid" : p.paid > 0 ? "partial" : "pending"; }
+
+function visiblePayments() {
+  const ids = parentStudentIds();
+  return ids === null ? payments : payments.filter(p => ids.includes(p.studentId));
+}
+
+function renderPayments() {
+  const filter = $("paySearch").value.trim().toLowerCase();
+  const statusFilter = $("payStatusFilter").value;
+  const base = visiblePayments();
+  const rows = base.filter(p =>
+    (!filter || String(p.studentName).toLowerCase().includes(filter) || String(p.grade).toLowerCase().includes(filter)) &&
+    (!statusFilter || p.status === statusFilter));
+  const totalFees = base.reduce((a, p) => a + (Number(p.totalFees) || 0), 0);
+  const totalPaid = base.reduce((a, p) => a + (Number(p.paid) || 0), 0);
+  $("payStatPaid").textContent = money(totalPaid);
+  $("payStatDue").textContent = money(totalFees - totalPaid);
+  $("payStatPending").textContent = base.filter(p => p.status !== "paid").length;
+  $("payStatTotal").textContent = money(totalFees);
+
+  const editable = canEditPayments();
+  if (rows.length === 0) {
+    const msg = role() === "parent" && base.length === 0
+      ? tr("No payment records are linked to this account. Sign in with the parent name or phone number registered on your child's ID card.",
+           "لا توجد سجلات دفع مرتبطة بهذا الحساب. سجّل الدخول باسم ولي الأمر أو رقم هاتفه المسجّل على بطاقة الطالب.")
+      : tr("No payment records found.", "لا توجد سجلات دفع.");
+    $("payTable").innerHTML = `<tr><td colspan="7" style="text-align:center;color:#aaa;padding:2rem">${msg}</td></tr>`;
+    return;
+  }
+  $("payTable").innerHTML = rows.map(p => {
     const bal = p.totalFees - p.paid;
     const statusBadge = p.status === "paid" ? "badge-green" : p.status === "partial" ? "badge-orange" : "badge-red";
+    const sn = STATUS_NAMES[p.status] || [p.status, p.status];
     return `<tr>
-      <td><strong>${p.studentName}</strong></td>
-      <td>${p.grade}</td>
-      <td>$${p.totalFees.toLocaleString()}</td>
-      <td style="color:var(--green)">$${p.paid.toLocaleString()}</td>
-      <td style="color:${bal > 0 ? 'var(--red)' : 'var(--green)'}">$${bal.toLocaleString()}</td>
-      <td><span class="badge ${statusBadge}">${p.status.toUpperCase()}</span></td>
-      <td>
-        <button class="btn btn-primary btn-sm" onclick="editPayment('${p.id}')">✏️</button>
-        <button class="btn btn-success btn-sm" onclick="showReceipt('${p.id}')">🧾 وصل</button>
-        <button class="btn btn-danger btn-sm" onclick="deletePayment('${p.id}')">🗑️</button>
+      <td><strong>${esc(p.studentName)}</strong></td>
+      <td>${esc(p.grade)}</td>
+      <td>${money(p.totalFees)}</td>
+      <td style="color:var(--green)">${money(p.paid)}</td>
+      <td style="color:${bal > 0 ? 'var(--red)' : 'var(--green)'}">${money(bal)}</td>
+      <td><span class="badge ${statusBadge}">${esc(tr(sn[0], sn[1]))}</span></td>
+      <td style="white-space:nowrap">
+        ${editable ? `<button class="btn btn-primary btn-sm" onclick="editPayment(${jsArg(p.id)})" title="${tr("Edit", "تعديل")}">✏️</button>` : ""}
+        ${p.paid > 0 ? `<button class="btn btn-success btn-sm" onclick="showReceipt(${jsArg(p.id)})">🧾 وصل</button>` : ""}
+        ${editable ? `<button class="btn btn-danger btn-sm" onclick="deletePayment(${jsArg(p.id)})" title="${tr("Delete", "حذف")}">🗑️</button>` : ""}
       </td>
     </tr>`;
   }).join("");
 }
-function filterPayments() {
-  renderPayments(document.getElementById("paySearch").value.toLowerCase(), document.getElementById("payStatusFilter").value);
+
+function setPayError(msg) {
+  $("payError").textContent = msg || "";
+  $("payError").classList.toggle("hidden", !msg);
 }
+
 function openAddPayment() {
-  document.getElementById("pay-edit-id").value = "";
-  document.getElementById("payModalTitle").textContent = "💳 Add Payment Record";
-  const sel = document.getElementById("pay-student");
-  sel.innerHTML = idCards.filter(c => c.role === "student").map(c => `<option value="${c.id}">${c.nameEn} (${c.grade})</option>`).join("");
-  document.getElementById("pay-total").value = "3500";
-  document.getElementById("pay-amount").value = "";
-  document.getElementById("pay-date").value = new Date().toISOString().split("T")[0];
-  document.getElementById("pay-method").value = "Cash";
-  document.getElementById("pay-notes").value = "";
-  document.getElementById("printReceiptBtn").disabled = true;
-  document.getElementById("addPaymentModal").classList.add("open");
+  if (!canEditPayments()) return;
+  const students = idCards.filter(c => c.role === "student");
+  if (!students.length) { alert(tr("Add a student on the ID Cards page first.", "أضف طالباً من صفحة بطاقات الهوية أولاً.")); return; }
+  setPayError("");
+  $("pay-edit-id").value = "";
+  $("payModalTitle").textContent = tr("💳 Add Payment", "💳 إضافة دفعة");
+  $("pay-student").innerHTML = students.map(c => `<option value="${esc(c.id)}">${esc(c.nameEn)}${c.grade ? ` (${esc(c.grade)})` : ""}</option>`).join("");
+  $("pay-student").disabled = false;
+  $("pay-amount").value = "";
+  $("pay-date").value = todayISO();
+  $("pay-method").value = "Cash";
+  $("pay-notes").value = "";
+  $("payAmountLabel").textContent = tr("Amount of This Payment ($)", "قيمة هذه الدفعة ($)");
+  onPayStudentChange();
+  $("addPaymentModal").classList.add("open");
 }
+
+function onPayStudentChange() {
+  if ($("pay-edit-id").value) return;
+  const existing = payments.find(p => p.studentId === $("pay-student").value);
+  $("pay-total").value = existing ? existing.totalFees : 3500;
+  $("payStudentHint").textContent = existing
+    ? tr(`Already paid ${money(existing.paid)} of ${money(existing.totalFees)} — remaining ${money(existing.totalFees - existing.paid)}. This payment will be added.`,
+         `دفع سابقاً ${money(existing.paid)} من ${money(existing.totalFees)} — المتبقي ${money(existing.totalFees - existing.paid)}. ستُضاف هذه الدفعة.`)
+    : "";
+}
+
 function editPayment(id) {
   const p = payments.find(x => x.id === id);
-  if(!p) return;
-  openAddPayment();
-  document.getElementById("pay-edit-id").value = id;
-  document.getElementById("payModalTitle").textContent = "✏️ Edit Payment: " + p.studentName;
-  const sel = document.getElementById("pay-student");
-  [...sel.options].forEach(o => { if(o.value === p.studentId) o.selected = true; });
-  document.getElementById("pay-total").value = p.totalFees;
-  document.getElementById("pay-amount").value = p.paid;
-  document.getElementById("pay-date").value = p.date;
-  document.getElementById("pay-method").value = p.method;
-  document.getElementById("pay-notes").value = p.notes;
-  document.getElementById("printReceiptBtn").disabled = false;
+  if (!p || !canEditPayments()) return;
+  setPayError("");
+  $("pay-edit-id").value = id;
+  $("payModalTitle").textContent = tr("✏️ Edit Payment: ", "✏️ تعديل الدفعة: ") + p.studentName;
+  const student = idCards.find(c => c.id === p.studentId);
+  $("pay-student").innerHTML = `<option value="${esc(p.studentId)}">${esc(student?.nameEn || p.studentName)}</option>`;
+  $("pay-student").disabled = true;
+  $("payStudentHint").textContent = "";
+  $("pay-total").value = p.totalFees;
+  $("pay-amount").value = p.paid;
+  $("payAmountLabel").textContent = tr("Total Amount Paid So Far ($)", "مجموع المبلغ المدفوع حتى الآن ($)");
+  $("pay-date").value = p.date || todayISO();
+  $("pay-method").value = p.method || "Cash";
+  $("pay-notes").value = p.notes || "";
+  $("addPaymentModal").classList.add("open");
 }
+
+// Returns the saved record, or null if validation failed
 function savePayment() {
-  const editId = document.getElementById("pay-edit-id").value;
-  const studentId = document.getElementById("pay-student").value;
+  if (!canEditPayments()) return null;
+  const editId = $("pay-edit-id").value;
+  const studentId = $("pay-student").value;
   const student = idCards.find(c => c.id === studentId);
-  const totalFees = parseFloat(document.getElementById("pay-total").value) || 0;
-  const paid = parseFloat(document.getElementById("pay-amount").value) || 0;
-  const status = paid >= totalFees ? "paid" : paid > 0 ? "partial" : "pending";
-  const rec = {
-    id: editId || "PAY-" + Date.now(),
-    studentId, studentName: student?.nameEn || "Unknown",
+  const totalFees = num("pay-total");
+  const amount = num("pay-amount");
+  if (!studentId) { setPayError(tr("Please choose a student.", "يرجى اختيار طالب.")); return null; }
+  if (!(totalFees > 0)) { setPayError(tr("Total fees must be greater than 0.", "يجب أن يكون القسط السنوي أكبر من 0.")); return null; }
+  if (!(amount >= 0)) { setPayError(tr("Please enter a valid amount.", "يرجى إدخال مبلغ صحيح.")); return null; }
+
+  const fields = {
+    studentId,
+    studentName: student?.nameEn || payments.find(p => p.id === editId)?.studentName || "Unknown",
     grade: student?.grade || "",
-    totalFees, paid, status,
-    date: document.getElementById("pay-date").value,
-    method: document.getElementById("pay-method").value,
-    notes: document.getElementById("pay-notes").value
+    totalFees,
+    date: $("pay-date").value,
+    method: $("pay-method").value,
+    notes: $("pay-notes").value.trim()
   };
-  if(editId) {
-    const idx = payments.findIndex(p => p.id === editId);
-    if(idx >= 0) payments[idx] = rec;
-    logSIEM("info", currentUser?.name || "Admin", `Updated payment for ${rec.studentName}: $${paid}`);
+  let rec;
+  if (editId) {
+    rec = payments.find(p => p.id === editId);
+    if (!rec) return null;
+    if (amount > totalFees) { setPayError(tr("Amount paid cannot be more than the total fees.", "لا يمكن أن يتجاوز المبلغ المدفوع القسط السنوي.")); return null; }
+    const diff = amount - rec.paid;
+    Object.assign(rec, fields, { paid: amount });
+    if (diff > 0) rec.lastAmount = diff;
+    logSIEM("info", actor(), `Updated payment for ${rec.studentName}: total paid ${money(amount)}`);
   } else {
-    payments.push(rec);
-    logSIEM("success", currentUser?.name || "Admin", `Payment recorded: ${rec.studentName} paid $${paid}`);
+    if (!(amount > 0)) { setPayError(tr("Please enter the amount of this payment.", "يرجى إدخال قيمة هذه الدفعة.")); return null; }
+    rec = payments.find(p => p.studentId === studentId);
+    const alreadyPaid = rec ? rec.paid : 0;
+    if (alreadyPaid + amount > totalFees) {
+      setPayError(tr(`This is more than the remaining balance (${money(totalFees - alreadyPaid)}).`, `المبلغ أكبر من الرصيد المتبقي (${money(totalFees - alreadyPaid)}).`));
+      return null;
+    }
+    if (rec) Object.assign(rec, fields, { paid: alreadyPaid + amount, lastAmount: amount });
+    else { rec = { id: "PAY-" + Date.now(), ...fields, paid: amount, lastAmount: amount }; payments.push(rec); }
+    logSIEM("success", actor(), `Payment recorded: ${rec.studentName} paid ${money(amount)}`);
   }
+  rec.status = statusOf(rec);
+  persistData();
   closeModal("addPaymentModal");
-  renderPayments(); renderDashboard();
+  renderPayments(); renderDashboard(); renderAnalytics();
+  return rec;
 }
+
+function printReceipt() {
+  const rec = savePayment();
+  if (!rec) return;
+  if (rec.paid > 0) showReceipt(rec.id);
+}
+
 function deletePayment(id) {
   const p = payments.find(x => x.id === id);
-  if(!p || !confirm(`Delete payment record for ${p.studentName}?`)) return;
+  if (!p || !canEditPayments()) return;
+  if (!confirm(tr(`Delete payment record for ${p.studentName}?`, `حذف سجل الدفع للطالب ${p.studentName}؟`))) return;
   payments = payments.filter(x => x.id !== id);
-  logSIEM("danger", currentUser?.name || "Admin", `DELETED payment record: ${p.studentName}`);
-  renderPayments(); renderDashboard();
+  persistData();
+  logSIEM("danger", actor(), `DELETED payment record: ${p.studentName}`);
+  renderPayments(); renderDashboard(); renderAnalytics();
 }
-function showReceipt(id) {
-  const p = payments.find(x => x.id === id);
-  if(!p) return;
-  const refNum = "REF-" + p.id + "-" + new Date().getFullYear();
-  document.getElementById("receiptContent").innerHTML = `
+
+function receiptRef(p) {
+  return "REF-" + p.id + "-" + (p.date ? p.date.slice(0, 4) : new Date().getFullYear());
+}
+function receiptHTML(p) {
+  const bal = p.totalFees - p.paid;
+  const row = (label, value, color) =>
+    `<div class="receipt-row"><span>${label}</span><strong${color ? ` style="color:${color}"` : ""}>${value}</strong></div>`;
+  return `
     <div class="receipt" style="direction:rtl;text-align:right">
       <div style="text-align:center;margin-bottom:1rem">
         <div style="font-size:24px">🏫</div>
         <strong style="font-size:1.1rem">مدرسة الإخاء الوطنية</strong><br>
         <span style="font-size:11px;color:#888">Ikhaa National School</span>
       </div>
-      <div style="border-top:2px dashed var(--border);border-bottom:2px dashed var(--border);padding:1rem 0;margin:1rem 0">
-        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
-          <span>رقم الوصل:</span><strong>${refNum}</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
-          <span>اسم الطالب:</span><strong>${p.studentName}</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
-          <span>الصف:</span><strong>${p.grade}</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
-          <span>المبلغ المدفوع:</span><strong style="color:var(--green)">$${p.paid.toLocaleString()}</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
-          <span>الرصيد المتبقي:</span><strong style="color:${p.totalFees-p.paid>0?'var(--red)':'var(--green)'}">$${(p.totalFees-p.paid).toLocaleString()}</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
-          <span>طريقة الدفع:</span><strong>${p.method}</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
-          <span>التاريخ:</span><strong>${p.date}</strong>
-        </div>
-        ${p.notes ? `<div style="font-size:12px;color:#888;margin-top:6px">ملاحظة: ${p.notes}</div>` : ""}
+      <div style="border-top:2px dashed #E8EFF5;border-bottom:2px dashed #E8EFF5;padding:1rem 0;margin:1rem 0">
+        ${row("رقم الوصل:", esc(receiptRef(p)))}
+        ${row("اسم الطالب:", esc(p.studentName))}
+        ${row("الصف:", esc(p.grade))}
+        ${p.lastAmount ? row("قيمة هذه الدفعة:", money(p.lastAmount), "#4CAF50") : ""}
+        ${row("مجموع المدفوع:", money(p.paid), "#4CAF50")}
+        ${row("القسط السنوي:", money(p.totalFees))}
+        ${row("الرصيد المتبقي:", money(bal), bal > 0 ? "#F44336" : "#4CAF50")}
+        ${row("طريقة الدفع:", esc(METHOD_AR[p.method] || p.method || "—"))}
+        ${row("التاريخ:", esc(p.date || "—"))}
+        ${p.notes ? `<div style="font-size:12px;color:#888;margin-top:6px">ملاحظة: ${esc(p.notes)}</div>` : ""}
       </div>
       <div style="text-align:center;font-size:11px;color:#aaa">توقيع الإدارة: ________________</div>
     </div>`;
-  document.getElementById("receiptModal").classList.add("open");
-  logSIEM("info", currentUser?.name || "Admin", `Printed receipt for ${p.studentName} — ${refNum}`);
+}
+function showReceipt(id) {
+  const p = payments.find(x => x.id === id);
+  if (!p) return;
+  currentReceiptId = id;
+  $("receiptContent").innerHTML = receiptHTML(p);
+  $("receiptModal").classList.add("open");
+  logSIEM("info", actor(), `Viewed receipt for ${p.studentName} — ${receiptRef(p)}`);
+}
+function printCurrentReceipt() {
+  const p = payments.find(x => x.id === currentReceiptId);
+  if (!p) return;
+  const css = `.receipt{border:1px dashed #ccc;border-radius:12px;padding:1.5rem;max-width:420px;margin:0 auto;position:relative}
+    .receipt::before{content:'وصل دفعة';position:absolute;top:-10px;left:20px;background:#5DADE2;color:white;padding:2px 12px;border-radius:20px;font-size:10px;font-weight:700}
+    .receipt-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;gap:12px}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}`;
+  if (openPrintWindow(`وصل دفعة - ${p.studentName}`, receiptHTML(p), css, "rtl")) {
+    logSIEM("info", actor(), `Printed receipt for ${p.studentName} — ${receiptRef(p)}`);
+  }
 }
 
 // ════════════════════════════════════════════════════════
 // TEACHER
 // ════════════════════════════════════════════════════════
 function renderTeacher() {
-  const days = Object.keys(AGENDA);
-  document.getElementById("dayBtns").innerHTML = days.map(d =>
-    `<button class="day-btn ${d===currentDay?'active':''}" onclick="switchDay('${d}')">${d.slice(0,3)}</button>`
+  $("dayBtns").innerHTML = Object.keys(AGENDA).map(d =>
+    `<button class="day-btn ${d === currentDay ? 'active' : ''}" onclick="switchDay(${jsArg(d)})">${lang === "ar" ? DAY_NAMES[d] : d.slice(0, 3)}</button>`
   ).join("");
   renderHW();
+  renderExercise();
 }
 function switchDay(d) {
+  if (d === currentDay) return;
   currentDay = d;
-  document.querySelectorAll(".day-btn").forEach(b => b.classList.remove("active"));
-  event.target.classList.add("active");
-  renderHW();
+  currentTask = null;
   teacherMsgs = [];
-  renderTeacherMsgs();
+  renderTeacher();
+  renderMsgs("teacher");
 }
 function renderHW() {
-  const tasks = AGENDA[currentDay] || [];
-  document.getElementById("hwList").innerHTML = tasks.map(s =>
-    s.tasks.map(t => `<div class="hw-item" style="border-left-color:${s.color}" onclick="selectSubject('${s.subject}')">
-      ${s.icon} <strong style="color:${s.color}">${s.subject}</strong><br><span style="font-size:11px">${t}</span>
-    </div>`).join("")
-  ).join("");
-}
-function selectSubject(subject) {
-  const ex = EXERCISES.find(e => e.subject === subject);
-  if(ex) {
-    document.getElementById("exBox").classList.remove("hidden");
-    document.getElementById("exContent").innerHTML = `
-      <div style="font-size:12px">
-        <span style="background:var(--teal);color:white;padding:2px 8px;border-radius:6px;font-size:10px">${ex.id}</span>
-        <strong style="margin-left:8px">${ex.topic}</strong><br>
-        <span style="color:#666;font-size:11px">${ex.instructions}</span>
-        ${ex.statements ? ex.statements.map(s => `<div style="margin-top:4px;font-size:11px;color:#888">• S${s.num}: ${s.text.substring(0,60)}...</div>`).join("") : ""}
+  const subjects = AGENDA[currentDay] || [];
+  $("hwList").innerHTML = subjects.map((s, si) =>
+    s.tasks.map((t, ti) => {
+      const sel = currentTask && currentTask.subject === s.subject && currentTask.task === t;
+      return `<div class="hw-item ${sel ? "selected" : ""}" style="border-inline-start-color:${s.color}" onclick="selectTask(${si},${ti})">
+        ${s.icon} <strong style="color:${s.color}">${esc(s.subject)}</strong><br><span style="font-size:11px">${esc(t)}</span>
       </div>`;
-  }
-  if(teacherMsgs.length === 0) {
-    const greet = `Let's work on ${subject}! 📚 Ask me anything or tell me your answer!`;
-    pushMsg("teacher", "bot", greet);
-  }
+    }).join("")
+  ).join("") || `<p class="text-muted text-sm">${tr("No homework today 🎉", "لا توجد واجبات اليوم 🎉")}</p>`;
+}
+function selectTask(si, ti) {
+  const s = AGENDA[currentDay]?.[si];
+  if (!s) return;
+  const task = s.tasks[ti];
+  if (currentTask && currentTask.subject === s.subject && currentTask.task === task) return;
+  currentTask = { subject: s.subject, task, color: s.color, icon: s.icon, exercise: findExercise(s.subject, task) };
+  renderHW();
+  renderExercise();
+  pushMsg("teacher", "bot", tr(
+    `Let's work on ${s.subject}: "${task}" 📚\nTell me what you think the answer is, or ask me anything!`,
+    `هيا نعمل على ${s.subject}: "${task}" 📚\nأخبرني بإجابتك أو اسألني أي سؤال!`), { local: true });
+}
+function renderExercise() {
+  const box = $("exBox");
+  if (!currentTask) { box.classList.add("hidden"); return; }
+  const ex = currentTask.exercise;
+  box.classList.remove("hidden");
+  $("exContent").innerHTML = `
+    <div style="font-size:12px">
+      <div>${currentTask.icon} <strong style="color:${currentTask.color}">${esc(currentTask.subject)}</strong> — ${esc(currentTask.task)}</div>
+      ${ex ? `
+        <div class="mt-1"><span style="background:var(--teal);color:white;padding:2px 8px;border-radius:6px;font-size:10px">${esc(ex.id)} · p.${ex.page}</span>
+        <strong style="margin-inline-start:8px">${esc(ex.topic)}</strong></div>
+        <div style="color:#666;font-size:11px;margin-top:4px">${esc(ex.instructions)}</div>
+        ${(ex.statements || []).map(st => `<div style="margin-top:4px;font-size:12px;color:#555">${st.num}. ${esc(st.text)}</div>`).join("")}
+      ` : ""}
+    </div>`;
 }
 function sendTeacher() {
-  const input = document.getElementById("teacherInput");
+  if (aiBusy.teacher) return;
+  const input = $("teacherInput");
   const text = input.value.trim();
-  if(!text && !selectedPhoto) return;
+  const photo = selectedPhoto;
+  if (!text && !photo) return;
   input.value = "";
-  if(text) pushMsg("teacher", "user", text);
-  askGroq("teacher", text);
+  clearPhoto();
+  pushMsg("teacher", "user", text || tr("📷 Please help me with this homework photo.", "📷 ساعدني في هذا الواجب من فضلك."), { photo });
+  askGroq("teacher");
 }
-async function askGroq(mode, userText) {
+
+function teacherSystemPrompt() {
+  let p = `You are Rafiq, a warm and encouraging private teacher for Grade 5 students (about 10-11 years old) at Ikhaa National School in Lebanon. You teach Science, Math, English, Arabic and Quran.
+- Use the Socratic method: give hints and guiding questions, never just hand over the final answer. If the student answers, tell them if they are right; if not, give a hint and let them try again.
+- Use short sentences and simple, concrete examples. Be patient and celebrate effort.
+- If a photo is shared, read the homework in it carefully and help with it the same way.
+- For Quran memorisation, encourage, explain meanings simply and quiz the student, but do not write out verses from memory — ask the student to check against their mushaf.
+- Keep answers short (under 120 words) unless the student asks for more.
+- Respond in ${lang === "ar" ? "Arabic" : "English"} unless the student writes in another language or the subject itself is Arabic.`;
+  if (currentTask) {
+    p += `\n\nThe student selected this homework (${currentDay}): ${currentTask.subject} — "${currentTask.task}".`;
+    const ex = currentTask.exercise;
+    if (ex) {
+      p += `\nExercise ${ex.id} (workbook page ${ex.page}) — ${ex.topic}. Instructions: ${ex.instructions}\n` +
+        ex.statements.map(s => `${s.num}. ${s.text}  [answer key: ${s.correct ? "TRUE" : "FALSE"}]`).join("\n") +
+        `\nThe answer key is ONLY for you to check the student's work. Never reveal it directly; guide the student to find each answer and to correct the false statements.`;
+    }
+  }
+  return p;
+}
+function wellbeingSystemPrompt() {
+  return `You are Rafiq, a compassionate wellbeing companion for school students (mostly children aged 9-15) in Lebanon.
+- Listen with empathy, reflect feelings, and ask gentle open questions. Keep replies warm, simple and short (under 100 words).
+- Help with stress, friendships, exams, family worries and big feelings with practical, age-appropriate ideas.
+- You are not a doctor or therapist: never diagnose, never suggest medication, and encourage talking to a trusted adult (parent, teacher, school counselor) for anything serious.
+- If the student mentions self-harm, suicide, abuse, or being in danger: respond with care, tell them clearly to talk to a trusted adult right now, and give the Embrace Lifeline number 1564 (Lebanon, free and confidential) and emergency number 112.
+- Never ask for personal identifying details.
+- Respond in ${lang === "ar" ? "Arabic" : "English"} unless the student writes in another language.`;
+}
+
+// ── Groq call with real error messages ──
+async function groqChat(body) {
+  const res = await fetch(GROQ_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + getGroqKey() },
+    body: JSON.stringify(body)
+  });
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) {
+    const err = new Error(data?.error?.message || `HTTP ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return data.choices?.[0]?.message?.content || "";
+}
+
+async function askGroq(mode) {
   const isTeacher = mode === "teacher";
   const msgs = isTeacher ? teacherMsgs : wellbeingMsgs;
 
-  // Guard: no API key
-  if(!getGroqKey()) {
-    pushMsg(mode, "bot", "⚠️ No Groq API key found. Click the '⚠️ No API Key' button in the header to add your key. Get a free key at console.groq.com");
+  if (!getGroqKey()) {
+    pushMsg(mode, "bot", tr(
+      "⚠️ No Groq API key found. Click the '⚠️ No API Key' button in the header to add your key. Get a free key at console.groq.com",
+      "⚠️ لا يوجد مفتاح Groq. اضغط زر '⚠️ لا يوجد مفتاح' في الأعلى لإضافته. احصل على مفتاح مجاني من console.groq.com"), { local: true, error: true });
     return;
   }
-  const systemPrompt = isTeacher
-    ? `You are Rafiq, a warm and encouraging private teacher for Grade 5 students at Ikhaa National School in Lebanon. You teach Math, Science, English, and Arabic. Give hints rather than direct answers. Use simple clear examples. Be supportive. If a photo is shared, analyze the homework in it. Respond in ${lang === "ar" ? "Arabic" : "English"}.`
-    : `You are Rafiq, a compassionate school counselor and wellbeing companion. Listen with empathy. Support students dealing with stress, friendships, academic pressure. Never give clinical advice. Encourage talking to trusted adults for serious issues. Keep responses warm and concise. Respond in ${lang === "ar" ? "Arabic" : "English"}.`;
-  const history = msgs.slice(-6).map(m => ({ role: m.role === "bot" ? "assistant" : "user", content: m.text }));
+
+  // Conversation so far (skip local UI-only messages); only the latest photo is sent as an image
+  const convo = msgs.filter(m => !m.local).slice(-12);
+  const last = convo[convo.length - 1];
+  const history = convo.slice(0, -1).map(m => ({
+    role: m.role === "bot" ? "assistant" : "user",
+    content: m.text + (m.photo ? " [photo of homework]" : "")
+  }));
   let model = MODEL_MAIN;
-  let messages = [{ role:"system", content: systemPrompt }, ...history];
-  if(selectedPhoto) {
+  let lastMsg = { role: "user", content: last?.text || "" };
+  if (last?.photo) {
     model = MODEL_VISION;
-    messages = [{ role:"system", content: systemPrompt }, {
-      role:"user", content:[
-        { type:"image_url", image_url:{ url: selectedPhoto } },
-        { type:"text", text: userText || "What homework is shown in this image? Help me understand it." }
-      ]
-    }];
-    selectedPhoto = null;
-    document.getElementById("photoPreviewWrap").innerHTML = "";
-  } else {
-    messages.push({ role:"user", content: userText });
+    lastMsg = { role: "user", content: [{ type: "text", text: last.text }, { type: "image_url", image_url: { url: last.photo } }] };
   }
-  const thinkId = "think-" + Date.now();
-  const area = document.getElementById(isTeacher ? "teacherMsgs" : "wellbeingMsgs");
-  area.innerHTML += `<div id="${thinkId}" class="msg bot"><div class="bubble" style="background:#f0f0f0;color:#aaa;font-style:italic">Rafiq is thinking...</div></div>`;
-  area.scrollTop = area.scrollHeight;
+  const messages = [{ role: "system", content: isTeacher ? teacherSystemPrompt() : wellbeingSystemPrompt() }, ...history, lastMsg];
+
+  setBusy(mode, true);
   try {
-    const res = await fetch(GROQ_URL, {
-      method:"POST",
-      headers:{"Content-Type":"application/json","Authorization":"Bearer "+getGroqKey()},
-      body: JSON.stringify({ model, max_tokens:300, messages })
-    });
-    const data = await res.json();
-    const reply = data.choices?.[0]?.message?.content || "I'm here to help! Could you say that again?";
-    document.getElementById(thinkId)?.remove();
-    pushMsg(mode, "bot", reply);
-  } catch(e) {
-    document.getElementById(thinkId)?.remove();
-    pushMsg(mode, "bot", "Connection issue. Please try again!");
+    const reply = await groqChat({ model, max_tokens: 600, temperature: 0.6, messages });
+    pushMsg(mode, "bot", reply || tr("I'm here to help! Could you say that again?", "أنا هنا للمساعدة! هل يمكنك إعادة ذلك؟"));
+    recordUsage(mode, isTeacher ? (currentTask?.subject || "General") : "Wellbeing");
+  } catch (e) {
+    let msg;
+    if (e.status === 401) msg = tr("🔑 Your Groq API key was rejected. Click the API Key button in the header to update it.", "🔑 تم رفض مفتاح Groq. اضغط زر المفتاح في الأعلى لتحديثه.");
+    else if (e.status === 429) msg = tr("⏳ Too many requests right now. Please wait a few seconds and try again.", "⏳ طلبات كثيرة الآن. انتظر بضع ثوانٍ وحاول مجدداً.");
+    else if (e.status) msg = tr(`⚠️ The AI service returned an error: ${e.message}`, `⚠️ حدث خطأ في خدمة الذكاء الاصطناعي: ${e.message}`);
+    else msg = tr("📡 Connection issue. Check your internet and try again!", "📡 مشكلة في الاتصال. تحقق من الإنترنت وحاول مجدداً!");
+    pushMsg(mode, "bot", msg, { local: true, error: true });
+    if (e.status === 401) logSIEM("warn", "System", "Groq API key rejected (401)");
+  } finally {
+    setBusy(mode, false);
   }
 }
-function pushMsg(mode, role, text) {
-  const time = new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
-  const msg = { role, text, time };
-  if(mode === "teacher") { teacherMsgs.push(msg); renderTeacherMsgs(); }
-  else { wellbeingMsgs.push(msg); renderWellbeingMsgs(); }
+function setBusy(mode, busy) {
+  aiBusy[mode] = busy;
+  $(mode === "teacher" ? "sendTeacherBtn" : "sendWellbeingBtn").disabled = busy;
+  renderMsgs(mode);
 }
-function renderTeacherMsgs() {
-  const area = document.getElementById("teacherMsgs");
-  area.innerHTML = teacherMsgs.length === 0
-    ? `<div style="text-align:center;color:#aaa;padding:2rem"><div style="font-size:40px">👨‍🏫</div><p>Select a homework task to start!</p></div>`
-    : teacherMsgs.map(m => `<div class="msg ${m.role}">
-        ${m.role==="bot"?'<div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--purple));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">👨‍🏫</div>':""}
-        <div><div class="bubble">${m.text}</div><div class="msg-time">${m.time}</div></div>
-      </div>`).join("");
+function pushMsg(mode, msgRole, text, extra = {}) {
+  const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const msg = { role: msgRole, text, time, ...extra };
+  (mode === "teacher" ? teacherMsgs : wellbeingMsgs).push(msg);
+  renderMsgs(mode);
+}
+// Escape, then allow **bold** from AI replies
+function formatText(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>"); }
+function renderMsgs(mode) {
+  const isTeacher = mode === "teacher";
+  const list = isTeacher ? teacherMsgs : wellbeingMsgs;
+  const area = $(isTeacher ? "teacherMsgs" : "wellbeingMsgs");
+  const avatar = `<div class="msg-avatar">${isTeacher ? "👨‍🏫" : "😊"}</div>`;
+  if (list.length === 0 && !aiBusy[mode]) {
+    area.innerHTML = isTeacher
+      ? `<div style="text-align:center;color:#aaa;padding:2rem"><div style="font-size:40px">👨‍🏫</div><p>${tr("Select a homework task to start — or just ask a question!", "اختر واجباً للبدء — أو اطرح سؤالاً مباشرة!")}</p></div>`
+      : `<div style="text-align:center;color:#aaa;padding:2rem"><p>${tr("Start by saying hi! 👋", "ابدأ بقول مرحباً! 👋")}</p></div>`;
+    return;
+  }
+  area.innerHTML = list.map(m => `<div class="msg ${m.role}${m.error ? " error" : ""}">
+      ${m.role === "bot" ? avatar : ""}
+      <div><div class="bubble">${m.photo ? `<img src="${esc(m.photo)}" alt="homework photo">` : ""}${formatText(m.text)}</div><div class="msg-time">${esc(m.time)}</div></div>
+    </div>`).join("") +
+    (aiBusy[mode] ? `<div class="msg bot thinking">${avatar}<div class="bubble">${tr("Rafiq is thinking...", "رفيق يفكر...")}</div></div>` : "");
   area.scrollTop = area.scrollHeight;
 }
 
-// PHOTO ATTACHMENT
+// PHOTO ATTACHMENT — resized in the browser so it stays under the API's image size limit
 function handlePhoto(input) {
   const file = input.files[0];
-  if(!file) return;
+  input.value = "";
+  if (!file) return;
+  if (!file.type.startsWith("image/")) { alert(tr("Please choose an image file.", "يرجى اختيار صورة.")); return; }
   const reader = new FileReader();
   reader.onload = e => {
-    selectedPhoto = e.target.result;
-    document.getElementById("photoPreviewWrap").innerHTML =
-      `<img src="${selectedPhoto}" class="photo-preview"><br>
-       <button onclick="clearPhoto()" style="font-size:11px;color:var(--red);background:none;border:none;cursor:pointer">✕ Remove</button>`;
-    pushMsg("teacher","user","📷 [Photo attached — analyzing homework...]");
-    askGroq("teacher", "Please analyze this homework image and help me understand what to do.");
+    const img = new Image();
+    img.onload = () => {
+      const max = 1280;
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      selectedPhoto = canvas.toDataURL("image/jpeg", 0.85);
+      $("photoPreviewWrap").innerHTML =
+        `<div class="flex items-center gap-8 mt-1"><img src="${selectedPhoto}" class="photo-preview" alt="">
+         <div><div class="text-xs text-muted">${tr("Photo ready — add a question (optional) and press ➤", "الصورة جاهزة — أضف سؤالاً (اختياري) واضغط ➤")}</div>
+         <button onclick="clearPhoto()" class="btn-link" style="color:var(--red)">✕ ${tr("Remove", "إزالة")}</button></div></div>`;
+      $("teacherInput").focus();
+    };
+    img.onerror = () => alert(tr("This image could not be opened.", "تعذر فتح هذه الصورة."));
+    img.src = e.target.result;
   };
   reader.readAsDataURL(file);
 }
 function clearPhoto() {
   selectedPhoto = null;
-  document.getElementById("photoPreviewWrap").innerHTML = "";
-  document.getElementById("photoInput").value = "";
+  $("photoPreviewWrap").innerHTML = "";
+  $("photoInput").value = "";
 }
 
 // ════════════════════════════════════════════════════════
-// WELLBEING
+// WELLBEING (chats are never saved)
 // ════════════════════════════════════════════════════════
 function sendWellbeing() {
-  const input = document.getElementById("wellbeingInput");
+  if (aiBusy.wellbeing) return;
+  const input = $("wellbeingInput");
   const text = input.value.trim();
-  if(!text) return;
+  if (!text) return;
   input.value = "";
-  pushMsg("wellbeing","user",text);
-  askGroq("wellbeing",text);
-}
-function renderWellbeingMsgs() {
-  const area = document.getElementById("wellbeingMsgs");
-  area.innerHTML = wellbeingMsgs.length === 0
-    ? `<div style="text-align:center;color:#aaa;padding:2rem"><p>Start by saying hi! 👋</p></div>`
-    : wellbeingMsgs.map(m => `<div class="msg ${m.role}">
-        ${m.role==="bot"?'<div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--purple));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">😊</div>':""}
-        <div><div class="bubble">${m.text}</div><div class="msg-time">${m.time}</div></div>
-      </div>`).join("");
-  area.scrollTop = area.scrollHeight;
+  pushMsg("wellbeing", "user", text);
+  askGroq("wellbeing");
 }
 
 // ════════════════════════════════════════════════════════
-// ANALYTICS
+// ANALYTICS — real usage counted in this browser (no chat content stored)
 // ════════════════════════════════════════════════════════
+function recordUsage(mode, subject) {
+  usageLog.push({ ts: Date.now(), mode, subject });
+  if (usageLog.length > MAX_USAGE) usageLog = usageLog.slice(-MAX_USAGE);
+  saveJSON(STORE.usage, usageLog);
+}
+function barChart(values, labels, gradient) {
+  const max = Math.max(0, ...values);
+  return {
+    bars: values.map((v, i) =>
+      `<div class="chart-bar" style="height:${max ? (v / max) * 100 : 0}%${gradient ? `;background:${gradient}` : ""}" title="${esc(labels[i])}: ${v}">
+        <div class="bar-tip">${v}</div>
+      </div>`).join(""),
+    labels: labels.map(l => `<span>${esc(l)}</span>`).join("")
+  };
+}
 function renderAnalytics() {
-  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const mData = [12,18,25,30,22,28,15,8,35,42,38,20];
-  const yData = [120,185,220,275];
-  const yLabels = ["2022","2023","2024","2025"];
-  const maxM = Math.max(...mData);
-  const maxY = Math.max(...yData);
-  document.getElementById("monthlyChart").innerHTML = mData.map((v,i) =>
-    `<div class="chart-bar" style="height:${(v/maxM)*100}%" title="${months[i]}: ${v} sessions">
-      <div class="bar-tip">${v}</div>
-    </div>`).join("");
-  document.getElementById("monthlyLabels").innerHTML = months.map(m => `<span>${m}</span>`).join("");
-  document.getElementById("yearlyChart").innerHTML = yData.map((v,i) =>
-    `<div class="chart-bar" style="height:${(v/maxY)*100}%;background:linear-gradient(to top,var(--pink),var(--purple))" title="${yLabels[i]}: ${v}">
-      <div class="bar-tip">${v}</div>
-    </div>`).join("");
-  document.getElementById("yearlyLabels").innerHTML = yLabels.map(y => `<span>${y}</span>`).join("");
-  const subjects = [{s:"Science",n:42,c:"var(--green)"},{s:"Math",n:38,c:"var(--orange)"},{s:"English",n:35,c:"var(--teal)"},{s:"Arabic",n:28,c:"var(--purple)"}];
-  document.getElementById("subjectBreakdown").innerHTML = subjects.map(x =>
-    `<div style="margin-bottom:10px">
-      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>${x.s}</span><strong>${x.n} sessions</strong></div>
-      <div style="background:#f0f0f0;border-radius:6px;height:8px"><div style="background:${x.c};height:8px;border-radius:6px;width:${(x.n/42)*100}%"></div></div>
-    </div>`).join("");
-  const totalFees = payments.reduce((a,p)=>a+p.totalFees,0);
-  const totalPaid = payments.reduce((a,p)=>a+p.paid,0);
-  document.getElementById("paymentOverview").innerHTML = `
+  const now = new Date();
+  const year = now.getFullYear();
+  const monthsEn = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const monthsAr = ["كانون٢","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين١","تشرين٢","كانون١"];
+  const mData = Array(12).fill(0);
+  const years = [year - 3, year - 2, year - 1, year];
+  const yData = [0, 0, 0, 0];
+  const subj = {};
+  usageLog.forEach(u => {
+    const d = new Date(u.ts);
+    if (d.getFullYear() === year) mData[d.getMonth()]++;
+    const yi = years.indexOf(d.getFullYear());
+    if (yi >= 0) yData[yi]++;
+    if (u.mode === "teacher") subj[u.subject || "General"] = (subj[u.subject || "General"] || 0) + 1;
+  });
+  const m = barChart(mData, lang === "ar" ? monthsAr : monthsEn);
+  $("monthlyChart").innerHTML = m.bars;
+  $("monthlyLabels").innerHTML = m.labels;
+  $("monthlyEmpty").textContent = usageLog.length ? "" : tr("No AI sessions recorded yet — counts appear here as students use the Teacher and Wellbeing chats.", "لا توجد جلسات بعد — ستظهر الأرقام هنا عند استخدام المعلم الخاص ودردشة الدعم.");
+  const y = barChart(yData, years.map(String), "linear-gradient(to top,var(--pink),var(--purple))");
+  $("yearlyChart").innerHTML = y.bars;
+  $("yearlyLabels").innerHTML = y.labels;
+
+  const subjColors = {};
+  Object.values(AGENDA).flat().forEach(s => { subjColors[s.subject] = s.color; });
+  const subjects = Object.entries(subj).sort((a, b) => b[1] - a[1]);
+  const maxS = subjects[0]?.[1] || 1;
+  $("subjectBreakdown").innerHTML = subjects.length === 0
+    ? `<p class="empty-note">${tr("No tutoring sessions yet.", "لا توجد جلسات تعليم بعد.")}</p>`
+    : subjects.map(([s, n]) =>
+      `<div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>${esc(s)}</span><strong>${n} ${tr("sessions", "جلسة")}</strong></div>
+        <div style="background:#f0f0f0;border-radius:6px;height:8px"><div style="background:${subjColors[s] || "var(--teal)"};height:8px;border-radius:6px;width:${(n / maxS) * 100}%"></div></div>
+      </div>`).join("");
+
+  const totalFees = payments.reduce((a, p) => a + (Number(p.totalFees) || 0), 0);
+  const totalPaid = payments.reduce((a, p) => a + (Number(p.paid) || 0), 0);
+  const pct = totalFees > 0 ? Math.round((totalPaid / totalFees) * 100) : 0;
+  $("paymentOverview").innerHTML = `
     <div style="font-size:13px">
       <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)">
-        <span>Total Fees</span><strong>$${totalFees.toLocaleString()}</strong>
+        <span>${tr("Total Fees", "إجمالي الأقساط")}</span><strong>${money(totalFees)}</strong>
       </div>
       <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)">
-        <span>Collected</span><strong style="color:var(--green)">$${totalPaid.toLocaleString()}</strong>
+        <span>${tr("Collected", "المحصّل")}</span><strong style="color:var(--green)">${money(totalPaid)}</strong>
       </div>
       <div style="display:flex;justify-content:space-between;padding:6px 0">
-        <span>Outstanding</span><strong style="color:var(--red)">$${(totalFees-totalPaid).toLocaleString()}</strong>
+        <span>${tr("Outstanding", "المتبقي")}</span><strong style="color:var(--red)">${money(totalFees - totalPaid)}</strong>
       </div>
       <div style="background:#f0f0f0;border-radius:6px;height:10px;margin-top:8px">
-        <div style="background:var(--green);height:10px;border-radius:6px;width:${totalFees>0?Math.round((totalPaid/totalFees)*100):0}%"></div>
+        <div style="background:var(--green);height:10px;border-radius:6px;width:${pct}%"></div>
       </div>
-      <p style="font-size:11px;color:#888;margin-top:4px">${totalFees>0?Math.round((totalPaid/totalFees)*100):0}% collected</p>
+      <p style="font-size:11px;color:#888;margin-top:4px">${pct}% ${tr("collected", "محصّل")}</p>
     </div>`;
-  const roles = ["student","teacher","coordinator","admin","principal"];
-  document.getElementById("userBreakdown").innerHTML = roles.map(r => {
-    const count = idCards.filter(c => c.role === r).length;
-    return `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px">
-      <span>${roleEmoji(r)} ${r.charAt(0).toUpperCase()+r.slice(1)}s</span>
-      <strong>${count}</strong>
-    </div>`;
-  }).join("");
+  const plural = { student: ["Students", "الطلاب"], teacher: ["Teachers", "المعلمون"], coordinator: ["Coordinators", "المنسقون"], admin: ["Admins", "الإداريون"], principal: ["Principals", "المدراء"] };
+  $("userBreakdown").innerHTML = VALID_ROLES.map(r =>
+    `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px">
+      <span>${roleEmoji(r)} ${tr(plural[r][0], plural[r][1])}</span>
+      <strong>${idCards.filter(c => c.role === r).length}</strong>
+    </div>`).join("");
 }
 
 // ════════════════════════════════════════════════════════
 // SIEM
 // ════════════════════════════════════════════════════════
 function logSIEM(type, user, msg) {
-  siemLogs.push({ type, user, msg, time: new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"}) });
-  if(document.getElementById("page-siem")?.classList.contains("active")) renderSIEM();
+  const d = new Date();
+  siemLogs.push({ type, user, msg, ts: d.toISOString(), time: d.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" }) });
+  if (siemLogs.length > MAX_SIEM) siemLogs = siemLogs.slice(-MAX_SIEM);
+  saveJSON(STORE.siem, siemLogs);
+  if ($("page-siem")?.classList.contains("active")) renderSIEM();
   renderDashboard();
 }
 function renderSIEM() {
-  const filter = document.getElementById("siemFilter")?.value || "";
+  const filter = $("siemFilter")?.value || "";
   const logs = filter ? siemLogs.filter(l => l.type === filter) : siemLogs;
-  document.getElementById("siemDanger").textContent = siemLogs.filter(l=>l.type==="danger").length;
-  document.getElementById("siemWarn").textContent = siemLogs.filter(l=>l.type==="warn").length;
-  document.getElementById("siemInfo").textContent = siemLogs.filter(l=>l.type==="info").length;
-  document.getElementById("siemSuccess").textContent = siemLogs.filter(l=>l.type==="success").length;
-  document.getElementById("statAlerts").textContent = siemLogs.filter(l=>l.type==="danger").length;
-  document.getElementById("siemLogs").innerHTML = [...logs].reverse().map(l =>
-    `<div class="siem-log ${l.type}">
-      <span style="font-size:16px">${logIcon(l.type)}</span>
-      <span style="font-weight:700;min-width:80px">${l.user}</span>
-      <span style="flex:1">${l.msg}</span>
-      <span style="font-size:10px;opacity:.7">${l.time}</span>
-    </div>`).join("");
+  const count = t => siemLogs.filter(l => l.type === t).length;
+  $("siemDanger").textContent = count("danger");
+  $("siemWarn").textContent = count("warn");
+  $("siemInfo").textContent = count("info");
+  $("siemSuccess").textContent = count("success");
+  $("statAlerts").textContent = count("danger");
+  $("siemLogs").innerHTML = logs.length === 0
+    ? `<p class="empty-note">${tr("No events.", "لا توجد أحداث.")}</p>`
+    : [...logs].reverse().map(l =>
+      `<div class="siem-log ${esc(l.type)}">
+        <span style="font-size:16px">${logIcon(l.type)}</span>
+        <span style="font-weight:700;min-width:80px">${esc(l.user)}</span>
+        <span style="flex:1">${esc(l.msg)}</span>
+        <span style="font-size:10px;opacity:.7;white-space:nowrap">${esc(l.time)}</span>
+      </div>`).join("");
 }
-function logIcon(t) { return {danger:"🚨",warn:"⚠️",info:"ℹ️",success:"✅"}[t]||"•"; }
-function logColor(t) { return {danger:"var(--red)",warn:"var(--orange)",info:"var(--teal)",success:"var(--green)"}[t]||"#888"; }
+function logIcon(t) { return { danger: "🚨", warn: "⚠️", info: "ℹ️", success: "✅" }[t] || "•"; }
+function logColor(t) { return { danger: "var(--red)", warn: "var(--orange)", info: "var(--teal)", success: "var(--green)" }[t] || "#888"; }
 function clearSIEM() {
-  if(!confirm("Clear all SIEM logs?")) return;
+  if (!isAdmin() || !confirm(tr("Clear all SIEM logs?", "مسح جميع سجلات الأمان؟"))) return;
   siemLogs = [];
-  logSIEM("warn", currentUser?.name || "Admin", "All SIEM logs cleared");
+  logSIEM("warn", actor(), "All SIEM logs cleared");
   renderSIEM();
 }
-function exportSIEM() {
-  const csv = ["Time,Type,User,Event", ...siemLogs.map(l => `"${l.time}","${l.type}","${l.user}","${l.msg}"`)].join("\n");
+function csvCell(v) {
+  let s = String(v ?? "");
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // avoid spreadsheet formula injection
+  return `"${s.replace(/"/g, '""')}"`;
+}
+function downloadFile(name, content, type) {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
-  a.download = "rafiq-siem-" + new Date().toISOString().split("T")[0] + ".csv";
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = name;
+  document.body.appendChild(a);
   a.click();
-  logSIEM("info", currentUser?.name || "Admin", "SIEM logs exported to CSV");
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function exportSIEM() {
+  const csv = ["Timestamp,Type,User,Event", ...siemLogs.map(l => [l.ts || l.time, l.type, l.user, l.msg].map(csvCell).join(","))].join("\n");
+  downloadFile("rafiq-siem-" + todayISO() + ".csv", "﻿" + csv, "text/csv;charset=utf-8");
+  logSIEM("info", actor(), "SIEM logs exported to CSV");
+}
+
+// ════════════════════════════════════════════════════════
+// BACKUP / RESTORE
+// ════════════════════════════════════════════════════════
+function exportBackup() {
+  if (!isAdmin()) return;
+  const data = { app: "rafiq", version: 1, exportedAt: new Date().toISOString(), idCards, payments, siemLogs, usageLog };
+  downloadFile("rafiq-backup-" + todayISO() + ".json", JSON.stringify(data, null, 2), "application/json");
+  logSIEM("info", actor(), "Data backup downloaded");
+}
+async function importBackup(input) {
+  const file = input.files[0];
+  input.value = "";
+  if (!file || !isAdmin()) return;
+  let data;
+  try { data = JSON.parse(await file.text()); } catch (e) { data = null; }
+  if (!data || data.app !== "rafiq" || !Array.isArray(data.idCards) || !Array.isArray(data.payments)) {
+    alert(tr("This is not a valid Rafiq backup file.", "هذا ليس ملف نسخة احتياطية صالحاً لرفيق."));
+    return;
+  }
+  if (!confirm(tr(`Replace ALL current data with this backup from ${String(data.exportedAt || "").slice(0, 10)}?\n(${data.idCards.length} people, ${data.payments.length} payment records)`,
+                  `استبدال كل البيانات الحالية بهذه النسخة من ${String(data.exportedAt || "").slice(0, 10)}؟\n(${data.idCards.length} شخصاً، ${data.payments.length} سجل دفع)`))) return;
+  idCards = data.idCards;
+  payments = data.payments;
+  siemLogs = Array.isArray(data.siemLogs) ? data.siemLogs : [];
+  usageLog = Array.isArray(data.usageLog) ? data.usageLog : [];
+  persistData();
+  saveJSON(STORE.usage, usageLog);
+  logSIEM("warn", actor(), `Data restored from backup (${data.idCards.length} people, ${data.payments.length} payments)`);
+  renderAll();
 }
 
 // ════════════════════════════════════════════════════════
@@ -1470,51 +2146,51 @@ function exportSIEM() {
 // ════════════════════════════════════════════════════════
 function initSpeech() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR) return;
+  if (!SR) return;
   speechRec = new SR();
   speechRec.continuous = false;
   speechRec.onresult = e => {
     const text = e.results[0][0].transcript;
     const mode = isListening.teacher ? "teacher" : "wellbeing";
-    const inputId = mode === "teacher" ? "teacherInput" : "wellbeingInput";
-    document.getElementById(inputId).value = text;
+    $(mode === "teacher" ? "teacherInput" : "wellbeingInput").value = text;
     stopMic();
-    if(mode === "teacher") sendTeacher(); else sendWellbeing();
+    if (mode === "teacher") sendTeacher(); else sendWellbeing();
   };
   speechRec.onerror = () => stopMic();
   speechRec.onend = () => stopMic();
 }
 function toggleMic(mode) {
-  if(!speechRec) { alert("Speech recognition not supported in this browser."); return; }
+  if (!speechRec) { alert(tr("Speech recognition is not supported in this browser. Try Chrome or Edge.", "التعرف على الصوت غير مدعوم في هذا المتصفح. جرّب Chrome أو Edge.")); return; }
   const active = isListening[mode];
   stopMic();
-  if(!active) {
+  if (!active) {
     isListening[mode] = true;
-    const id = mode === "teacher" ? "micTeacher" : "micWellbeing";
-    document.getElementById(id).classList.add("listening");
+    $(mode === "teacher" ? "micTeacher" : "micWellbeing").classList.add("listening");
     speechRec.lang = lang === "ar" ? "ar-LB" : "en-US";
-    speechRec.start();
+    try { speechRec.start(); } catch (e) { stopMic(); }
   }
 }
 function stopMic() {
-  isListening = { teacher:false, wellbeing:false };
+  isListening = { teacher: false, wellbeing: false };
   document.querySelectorAll(".icon-btn.mic").forEach(b => b.classList.remove("listening"));
-  try { speechRec?.stop(); } catch(e) {}
+  try { speechRec?.stop(); } catch (e) {}
 }
 
 // ════════════════════════════════════════════════════════
 // UTILS
 // ════════════════════════════════════════════════════════
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function closeModal(id) { $(id).classList.remove("open"); }
 
 function spawnGlitter() {
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
   setInterval(() => {
+    if (document.hidden) return;
     const g = document.createElement("div");
     g.className = "glitter";
-    g.style.left = Math.random()*100+"%";
+    g.style.left = Math.random() * 100 + "%";
     g.style.top = "-10px";
-    g.style.setProperty("--tx",(Math.random()-.5)*100+"px");
-    g.textContent = ["✨","⭐","💫","🌟"][Math.floor(Math.random()*4)];
+    g.style.setProperty("--tx", (Math.random() - .5) * 100 + "px");
+    g.textContent = ["✨","⭐","💫","🌟"][Math.floor(Math.random() * 4)];
     document.body.appendChild(g);
     setTimeout(() => g.remove(), 2000);
   }, 600);

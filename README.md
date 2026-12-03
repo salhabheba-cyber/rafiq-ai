@@ -7,7 +7,7 @@
 
 ### AI-Powered School Management & Tutoring Platform
 
-[](https://rafic-ai.netlify.app)[](https://app.netlify.com)[](https://groq.com)[]()[]()
+[![Live Demo](https://img.shields.io/badge/demo-rafic--ai.netlify.app-5DADE2)](https://rafic-ai.netlify.app) [![Netlify](https://img.shields.io/badge/hosted%20on-Netlify-00C7B7)](https://app.netlify.com) [![Groq](https://img.shields.io/badge/AI-Groq-F55036)](https://groq.com) ![No build](https://img.shields.io/badge/build-none-B088D9) [![License: MIT](https://img.shields.io/badge/license-MIT-4CAF50)](LICENSE)
 
 *Empowering Lebanese schools with intelligent administration and personalized AI tutoring*
 
@@ -23,7 +23,7 @@
 
 Rafiq is a **full-stack SaaS school management platform** built specifically for Lebanese schools. It combines smart administrative tools with an AI-powered private tutoring experience, creating one unified digital environment for students, teachers, parents, coordinators, and principals.
 
-No frameworks. No backend server. No database fees. Just one powerful `index.html` file that runs anywhere.
+No frameworks. No backend server. No database fees. Just one powerful `index.html` file that runs anywhere — school data is saved in the browser, with one-click backup and restore.
 
 > 💡 Built with love for Lebanese education — bilingual, fast, and free to deploy.
 
@@ -37,6 +37,7 @@ No frameworks. No backend server. No database fees. Just one powerful `index.htm
 * Real-time activity feed showing the latest 5 platform events
 * Pending payment alerts with outstanding balance per student
 * Role-aware display that adapts based on who is logged in
+* **Data backup & restore** — download all school data as a JSON file and restore it on any computer
 
 ### 🪪 ID Card Management
 
@@ -54,22 +55,24 @@ Full digital identity system for every person in the school:
 * **Edit** any card with a full-featured modal form
 * **Print** a formatted ID card directly from the browser
 * **Delete** with confirmation and automatic SIEM security log
-* **Bulk Import** — upload a `.csv`, `.txt`, or `.docx` file and import up to 20 records at once with AI-assisted parsing
+* **Bulk Import** — upload a `.csv`, `.txt`, or `.docx` file (Word tables supported) and import up to 20 records at once. Columns: `Name (EN), Name (AR), Role, Grade, Phone, Email` — or any order with a header row. Optional AI-assisted parsing for messy files (opt-in, sends the file text to Groq)
 
 ### 💳 Payment Management
 
 Complete school fee tracking system with Arabic receipt generation:
 
 * Track **total annual fees**, **amount paid**, and **outstanding balance** per student
+* Adding a payment for a student who already has a record adds it as a new **installment** (over-payments are blocked)
 * Payment status badges: ✅ Paid / 🟠 Partial / ❌ Pending
 * Payment methods: Cash, Bank Transfer, Cheque, OMT, WhishMoney
 * **Print وصل الدفعات** — a full Arabic payment receipt with:
   * Auto-generated reference number
   * Student name and grade
-  * Amount paid and remaining balance
+  * Amount of this installment, total paid and remaining balance
   * Payment method and date
   * Admin signature line
 * Edit and delete payment records with full audit logging
+* Receipts print in their own clean window (not the whole page)
 * Dashboard summary stats: total collected, total due, pending count
 
 ### 👨‍🏫 AI Private Teacher — Grade 5A
@@ -78,10 +81,10 @@ The heart of Rafiq — a personalized AI tutor for Grade 5 students:
 
 * **Real homework agenda** loaded day-by-day (Mon–Fri) from Ikhaa National School's actual Grade 5A schedule
 * Subjects covered: **Science 🔬, Math 📐, English 🇬🇧, Arabic 🇱🇧, Quran 📖**
-* Click any homework item to load the related exercise and start an AI tutoring session
+* Click any homework item to load the related exercise and start an AI tutoring session — the AI is told exactly which homework and exercise the student is working on
 * **Science Workbook exercises** (e.g. E1 — Passage of Light Through Objects) loaded with full question context
 * AI gives **hints, not answers** — Socratic teaching style
-* **📷 Photo attachment** — snap a photo of your homework and the AI analyzes it using vision AI
+* **📷 Photo attachment** — snap a photo of your homework (automatically resized) and the AI analyzes it using vision AI
 * **🎙️ Voice input** — speak your question using the microphone
 * Full **conversation history** maintained per session
 * Responds in **English or Arabic** based on language toggle
@@ -94,14 +97,16 @@ A safe, confidential space for students to talk:
 * Handles: stress, academic pressure, friendship issues, family concerns
 * Warm, non-clinical responses — encourages talking to trusted adults for serious issues
 * Never diagnoses or prescribes — keeps everything supportive and age-appropriate
+* Shows the **Embrace Lifeline (1564)** and points students to trusted adults if they mention self-harm, abuse or danger
 * Voice input supported
 * Fully bilingual
 
 ### 📊 Analytics & Reports
 
-* **Monthly bar chart** — AI session counts across all 12 months
-* **Yearly overview** — platform growth across 2022–2025
+* **Monthly bar chart** — real AI session counts for each month of the current year
+* **Yearly overview** — AI sessions over the last 4 years
 * **Subject breakdown** — which subjects students ask about most (with progress bars)
+* Usage is counted in the browser — only the date, module and subject are recorded, never chat content
 * **Payment overview** — collected vs outstanding with percentage bar
 * **User breakdown** — count of each role across the platform
 
@@ -116,13 +121,14 @@ Enterprise-grade security event monitoring built into the platform:
   * ℹ️ Info (blue) — navigation, language changes
   * ✅ Success (green) — logins, saves, imports
 * Filter logs by severity
-* **Export to CSV** for external audit tools
+* **Export to CSV** for external audit tools (with full timestamps)
+* Logs are kept across reloads (last 500 events)
 * Live counters update in real time
 * Dashboard stat box always shows current critical alert count
 
 ### 🔐 Role-Based Access Control
 
-6 distinct user roles with differentiated login:
+6 distinct user roles — each role only sees its own modules:
 
 | Role | Access Level |
 | --- | --- |
@@ -131,12 +137,15 @@ Enterprise-grade security event monitoring built into the platform:
 | Coordinator | Academic modules |
 | Teacher | Teacher module + wellbeing |
 | Student | Teacher + wellbeing only |
-| Parent | Payment view only |
+| Parent | Payment view only — read-only, and only for their own child (matched by the parent name or phone on the child's ID card) |
+
+> ⚠️ Without a backend, login cannot verify passwords — roles control what is shown in the browser, not real security. See the roadmap.
 
 ### 🌐 English / Arabic Language Toggle
 
 * Full interface translation — every label, button, title, and heading
 * RTL layout switch for Arabic mode
+* Language choice is remembered
 * AI responses adapt language automatically
 * Voice recognition switches between `en-US` and `ar-LB`
 
@@ -146,6 +155,7 @@ Enterprise-grade security event monitoring built into the platform:
 * Key is stored in browser `localStorage` only
 * First-time setup modal guides users to get a free key at console.groq.com
 * Header indicator shows ✅ green when configured, ⚠️ red when missing
+* Key can be updated or removed at any time; a rejected key is reported clearly
 * AI features gracefully degrade with a helpful message if no key is set
 
 * * *
@@ -160,7 +170,7 @@ Enterprise-grade security event monitoring built into the platform:
 | Voice Input | Web Speech API (browser-native) |
 | Fonts | Google Fonts — Nunito |
 | Hosting | Netlify (free tier) |
-| Storage | Browser localStorage (API key only) |
+| Storage | Browser localStorage (school data, logs, API key) |
 | Build tools | None — zero dependencies |
 
 * * *
@@ -174,7 +184,7 @@ Visit **[rafic-ai.netlify.app](https://rafic-ai.netlify.app)** — no installati
 ### Option 2 — Run locally
 
     # Clone the repo
-    git clone https://github.com/YOUR-USERNAME/rafiq-ai.git
+    git clone https://github.com/salhabheba-cyber/rafiq-ai.git
     
     # Open in browser — that's it!
     open index.html
@@ -200,8 +210,8 @@ Visit **[rafic-ai.netlify.app](https://rafic-ai.netlify.app)** — no installati
 
     rafiq-ai/
     ├── index.html        ← Entire platform (single file)
-    ├── rafic_ai.png      ← Platform screenshot
     ├── README.md         ← This file
+    ├── LICENSE           ← MIT License
     └── .gitignore        ← Excludes .env and OS files
 
 * * *
@@ -210,17 +220,22 @@ Visit **[rafic-ai.netlify.app](https://rafic-ai.netlify.app)** — no installati
 
 * ✅ **No API key in source code** — stored in browser localStorage only
 * ✅ **No backend server** — nothing to hack or breach
-* ✅ **No database** — no student data leaves the browser
+* ✅ **No database** — student records stay in the browser (only AI chat messages, and bulk-import files if you opt in to AI parsing, are sent to Groq)
+* ✅ **All user input is escaped** before display (protects against script injection)
 * ✅ **Wellbeing chats are session-only** — not stored anywhere
 * ✅ **SIEM logs** track all admin actions for accountability
 * ✅ **Deletion events** trigger critical-level security alerts
+* ⚠️ Data lives in one browser — download a backup regularly from the Dashboard
 * ⚠️ For production use, consider moving AI calls through a backend proxy to fully hide the API key
 
 * * *
 
 ## 🗺️ Roadmap
 
-* [ ] Backend API with Node.js + PostgreSQL for persistent data
+* [x] Data saved in the browser + backup/restore
+* [x] Role-based module access
+* [x] Parent payment view (own child only)
+* [ ] Backend API with Node.js + PostgreSQL for shared data and real password login
 * [ ] Parent portal with payment history and receipt download
 * [ ] Push notifications for unpaid fees
 * [ ] Student progress tracking across subjects
@@ -249,6 +264,6 @@ MIT License — free to use, modify, and deploy.
 
 Made with ❤️ in Lebanon 🇱🇧
 
-**[⭐ Star this repo](https://github.com/YOUR-USERNAME/rafiq-ai)** if Rafiq helped you!
+**[⭐ Star this repo](https://github.com/salhabheba-cyber/rafiq-ai)** if Rafiq helped you!
 
 </div>
